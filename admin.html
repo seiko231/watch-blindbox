@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -1110,6 +1111,7 @@
                 <button onclick="loadOrders()">查詢</button>
                 <button onclick="resetFilter()" style="background:transparent; border:1px solid #0052d9; color:#0052d9;">重置</button>
                 <button onclick="exportOrdersCsv()" style="background:#00a870;">⬇️ 匯出 CSV</button>
+                    <button onclick="setupOrderNotify()" style="background:#0052d9; color:#fff;">🔔 新訂單通知設定</button>
                 <select id="bulk-status" style="padding:8px 10px; border-radius:5px; border:1px solid #0052d9; background:#fff; color:#0052d9; font-family:inherit; font-weight:600;">
                     <option value="">批量改狀態...</option>
                     <option value="pending">待發貨</option>
@@ -1717,6 +1719,19 @@
                         const toast = document.getElementById('toast');
                         toast.classList.add('show');
                         setTimeout(() => toast.classList.remove('show'), 4000);
+                        /* all-opt-v1：瀏覽器推播 + Webhook（Telegram/LINE/自架皆可） */
+                        try {
+                            const o = payload.new || {};
+                            const text = '🛎️ 新訂單 #' + (o.id || '') + '｜' + (o.product_name || '') +
+                                '｜NT$' + (o.total_amount || 0) + '｜' + (o.shipping_label || '') +
+                                (o.pickup_store ? '｜' + o.pickup_store : '') + '｜' + (o.customer_name || '') + ' ' + (o.customer_phone || '');
+                            if ('Notification' in window && Notification.permission === 'granted') {
+                                new Notification('尊享嚴選 新訂單', { body: text });
+                            }
+                            const hook = localStorage.getItem('order_webhook_url');
+                            if (hook) fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ text: text, order: o }) }).catch(function () {});
+                        } catch (e) {}
                         loadOrders();
                     }).subscribe();
             }
@@ -3831,6 +3846,7 @@
                 <span id="prodSelectedCount" style="font-size:13px; color:#666; white-space:nowrap;">已選 0 件</span>
                 <button onclick="bulkSetActive(true)" style="background:#00a870; color:#fff;">⬆️ 批量上架</button>
                 <button onclick="bulkSetActive(false)" style="background:#ff9800; color:#fff;">⬇️ 批量下架</button>
+                <button onclick="bulkAdjustPrice()" title="勾選商品後批量漲價/降價" style="background:#e8590c; color:#fff;">💲 批量改價</button>
                 <button onclick="bulkDeleteProducts()" title="刪除已勾選的商品（無法復原）" style="background:#e63946; color:#fff;">🗑️ 批量刪除</button>
                 <button onclick="openCsvModal()" style="background:#00bcd4; color:#fff;">📄 CSV 大量匯入</button>
             `;
@@ -4286,14 +4302,16 @@
             const ta = document.getElementById('pf-images');
 
             for (let i = 0; i < files.length; i++) {
-                const f = files[i];
+                let f = files[i];
                 status.style.color = '#888';
                 status.textContent = `上傳中 ${i + 1}/${files.length}...`;
+                /* all-opt-v1：自動壓縮轉 WebP（最長邊 1600px），手機開圖更快 */
+                try { f = await compressImageToWebp(f); } catch (e) {}
                 const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
                 const path = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
                 const { error } = await supabase.storage
                     .from(PRODUCT_IMG_BUCKET)
-                    .upload(path, f, { cacheControl: '3600', upsert: false });
+                    .upload(path, f, { cacheControl: '31536000', upsert: false, contentType: f.type || 'image/webp' });
 
                 if (error) {
                     status.style.color = '#ff4757';
@@ -5306,5 +5324,64 @@
     }
     </script>
 
+
+    <script>
+    /* all-opt-v1：後台優化工具 */
+    function compressImageToWebp(file) {
+        return new Promise(function (resolve, reject) {
+            if (!file.type || file.type.indexOf('image/') !== 0 || file.type === 'image/gif') return resolve(file);
+            var img = new Image();
+            var url = URL.createObjectURL(file);
+            img.onload = function () {
+                try {
+                    var max = 1600;
+                    var scale = Math.min(1, max / Math.max(img.width, img.height));
+                    var canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    canvas.toBlob(function (blob) {
+                        URL.revokeObjectURL(url);
+                        if (!blob) return resolve(file);
+                        resolve(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' }));
+                    }, 'image/webp', 0.82);
+                } catch (e) { URL.revokeObjectURL(url); resolve(file); }
+            };
+            img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+            img.src = url;
+        });
+    }
+    window.setupOrderNotify = function () {
+        if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+        var cur = localStorage.getItem('order_webhook_url') || '';
+        var v = prompt('新訂單通知 Webhook 網址（選填）\n可填 Telegram Bot / LINE Notify 轉發 / 自架服務的 POST 網址，留空=只用後台彈窗+瀏覽器推播', cur);
+        if (v === null) return;
+        if (v.trim()) localStorage.setItem('order_webhook_url', v.trim());
+        else localStorage.removeItem('order_webhook_url');
+        alert('✅ 通知設定已儲存' + (v.trim() ? '，新訂單會 POST 到該網址' : '，新訂單用後台彈窗+聲音+瀏覽器推播'));
+    };
+    window.bulkAdjustPrice = async function () {
+        var boxes = Array.from(document.querySelectorAll('.prod-check:not(#prodCheckAll):checked'));
+        if (!boxes.length) { alert('先勾選要改價的商品（可用一鍵全選）'); return; }
+        var v = prompt('批量改價：輸入百分比，例如 10 = 漲價10%，-10 = 降價10%\n將套用到已勾選 ' + boxes.length + ' 件商品的優惠價');
+        if (v === null) return;
+        var pct = Number(v);
+        if (!isFinite(pct) || pct === 0 || pct <= -100) { alert('請輸入有效百分比'); return; }
+        if (!confirm('確定把 ' + boxes.length + ' 件商品價格調整 ' + pct + '%？')) return;
+        var ok = 0, fail = 0;
+        for (var i = 0; i < boxes.length; i++) {
+            var id = boxes[i].value;
+            try {
+                var r = await supabase.from('products').select('price_base').eq('id', id).single();
+                if (r.error || !r.data) { fail++; continue; }
+                var np = Math.max(1, Math.round(Number(r.data.price_base) * (1 + pct / 100)));
+                var u = await supabase.from('products').update({ price_base: np }).eq('id', id);
+                if (u.error) fail++; else ok++;
+            } catch (e) { fail++; }
+        }
+        alert('批量改價完成：成功 ' + ok + ' 件' + (fail ? '，失敗 ' + fail + ' 件' : ''));
+        if (typeof loadAdminProducts === 'function') loadAdminProducts(0);
+    };
+    </script>
 </body>
 </html>
