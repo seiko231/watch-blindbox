@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -1589,7 +1588,7 @@
                 <div class="pd-price-box">
                     <span class="pd-price-label">💰</span>
                     <span class="pd-price-tip">價格請諮詢客服</span>
-                    <span class="pd-price-sub">下單後客服將為您提供專屬報價</span>
+                    <span class="pd-price-sub">直接在網站下單，貨到再付款</span>
                 </div>
                 <h1 class="pd-title" id="pdTitle"></h1>
                 <p class="pd-subtitle" id="pdSubtitle"></p>
@@ -2716,7 +2715,7 @@
                 params: normalizeParams(p.params),
                 detail_images: normalizeImages(p.detail_images),
                 price: {
-                    base: Number(p.price_base) || 0,
+                    base: Number(p.price_base) || Number(p.price_mid) || Number(p.price_custom) || 0,
                     mid: Number(p.price_mid) || 0,
                     custom: Number(p.price_custom) || 0,
                     original: cfg.originalPriceOf(p, p.id)
@@ -5217,7 +5216,7 @@
             '請輸入 10 碼手機號碼':         { cn: '请输入 10 码手机号码', en: 'Mobile number', ja: '携帯番号', ko: '휴대폰 번호' },
             '請輸入詳細收件地址':           { cn: '请输入详细收件地址', en: 'Shipping address', ja: 'お届け先住所', ko: '배송 주소' },
             '✅ 本公司安心承諾：':          { cn: '✅ 本公司安心承诺：', en: '✅ Our promise:', ja: '✅ 当社の約束：', ko: '✅ 저희 약속:' },
-            '🔒 確認下單（貨到付款）': { cn: '🔒 确认送出，加 LINE 获取报价', en: '🔒 Submit & get price on LINE', ja: '🔒 送信してLINEで価格取得', ko: '🔒 제출 후 LINE으로 가격 확인' },
+            '🔒 確認下單（貨到付款）': { cn: '🔒 确认下单（货到付款）', en: '🔒 Place Order (Cash on Delivery)', ja: '🔒 注文する（代金引換）', ko: '🔒 주문하기 (착불)' },
             '處理中，請稍候...':            { cn: '处理中，请稍候...', en: 'Processing...', ja: '処理中...', ko: '처리 중...' },
             '送出後客服會確認訂單並安排出貨；加入 LINE 可收到出貨通知': { cn: '送出后请加入 LINE，才能收到订单进度与客服通知', en: 'Please join LINE to receive order updates.', ja: '注文状況の通知はLINEで受け取れます。', ko: '주문 진행 상황은 LINE으로 받으세요.' },
             '✅ 訂單已送出！':          { cn: '✅ 已收到您的预约！', en: '✅ Order received!', ja: '✅ ご注文を承りました！', ko: '✅ 주문이 접수되었습니다!' },
@@ -5569,7 +5568,7 @@
         "📋 發送訂單": "📋 Send Order",
         "📤 分享給朋友": "📤 Share",
         "🛒 前往購物車結帳": "🛒 Go to Cart Checkout",
-        "下單後客服將為您提供專屬報價": "Support will confirm your order after checkout",
+        "直接在網站下單，貨到再付款": "Order directly on this site, pay on delivery",
         "🚚 請選擇配送方式": "🚚 Choose delivery method",
         "7-11 超商取貨": "7-Eleven Pickup",
         "全家超商取貨": "FamilyMart Pickup",
@@ -5838,7 +5837,7 @@
         "📋 發送訂單": "📋 发送订单",
         "📤 分享給朋友": "📤 分享给朋友",
         "🛒 前往購物車結帳": "🛒 前往购物车结帐",
-        "下單後客服將為您提供專屬報價": "下单后客服将为您提供专属报价",
+        "直接在網站下單，貨到再付款": "直接在网站下单，货到再付款",
         "🚚 請選擇配送方式": "🚚 请选择配送方式",
         "7-11 超商取貨": "7-11 超商取货",
         "全家超商取貨": "全家超商取货",
