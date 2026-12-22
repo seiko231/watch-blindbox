@@ -6961,38 +6961,7 @@
         if (document.readyState !== 'loading') { loadSold(); openDeepLink(); ensureStickyBar(); }
     })();
     </script>
-
-    <script>
-    /* pwa-install-v1：加入主畫面按鈕 */
-    (function () {
-        var deferred = null;
-        function showBtn(label, fn) {
-            if (document.getElementById('pwaInstallBtn')) return;
-            var b = document.createElement('button');
-            b.id = 'pwaInstallBtn'; b.type = 'button'; b.textContent = label;
-            b.style.cssText = 'position:fixed; left:14px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:2147482900; padding:11px 16px; border:0; border-radius:999px; background:#0052d9; color:#fff; font-size:14px; font-weight:700; box-shadow:0 6px 18px rgba(0,82,217,.35); cursor:pointer;';
-            b.addEventListener('click', fn);
-            document.body.appendChild(b);
-        }
-        window.addEventListener('beforeinstallprompt', function (e) {
-            e.preventDefault(); deferred = e;
-            showBtn('📲 加入主畫面', function () {
-                if (!deferred) return;
-                deferred.prompt();
-                deferred.userChoice.then(function () { deferred = null; var b=document.getElementById('pwaInstallBtn'); if(b) b.remove(); });
-            });
-        });
-        var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-        var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-        if (isIos && !standalone) {
-            showBtn('📲 加入主畫面', function () {
-                alert('iPhone 加入主畫面：\n1. 點 Safari 下方「分享」按鈕\n2. 往下滑選「加入主畫面」\n3. 按「新增」完成');
-            });
-        }
-    })();
-    </script>
-
-    <script>
+<script>
     /* auto-register-v1 */
     window.autoRegisterAfterOrder = async function () {
         var msg = document.getElementById('autoRegMsg');
