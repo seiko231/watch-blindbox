@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -13,7 +14,7 @@
     <meta property="og:description" content="水晶飾品、家居生活、3C小物、送禮好物多類精選。實拍出貨、貨到付款、破損包換，加入 LINE 獲取專屬折扣！">
     <meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://a69bdc55b7072956e.app.workbuddy.host/">
+    <meta property="og:url" content="">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="尊享嚴選｜台灣精選好物">
@@ -1172,7 +1173,7 @@
                         <span>🔒 隱私包裝</span>
                     </div>
                     <div class="viewer-count" style="display:none;">
-                        🔥 今日已有 <span id="randomViewerCount">15</span> 人查看此商品
+                        ✅ 實拍出貨 · 貨到付款 · 破損包換<span id="randomViewerCount" style="display:none;"></span>
                     </div>
                     <div style="display:flex; justify-content:center; margin-top:10px;">
                         <button type="button" class="share-btn" onclick="shareProduct()">📤 分享給朋友</button>
@@ -1338,6 +1339,11 @@
                 <p style="color: var(--text-gray); margin-bottom: 16px; font-size: 14px;">
                     我們會盡快確認訂單並安排出貨，貨到再付款。<br>想查進度或修改資料，點下方聯繫客服。
                 </p>
+                <!-- guest-orders-v1 -->
+                <div style="background:#f2f7ff; border:1px solid #0052d9; border-radius:10px; padding:12px 14px; margin-bottom:14px; font-size:14px; text-align:left; line-height:1.7;">
+                    📋 <b>怎麼查訂單？不用帳號</b><br>
+                    之後到「我的訂單」輸入<b>下單時的手機號碼</b>，就能看到全部購買紀錄和出貨進度。<b>換手機也一樣</b>，輸入同一個手機號就行。
+                </div>
 
                 <a id="mobile-line-btn" href="https://line.me/ti/p/vCEhGhnT9Z?openExternalBrowser=1" target="_blank" rel="noopener"
                    style="display:block; width:100%; padding:16px; background:#00c800; color:#fff; border-radius:10px;
@@ -1900,6 +1906,8 @@
             if (!userId || !ordersHasUserId || typeof sessionId === 'undefined') return;
             try {
                 await supabase.from('orders').update({ user_id: userId }).eq('session_id', sessionId).is('user_id', null);
+                const ph = (typeof MY_PHONE !== 'undefined' && MY_PHONE) ? MY_PHONE : (function(){ try { return localStorage.getItem('wb_phone') || ''; } catch(e){ return ''; } })();
+                if (ph) await supabase.from('orders').update({ user_id: userId }).eq('customer_phone', ph).is('user_id', null);
             } catch (e) {}
         }
         async function setCustomerSession(user) {
@@ -2841,6 +2849,8 @@
 
                 const mainImgSrc = coverImg(watch.images) || fallbackImg;
                 const showHotBadge = ''; /* 不再用假人氣徽章，熱賣請用「熱賣爆款」分類 */
+                const soldN = (window.__soldCounts && window.__soldCounts[watch.id]) || 0;
+                const soldText = soldN > 0 ? `<div style="font-size:11px; color:#e8590c; margin-bottom:4px; font-weight:bold;">🔥 已售出 ${soldN} 件</div>` : '';
                 const stockText = (typeof watch.stock === 'number' && watch.stock > 0)
                     ? `<div style="font-size:11px; color:${watch.stock <= 5 ? '#ff4757' : '#0b8a3e'}; margin-bottom:8px; font-weight:bold;">${watch.stock <= 5 ? '⚠️ 庫存僅剩 ' : '✅ 現貨 '}${watch.stock} 件</div>` : '';
                                                 const price = watch.price || { base: 0, original: 0 };
@@ -2869,7 +2879,7 @@
                         <h3>${escapeHtmlF(watch.name)}</h3>
                         ${priceText}
                         <p>${escapeHtmlF(watch.desc || '')}</p>
-                        ${stockText}
+                        ${soldText}${stockText}
                         <div class="card-trust-tags">
                             <span class="highlight">📦 支持開箱驗貨</span>
                             <span class="highlight">✅ 實拍出貨</span>
@@ -3505,14 +3515,14 @@
             return false;
         }
         function openModal(imgNum) {
-            if (!requireCustomerLogin()) return;
+            /* all-opt-v1：免登入直接購買 */
             const watch = watchData[imgNum];
             if (!watch) return;
 
             supabase.rpc('increment_product_click', { p_id: imgNum, p_name: watch.name })
                 .then(({ error }) => { if (error) console.warn('記錄點擊失敗', error.message); });
 
-            document.getElementById('randomViewerCount').innerText = Math.floor(Math.random() * 20) + 10;
+            
             modalProductName.innerText = watch.name;
             const _orig = Number(watch.price && watch.price.original) || 0;
             const _sale = Number(watch.price && watch.price.base) || 0;
@@ -4490,7 +4500,6 @@
         }
 
         function openBudgetModal(id) {
-            if (!requireCustomerLogin()) return;
             const w = watchData[id];
             if (!w) return;
             pendingCartItemId = id;
@@ -4674,8 +4683,8 @@
             let html = '';
             if (currentCustomer) {
                 html += '<div class="my-bind" style="justify-content:space-between;align-items:center;"><span>已登入：' + escapeHtmlF(currentCustomer.email || '') + '</span><button onclick="openCustomerAccount()">帳號</button></div>';
-            } else if (!MY_PHONE) {
-                html += '<div class="my-bind"><input id="myPhoneInput" type="tel" maxlength="14" placeholder="輸入手機號查看全部訂單"><button onclick="bindMyPhone()">綁定</button></div>';
+            } else {
+                html += '<div class="my-bind"><input id="myPhoneInput" type="tel" maxlength="14" value="' + escapeHtmlF(MY_PHONE || '') + '" placeholder="輸入下單手機號查全部訂單（換手機也適用）"><button onclick="bindMyPhone()">查詢訂單</button></div>';
             }
             if (!list.length) {
                 html += '<div class="my-empty">' + (MY_ORDERS.length ? '這個狀態下沒有訂單' : '還沒有訂單紀錄<br>選一款喜歡的商品試試吧') + '</div>';
@@ -5033,7 +5042,6 @@
         }
 
         function openCartCheckout() {
-            if (!requireCustomerLogin()) return;
             if (cart.length === 0) { alert('購物車是空的，請先加入商品'); return; }
             const form = document.getElementById('shippingForm');
             form.dataset.mode = 'cart';
@@ -5052,7 +5060,7 @@
             const priceRow = document.getElementById('modalPriceRow');
             if (priceRow) priceRow.innerHTML = ''; /* 前台不顯示應付金額 */
 
-            document.getElementById('randomViewerCount').innerText = Math.floor(Math.random() * 20) + 10;
+            
 
             formContainer.style.display = 'block';
             successContainer.style.display = 'none';
@@ -6171,6 +6179,28 @@
         });
         refreshSubKeys();
 
+
+        /* all-opt-v1 i18n */
+        const EXTRA7_EN = {"🔗 分享": "🔗 Share", "立即購買（貨到付款）": "Buy Now (Cash on Delivery)", "商品連結已複製": "Product link copied", "已售出": "Sold", "件": "pcs"};
+        const EXTRA7_CN = {"🔗 分享": "🔗 分享", "立即購買（貨到付款）": "立即购买（货到付款）", "商品連結已複製": "商品链接已拷贝", "已售出": "已售出", "件": "件"};
+        Object.keys(EXTRA7_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA7_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA7_CN[k];
+        });
+        refreshSubKeys();
+
+
+        /* guest-orders-v1 i18n */
+        const EXTRA8_EN = {"📋 怎麼查訂單？不用帳號": "📋 How to track your order? No account needed", "之後到「我的訂單」輸入下單時的手機號碼，就能看到全部購買紀錄和出貨進度。換手機也一樣，輸入同一個手機號就行。": "Go to “My Orders” and enter the phone number used at checkout to see all your orders and shipping status. On a new phone, just enter the same number.", "輸入下單手機號查全部訂單（換手機也適用）": "Enter checkout phone number (works on a new phone)", "查詢訂單": "Find Orders"};
+        const EXTRA8_CN = {"📋 怎麼查訂單？不用帳號": "📋 怎么查订单？不用帐号", "之後到「我的訂單」輸入下單時的手機號碼，就能看到全部購買紀錄和出貨進度。換手機也一樣，輸入同一個手機號就行。": "之后到「我的订单」输入下单时的手机号码，就能看到全部购买纪录和出货进度。换手机也一样，输入同一个手机号就行。", "輸入下單手機號查全部訂單（換手機也適用）": "输入下单手机号查全部订单（换手机也适用）", "查詢訂單": "查找订单"};
+        Object.keys(EXTRA8_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA8_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA8_CN[k];
+        });
+        refreshSubKeys();
+
         function walk(node) {
             if (node.nodeType === Node.TEXT_NODE) {
                 const out = translateText(node.nodeValue, LANG);
@@ -6311,10 +6341,7 @@
 
     /* 覆寫「加入購物車」：不再跳預算框，直接加入 */
     window.openBudgetModal = function (id) {
-        /* 必須登入才能加入購物車 */
-        try {
-            if (typeof requireCustomerLogin === 'function' && !requireCustomerLogin()) return;
-        } catch (e) {}
+        /* all-opt-v1：免登入加入購物車 */
         var w = null;
         try { w = watchData[id]; } catch (e) { }
         if (!w) return;
@@ -6829,6 +6856,79 @@
                 }
             };
         }
+    })();
+    </script>
+
+    <script>
+    /* all-opt-v1：成交/分享優化 */
+    (function () {
+        /* OG 網址用目前網域 */
+        try {
+            var og = document.querySelector('meta[property="og:url"]');
+            if (og) og.setAttribute('content', location.origin + location.pathname);
+        } catch (e) {}
+        /* 已售數量（真實訂單） */
+        window.__soldCounts = {};
+        function loadSold() {
+            if (typeof supabase === 'undefined') return;
+            supabase.rpc('product_sold_counts').then(function (r) {
+                if (r.error || !Array.isArray(r.data)) return;
+                r.data.forEach(function (row) { window.__soldCounts[row.product_id] = Number(row.sold) || 0; });
+                if (typeof renderProducts === 'function') renderProducts();
+            }).catch(function () {});
+        }
+        /* 商品直達連結 ?p=ID（廣告落地用） */
+        function openDeepLink() {
+            var m = location.search.match(/[?&]p=(\d+)/);
+            if (!m) return;
+            var id = Number(m[1]);
+            var tries = 0;
+            var t = setInterval(function () {
+                tries++;
+                try {
+                    if (typeof watchData !== 'undefined' && watchData[id] && typeof openProductDetail === 'function') {
+                        clearInterval(t); openProductDetail(id);
+                    } else if (tries > 40) clearInterval(t);
+                } catch (e) { if (tries > 40) clearInterval(t); }
+            }, 250);
+        }
+        /* 分享商品連結 */
+        window.shareProductLink = function (id, name) {
+            var url = location.origin + location.pathname + '?p=' + id;
+            var text = (name || '精選好物') + ' ' + url;
+            if (navigator.share) { navigator.share({ title: name || '', text: text, url: url }).catch(function () {}); return; }
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () {
+                if (typeof showSimpleToast === 'function') showSimpleToast('商品連結已複製');
+            });
+        };
+        /* 商品詳情底部固定購買欄 */
+        function ensureStickyBar() {
+            if (document.getElementById('pdStickyBar')) return;
+            var bar = document.createElement('div');
+            bar.id = 'pdStickyBar';
+            bar.style.cssText = 'position:fixed; left:0; right:0; bottom:0; z-index:2147483000; display:none; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); border-top:1px solid #e7e9eb; box-shadow:0 -4px 16px rgba(0,0,0,.08);';
+            bar.innerHTML = '<button type="button" id="pdStickyShare" style="flex:0 0 auto; padding:13px 16px; border:1px solid #d9dde3; border-radius:10px; background:#fff; font-size:15px; cursor:pointer;">🔗 分享</button>'
+                + '<button type="button" id="pdStickyBuy" style="flex:1; padding:13px; border:0; border-radius:10px; background:#e8590c; color:#fff; font-size:16px; font-weight:800; cursor:pointer;">立即購買（貨到付款）</button>';
+            document.body.appendChild(bar);
+            document.getElementById('pdStickyBuy').addEventListener('click', function () {
+                if (typeof pdBuyNow === 'function') pdBuyNow();
+            });
+            document.getElementById('pdStickyShare').addEventListener('click', function () {
+                try {
+                    var id = (typeof PD_CURRENT_ID !== 'undefined') ? PD_CURRENT_ID : null;
+                    var name = (id != null && typeof watchData !== 'undefined' && watchData[id]) ? watchData[id].name : '';
+                    if (id != null) shareProductLink(id, name);
+                } catch (e) {}
+            });
+            setInterval(function () {
+                var pd = document.getElementById('productDetailPage');
+                var open = false;
+                try { open = !!(pd && (pd.classList.contains('active') || pd.classList.contains('open') || pd.style.display === 'block' || pd.style.display === 'flex')); } catch (e) {}
+                bar.style.display = open ? 'flex' : 'none';
+            }, 400);
+        }
+        document.addEventListener('DOMContentLoaded', function () { loadSold(); openDeepLink(); ensureStickyBar(); });
+        if (document.readyState !== 'loading') { loadSold(); openDeepLink(); ensureStickyBar(); }
     })();
     </script>
 </body>
