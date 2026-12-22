@@ -1,37 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1130809799848386');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>尊享腕錶 精品展示</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://ncebylvmcnrrayqbwtog.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+    <title>尊享嚴選｜台灣精選好物</title>
 
-    <meta property="og:title" content="尊享腕錶 精品展示 | 嚴選高質感腕錶">
-    <meta property="og:description" content="精選多款經典腕錶，全台貨到付款、7天鑑賞期。立即加入 LINE 獲取專屬報價！">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop">
+    <meta property="og:title" content="尊享嚴選｜台灣精選好物">
+    <meta property="og:description" content="水晶飾品、家居生活、3C小物、送禮好物多類精選。實拍出貨、貨到付款、破損包換，加入 LINE 獲取專屬折扣！">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://a69bdc55b7072956e.app.workbuddy.host/">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="尊享腕錶 精品展示｜嚴選高質感腕錶">
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop">
-    <meta name="description" content="精選多款經典腕錶，超商取貨免運、貨到付款、7 天鑑賞期。">
+    <meta name="twitter:title" content="尊享嚴選｜台灣精選好物">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop">
+    <meta name="description" content="多類精選好物，超商取貨、宅配配送、貨到付款、7 天鑑賞期。">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icon-192.png">
 
@@ -105,7 +92,6 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         .product-image-wrapper { position: relative; width: 100%; height: 220px; overflow: hidden; cursor: zoom-in; background-color: #f9f9f9; }
         .product-image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, opacity 0.4s; opacity: 0; }
         .product-image-wrapper img.loaded { opacity: 1; }
-        .product-image-wrapper video { width: 100%; height: 100%; object-fit: cover; background: #000; }
         .product-card:hover .product-image-wrapper img { transform: scale(1.08); }
 
         .loader { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; border: 3px solid rgba(0, 82, 217, 0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; z-index: 1; }
@@ -500,7 +486,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         @keyframes aiDots { 0% { content: ''; } 25% { content: '·'; } 50% { content: '··'; } 75% { content: '···'; } 100% { content: ''; } }
 
 
-        /* ==================== 京東式首頁（腕錶店專屬版） ==================== */
+        /* ==================== 京東式首頁（多產品綜合店版） ==================== */
         :root {
             --jd-red: #e1251b;
             --jd-red-dark: #c81d14;
@@ -623,37 +609,6 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         .jd-nav .category-btn.active::after { content: ''; position: absolute; left: 17px; right: 17px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--jd-red); }
         .jd-nav .category-btn b { color: var(--jd-red); }
         .jd-nav-note { flex: none; color: #9aa0aa; font-size: 12px; }
-        /* 二級分類（小類）橫條：選了大類才出現 */
-        .sub-cat-bar { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 14px; background: #fff; border: 1px solid #f0efe9; border-radius: 10px; }
-        .sub-cat-label { flex: none; font-size: 12px; font-weight: 700; color: #9aa0aa; letter-spacing: 1px; }
-        .sub-cat-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-        .sub-cat-tabs::-webkit-scrollbar { display: none; }
-        .sub-cat-btn { flex: none; border: 1px solid #e8e6e1; background: #faf8f4; color: #5c6470; padding: 7px 15px; border-radius: 999px; font-size: 13px; cursor: pointer; white-space: nowrap; transition: .2s; }
-        .sub-cat-btn:hover { border-color: var(--jd-red); color: var(--jd-red); }
-        .sub-cat-btn.active { background: var(--jd-red); color: #fff; border-color: var(--jd-red); font-weight: 600; }
-        @media(max-width:640px){ .sub-cat-bar { padding: 9px 10px; gap: 8px; } .sub-cat-btn { padding: 6px 12px; font-size: 12px; } }
-        /* 大型分類面板：左側大類導覽 + 右側分組行「分組名 > 小類標籤」 */
-        .jd-mega-wrap { position: relative; flex: none; }
-        .jd-mega-btn { border: 0; background: var(--jd-red); color: #fff; font-size: 13.5px; font-weight: 700; padding: 15px 18px; cursor: pointer; white-space: nowrap; }
-        .jd-mega-btn:hover { background: #d93626; }
-        .jd-mega { position: absolute; top: 100%; left: 0; width: min(1000px, 94vw); height: 520px; background: #fff; border: 1px solid #eceef1; border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 18px 44px rgba(20,26,38,.16); z-index: 300; display: none; overflow: hidden; }
-        .jd-mega.open { display: flex; }
-        .jd-mega-left { width: 205px; flex: none; background: #f7f8fa; overflow-y: auto; padding: 8px 0; border-right: 1px solid #f0f1f3; }
-        .jd-mega-cat { display: flex; align-items: center; gap: 9px; padding: 11px 14px; font-size: 13px; color: #3d4350; cursor: pointer; white-space: nowrap; }
-        .jd-mega-cat .mi { font-size: 14px; }
-        .jd-mega-cat .arw { margin-left: auto; color: #b9bfc9; font-size: 12px; }
-        .jd-mega-cat:hover, .jd-mega-cat.on { background: #fff; color: var(--jd-red); font-weight: 700; }
-        .jd-mega-cat.on .arw { color: var(--jd-red); }
-        .jd-mega-right { flex: 1; overflow-y: auto; padding: 14px 24px 22px; }
-        .jd-mega-group { display: flex; gap: 16px; align-items: flex-start; padding: 13px 0; border-bottom: 1px dashed #f0f1f3; }
-        .jd-mega-gname { flex: none; width: 100px; font-size: 13px; font-weight: 700; color: #3d4350; cursor: pointer; }
-        .jd-mega-gname:hover { color: var(--jd-red); }
-        .jd-mega-gname b { color: #c9cdd4; font-weight: 400; margin-left: 4px; }
-        .jd-mega-items { display: flex; flex-wrap: wrap; gap: 9px 20px; }
-        .jd-mega-item { font-size: 12.5px; color: #6b7280; cursor: pointer; white-space: nowrap; }
-        .jd-mega-item:hover { color: var(--jd-red); text-decoration: underline; }
-        .jd-mega-empty { color: #a8adb5; font-size: 13px; padding: 30px 0; }
-        @media(max-width:640px){ .jd-mega { width: 96vw; height: 460px; } .jd-mega-left { width: 118px; } .jd-mega-cat { padding: 10px 8px; font-size: 12px; } .jd-mega-right { padding: 12px 14px; } .jd-mega-gname { width: 76px; font-size: 12px; } .jd-mega-btn { padding: 14px 11px; font-size: 12px; } }
 
         .jd-main { width: 100%; padding: 22px 0 50px; }
         .jd-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
@@ -911,6 +866,68 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             } catch (e) {}
         })();
     </script>
+
+    <style>
+        .jd-cat-entry { width:100%; max-width:1200px; margin:0 auto 8px; }
+        .jd-cat-entry-head { display:flex; align-items:baseline; gap:12px; margin:18px 0 12px; }
+        .jd-cat-entry-head span { font-size:11px; letter-spacing:2px; color:#999; }
+        .jd-cat-entry-head h2 { margin:0; font-size:20px; color:var(--text-dark); }
+        .jd-cat-entry-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+        .jd-cat-card { display:flex; align-items:center; gap:12px; padding:16px; background:#fff; border:1px solid var(--td-border); border-radius:12px; cursor:pointer; text-align:left; font:inherit; transition:.2s; box-shadow:var(--td-shadow); }
+        .jd-cat-card:hover { transform:translateY(-2px); border-color:var(--gold); }
+        .jd-cat-card .ico { font-size:26px; line-height:1; }
+        .jd-cat-card b { display:block; font-size:15px; color:var(--text-dark); }
+        .jd-cat-card small { color:var(--text-gray); font-size:12px; }
+        .jd-cat-card.active { border-color:var(--gold); background:#f2f6ff; }
+        @media (max-width:640px){ .jd-cat-entry-grid{grid-template-columns:repeat(2,1fr);} }
+    </style>
+
+    <!-- opt-v1 優化版：手機體驗 / 轉換 / 載入 -->
+    <style id="opt-v1-css">
+        html { -webkit-text-size-adjust: 100%; }
+        body { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+        /* opt-v2：頂部固定（Logo/搜尋/購物車/分類導航滑動時一直都在） */
+        html, body { overflow-x: hidden; overflow-x: clip; } /* hidden 會讓 sticky 失效，clip 不會 */
+        .jd-header { position: sticky !important; top: 0 !important; z-index: 1200; }
+        .jd-header.is-stuck { box-shadow: 0 6px 20px rgba(20,23,28,.12); }
+        #shop, .product-grid, .jd-cat-entry { scroll-margin-top: 150px; }
+        @media (max-width: 560px) {
+            .jd-header-main { padding: 8px 0 6px; gap: 8px 12px; }
+            .jd-hotwords { display: none; } /* 手機固定時省高度，熱門詞首頁其他地方還有 */
+            .jd-logo-icon { width: 34px; height: 34px; font-size: 18px; border-radius: 9px; }
+            .jd-logo-text b { font-size: 15px; }
+            .jd-logo-text small { display: none; }
+            .jd-filterbar { top: 132px; } /* 固定在頭部下方 */
+            #shop, .product-grid, .jd-cat-entry { scroll-margin-top: 190px; }
+        }
+        .product-info h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; }
+        .product-info p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .product-image-wrapper { aspect-ratio: 1 / 1; height: auto; }
+        .card-actions .claim-btn, .card-actions .card-icon-btn { min-height: 42px; }
+        .category-btn { min-height: 40px; }
+        #sortSelect { min-height: 38px; font-size: 14px !important; padding: 6px 10px !important; }
+        .empty-action { margin-top: 16px; padding: 12px 28px; border: none; border-radius: 999px; background: var(--jd-red, #e63946); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .sk-card { background: #fff; border: 1px solid #e7e9eb; border-radius: 10px; overflow: hidden; }
+        .sk-img { aspect-ratio: 1/1; background: linear-gradient(100deg,#f0f1f3 40%,#e4e6ea 50%,#f0f1f3 60%); background-size: 200% 100%; animation: skMove 1.2s infinite; }
+        .sk-line { height: 14px; margin: 14px; border-radius: 6px; background: #eef0f2; }
+        .sk-line.short { width: 55%; }
+        @keyframes skMove { to { background-position: -200% 0; } }
+        #backTopBtn { position: fixed; right: 18px; bottom: calc(150px + env(safe-area-inset-bottom)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e7e9eb; background: #fff; color: #3d4350; font-size: 18px; box-shadow: 0 6px 18px rgba(0,0,0,.12); cursor: pointer; z-index: 1490; opacity: 0; visibility: hidden; transition: .25s; }
+        #backTopBtn.show { opacity: 1; visibility: visible; }
+        :focus-visible { outline: 2px solid #0052d9; outline-offset: 2px; }
+        @media (max-width: 768px) {
+            /* iOS 輸入框小於 16px 會自動放大頁面，結帳最容易在這裡跑掉 */
+            input, select, textarea { font-size: 16px !important; }
+            .m-nav { height: calc(58px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
+            body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+            .jd-filterbar { position: sticky; top: 35px; z-index: 800; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); padding: 8px 10px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+            #backTopBtn { bottom: calc(190px + env(safe-area-inset-bottom)); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-text, .sk-img, .live-dot, .online-dot { animation: none !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
 </head>
 <body>
 
@@ -942,7 +959,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         <div class="jd-container jd-topbar-inner">
             <div class="jd-location">📍 配送至：台灣全區</div>
             <div class="jd-top-links">
-                <span class="jd-hello" id="jdHello">你好，歡迎來到尊享腕錶</span>
+                <span class="jd-hello" id="jdHello">你好，歡迎來到尊享嚴選</span>
                 <a onclick="openOrderLookup()">我的訂單</a>
                 <a onclick="openFavModal()">我的收藏</a>
                 <a href="https://line.me/ti/p/vCEhGhnT9Z?openExternalBrowser=1" target="_blank">LINE 客服</a>
@@ -961,19 +978,22 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
     <header class="jd-header">
         <div class="jd-container jd-header-main">
             <a class="jd-logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
-                <span class="jd-logo-icon">⌚</span>
+                <span class="jd-logo-icon">🛍️</span>
                 <span class="jd-logo-text"><b>尊享嚴選</b><small>PREMIUM SELECT</small></span>
             </a>
 
             <div class="jd-search">
                 <div class="jd-search-box">
-                    <input type="text" id="searchInput" placeholder="搜尋商品名稱、分類或關鍵字…" oninput="filterProducts()" aria-label="搜尋商品">
+                    <input type="search" id="searchInput" placeholder="搜尋商品名稱、分類或關鍵字…" oninput="filterProducts()" aria-label="搜尋商品" inputmode="search" enterkeyhint="search" autocomplete="off">
                     <button type="button" onclick="filterProducts()">搜尋</button>
                 </div>
                 <div class="jd-hotwords">
                     熱門：
+                    <a onclick="quickSearch('水晶盆栽')">水晶盆栽</a>
+                    <a onclick="quickSearch('水晶手串')">水晶手串</a>
+                    <a onclick="quickSearch('迷你手機')">迷你手機</a>
+                    <a onclick="quickSearch('送禮')">送禮推薦</a>
                     <a onclick="document.getElementById('searchInput').value='';selectCategoryByName('全部')">全部商品</a>
-                    <a onclick="openFavModal()">我的收藏</a>
                 </div>
             </div>
 
@@ -986,13 +1006,6 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
 
         <nav class="jd-nav">
             <div class="jd-container jd-nav-inner">
-                <div class="jd-mega-wrap">
-                    <button type="button" class="jd-mega-btn" id="megaBtn" onclick="toggleCategoryPanel(event)">☰ 全部商品分類</button>
-                    <div class="jd-mega" id="categoryPanel" aria-label="全部分類面板">
-                        <div class="jd-mega-left" id="megaCats"></div>
-                        <div class="jd-mega-right" id="megaGroups"></div>
-                    </div>
-                </div>
                 <div class="category-tabs" id="categoryTabs" aria-label="商品分類"></div>
                 <div class="jd-nav-note">7天鑑賞 · 貨到付款 · 開箱驗貨</div>
             </div>
@@ -1000,23 +1013,17 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
     </header>
 
     <main class="jd-main">
-        <div class="jd-container">
-            <div class="sub-cat-bar" id="subCategoryBar" style="display:none;" aria-label="商品小類">
-                <span class="sub-cat-label">小類</span>
-                <div class="sub-cat-tabs" id="subCategoryTabs"></div>
-            </div>
-        </div>
         <!-- 主視覺：左大橫幅 + 右服務卡 -->
         <section class="jd-hero">
             <div class="jd-hero-banner">
                 <div class="jd-hero-copy">
                     <span class="jd-eyebrow" id="jdEyebrow">PREMIUM SELECT COLLECTION</span>
-                    <h1 id="jdHeroTitle">精選好物<br>找到你的風格</h1>
-                    <p id="jdHeroDesc">多元類型 · 嚴選品質 · 全台貨到付款</p>
+                    <h1 id="jdHeroTitle">多類好物，一站選齊<br>水晶 · 家居 · 3C · 送禮</h1>
+                    <p id="jdHeroDesc">實拍出貨 · 貨到付款 · 破損包換 · 全台配送</p>
                     <button type="button" onclick="document.getElementById('productGrid').scrollIntoView({behavior:'smooth',block:'start'})">立即選購 <span>→</span></button>
                 </div>
-                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop" alt="精選腕錶" id="jdHeroImg" fetchpriority="high">
-                <div class="jd-hero-stats" id="jdHeroStats">🏆 全台累計服務 <span id="realOrderCount">12,580</span> 人次</div>
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop" alt="尊享嚴選精選好物" id="jdHeroImg" fetchpriority="high">
+                <div class="jd-hero-stats" id="jdHeroStats">🚚 全台配送 · 超商 / 宅配 · 貨到付款</div>
             </div>
 
             <aside class="jd-hero-side">
@@ -1050,47 +1057,38 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             <div><span>🎁</span><b>專屬折扣</b><small>客服發碼</small></div>
         </section>
 
+
+        <!-- 熱門分類入口 -->
+        <section class="jd-cat-entry" aria-label="熱門分類">
+            <div class="jd-cat-entry-head"><span>SHOP BY CATEGORY</span><h2>熱門分類</h2></div>
+            <div class="jd-cat-entry-grid" id="catEntryGrid"></div>
+        </section>
+
         <!-- 商品區 -->
         <section class="jd-product-section" id="shop">
             <div class="jd-section-head">
                 <div><span class="jd-section-kicker">RECOMMENDED</span><h2>為你精選</h2></div>
-                <p>每一件，都值得細看</p>
+                <p>水晶飾品、家居生活、3C小物、送禮好物，持續上架中</p>
             </div>
             <div class="jd-filterbar">
-                <div class="jd-filter-tip"><span>✨</span> 收藏喜愛款式，結帳更快速</div>
-                <div class="jd-sort-label">綜合推薦 <span>⌄</span></div>
+                <div class="jd-filter-tip"><span>✨</span> 點上方分類快速找商品，收藏喜愛款式結帳更快速</div>
+                <label class="jd-sort-label">排序 <select id="sortSelect" onchange="setSort(this.value)" aria-label="商品排序" style="border:1px solid #e7e9eb;border-radius:6px;padding:5px 8px;font-size:12px;background:#fff;color:#3d4350;"><option value="recommend">綜合推薦</option><option value="newest">最新上架</option><option value="priceAsc">價格低到高</option><option value="priceDesc">價格高到低</option></select></label>
             </div>
-            <div class="product-grid" id="productGrid"></div>
+            <div class="product-grid" id="productGrid" aria-busy="true"><div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div><div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div><div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div><div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div><div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div><div class="sk-card"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div></div></div>
         </section>
     </main>
 
     <!-- 買家實拍 -->
-    <div class="buyer-show-section">
-        <h3 class="buyer-show-title">📸 真實買家實拍反饋 (點擊看大圖)</h3>
-        <div class="buyer-show-scroll" id="jdBuyerShows">
-            <div class="buyer-show-card">
-                <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=400" style="cursor: zoom-in;" loading="lazy" decoding="async" onclick="openImageLightbox(this.src)" alt="買家秀">
-                <p>"實體真的超美！戴去聚會朋友以為我花了好幾十萬，物流也很快！"</p>
-                <span>- 新北市 陳先生 (購買：經典水鬼款)</span>
-            </div>
-            <div class="buyer-show-card">
-                <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=400" style="cursor: zoom-in;" loading="lazy" decoding="async" onclick="openImageLightbox(this.src)" alt="買家秀">
-                <p>"包裝很嚴實，開箱那一刻真的有驚豔到，客服回覆也很即時。"</p>
-                <span>- 台中市 林小姐 (購買：奢華運動款)</span>
-            </div>
-            <div class="buyer-show-card">
-                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=400" style="cursor: zoom-in;" loading="lazy" decoding="async" onclick="openImageLightbox(this.src)" alt="買家秀">
-                <p>"原本很怕貨到付款買到假的，結果質感直接拉滿，絕對物超所值！"</p>
-                <span>- 高雄市 張先生 (購買：經典黑面款)</span>
-            </div>
-        </div>
+    <div class="buyer-show-section" id="buyerShowSection" style="display:none;">
+        <h3 class="buyer-show-title">📸 買家實拍反饋 (點擊看大圖)</h3>
+        <div class="buyer-show-scroll" id="jdBuyerShows"></div>
     </div>
 
     <div class="faq-section" id="jdFaqSection">
         <h2>💡 常見問題 (FAQ)</h2>
         <div class="faq-item">
-            <div class="faq-question" onclick="toggleFaq(this)">Q1: 請問品質有保固嗎？ <span>▼</span></div>
-            <div class="faq-answer">我們所有商品皆為嚴選品質保證，並提供 7 天鑑賞期。若收到商品有任何非人為瑕疵，均可聯繫客服辦理退換貨。</div>
+            <div class="faq-question" onclick="toggleFaq(this)">Q1: 商品品質如何？有保固嗎？ <span>▼</span></div>
+            <div class="faq-answer">實拍出貨、不換貨；天然水晶等材質的礦缺與紋理會在商品頁先講清楚，收到破損包換。保固依各商品頁標示，並提供 7 天鑑賞期。</div>
         </div>
         <div class="faq-item">
             <div class="faq-question" onclick="toggleFaq(this)">Q2: 付款方式有哪些？ <span>▼</span></div>
@@ -1098,7 +1096,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         </div>
         <div class="faq-item">
             <div class="faq-question" onclick="toggleFaq(this)">Q3: 下單後多久會出貨？ <span>▼</span></div>
-            <div class="faq-answer">確認訂單後，我們會在第 1-3 個工作天內安排出貨。出貨後會將物流單號發送至您的 LINE，請耐心等候。</div>
+            <div class="faq-answer">現貨商品確認訂單後 1-3 個工作天內出貨，超商取貨約 2-3 天、宅配約 1-2 天送達。出貨後可到「我的訂單」查物流單號。</div>
         </div>
     </div>
 
@@ -1109,8 +1107,8 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             <a onclick="openLegal('terms')">服務條款</a> |
             <a onclick="openLegal('return')">退換貨政策</a>
         </div>
-        <div id="jdFooterText">&copy; 2026 尊享腕錶 精品展示. All rights reserved.</div>
-        <div id="jdFooterNote" style="font-size: 11px; margin-top: 10px; color: #999;">本網站商品均為嚴選品質，售出前皆經過嚴格品檢。</div>
+        <div id="jdFooterText">&copy; 2026 尊享嚴選｜台灣精選好物. All rights reserved.</div>
+        <div id="jdFooterNote" style="font-size: 11px; margin-top: 10px; color: #999;">實拍出貨、不換貨；天然材質礦缺先講，破損包換。</div>
     </div>
 
     <div class="modal-overlay legal-modal" id="legalModal">
@@ -1141,7 +1139,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             <h2 style="text-align: left;">🔍 查詢訂單進度</h2>
             <p style="font-size: 13px; color: #6b7280; text-align: left; margin: 4px 0 14px;">輸入下單時填寫的手機號碼即可查詢</p>
             <div class="input-group" data-icon="📞">
-                <input type="tel" id="lookupPhone" placeholder="請輸入 10 碼手機號碼" maxlength="14">
+                <input type="tel" id="lookupPhone" placeholder="請輸入 10 碼手機號碼" maxlength="14" inputmode="numeric" autocomplete="tel">
             </div>
             <button type="button" class="submit-btn" onclick="doOrderLookup()" style="background:#0052d9; color:#fff; border-color:#0052d9;">查詢我的訂單</button>
             <div id="lookupResult" style="margin-top: 14px; text-align: left; font-size: 13.5px;"></div>
@@ -1170,14 +1168,14 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 </div>
                 <div class="price-display-box">
                     <p>您選擇的商品：</p>
-                    <h3 id="modalProductName">手錶名稱</h3>
+                    <h3 id="modalProductName">商品名稱</h3>
                     <div class="price-line" id="modalPriceRow"></div>
                     <div class="trust-badges">
                         <span>🛡 7 天鑑賞期</span>
                         <span>📦 拆箱驗貨</span>
                         <span>🔒 隱私包裝</span>
                     </div>
-                    <div class="viewer-count">
+                    <div class="viewer-count" style="display:none;">
                         🔥 今日已有 <span id="randomViewerCount">15</span> 人查看此商品
                     </div>
                     <div style="display:flex; justify-content:center; margin-top:10px;">
@@ -1205,10 +1203,10 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
 
                 <form id="shippingForm" onsubmit="event.preventDefault();">
                     <div class="input-group" data-icon="👤">
-                        <input type="text" id="custName" placeholder="請輸入收件人姓名" maxlength="30" required>
+                        <input type="text" id="custName" placeholder="請輸入收件人姓名" maxlength="30" autocomplete="name" enterkeyhint="next" required>
                     </div>
                     <div class="input-group" data-icon="📞">
-                        <input type="tel" id="custPhone" placeholder="請輸入 10 碼手機號碼" pattern="09[0-9]{8}" maxlength="14" title="請輸入 09 開頭的 10 碼手機號碼" required>
+                        <input type="tel" id="custPhone" placeholder="請輸入 10 碼手機號碼（09開頭）" pattern="09[0-9]{8}" maxlength="14" inputmode="numeric" autocomplete="tel" enterkeyhint="next" title="請輸入 09 開頭的 10 碼手機號碼" required>
                     </div>
                     <div class="ship-pick" id="shipPick">
                         <p class="ship-pick-title">🚚 請選擇配送方式</p>
@@ -1230,13 +1228,13 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                     </div>
                     <div class="ship-fee-line" id="shipFeeLine"></div>
                     <div class="promo-row">
-                        <input type="text" id="promoInput" placeholder="輸入客服提供的優惠碼" maxlength="20">
+                        <input type="text" id="promoInput" placeholder="輸入客服提供的優惠碼（選填）" maxlength="20" autocomplete="off" autocapitalize="characters">
                         <button type="button" onclick="applyPromo()">套用</button>
                     </div>
                     <div class="promo-ok" id="promoOk" style="display:none;"></div>
                     <div class="promo-hints" id="promoHints"></div>
                     <div class="input-group" data-icon="🏪" id="storeGroup">
-                        <input type="text" id="custStore" placeholder="請輸入取貨門市（例：忠孝門市 / 店號）" maxlength="60">
+                        <input type="text" id="custStore" placeholder="請輸入取貨門市（例：忠孝門市 / 店號）" maxlength="60" autocomplete="off" enterkeyhint="done">
                     </div>
                     <div class="input-group" data-icon="🏙️" id="cityGroup" style="display:none;">
                         <select id="custCity">
@@ -1266,7 +1264,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                         </select>
                     </div>
                     <div class="input-group" data-icon="📍" id="addrGroup" style="display:none;">
-                        <input type="text" id="custAddress" placeholder="請輸入鄉鎮市區 + 街道門牌" maxlength="100">
+                        <input type="text" id="custAddress" placeholder="請輸入鄉鎮市區 + 街道門牌" maxlength="100" autocomplete="street-address" enterkeyhint="done">
                     </div>
 
                     <div class="deliver-tip">
@@ -1279,7 +1277,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                         ✅ 本公司安心承諾：<br>
                         1. 100% 貨到付款，確認質感再付錢。<br>
                         2. 支持拆箱驗貨，不滿意直接拒收。<br>
-                        3. 外包裝「絕無」精品字樣，隱私 100%。<br>
+                        3. 外包裝不標示商品內容，保護您的隱私。<br>
                         4. 7天無條件退換貨，運費我們吸收。
                     </div>
 
@@ -1289,18 +1287,18 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                     </div>
 
                     <button type="button" class="submit-btn" id="submitBtn">
-                        🔒 確認送出，加 LINE 獲取報價
+                        🔒 確認下單（貨到付款）
                     </button>
                     <div style="font-size:11px; color:#999; margin-top:8px; text-align:center; line-height:1.5;">
-                        送出後請加入 LINE，才能收到訂單進度與客服通知
+                        送出後客服會確認訂單並安排出貨；加入 LINE 可收到出貨通知
                     </div>
                 </form>
             </div>
 
             <div id="successContainer" style="display: none;">
-                <h2 style="color: #00a000; margin-bottom: 10px;">✅ 已收到您的預約！</h2>
+                <h2 style="color: #00a000; margin-bottom: 10px;">✅ 訂單已送出！</h2>
                 <p style="color: var(--text-gray); margin-bottom: 16px; font-size: 14px;">
-                    系統已收到您的資料！<br>點下方按鈕直接聯繫客服，馬上為您報價。
+                    我們會盡快確認訂單並安排出貨，貨到再付款。<br>想查進度或修改資料，點下方聯繫客服。
                 </p>
 
                 <a id="mobile-line-btn" href="https://line.me/ti/p/vCEhGhnT9Z?openExternalBrowser=1" target="_blank" rel="noopener"
@@ -1478,7 +1476,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             <div class="chat-header-info">
                 <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=50" class="chat-header-avatar" alt="小美" id="jdChatAvatar">
                 <div class="chat-header-text">
-                    <div class="chat-header-name" id="jdChatName">尊享腕錶客服 - 小美</div>
+                    <div class="chat-header-name" id="jdChatName">尊享嚴選客服 - 小美</div>
                     <div class="chat-header-status">在線中，秒回覆</div>
                 </div>
             </div>
@@ -1499,7 +1497,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         </div>
         <div class="chat-body" id="chatBody">
             <div class="chat-welcome">
-                <span id="jdChatWelcome">👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？</span>
+                <span id="jdChatWelcome">👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？</span>
                 <div style="margin-top:10px; padding:10px; background:#fff8e1; border:1px dashed #0052d9; border-radius:8px; color:#8a6d3b; font-size:12px; line-height:1.6; text-align:left;">
                     ⚠️ 關閉網頁後就收不到客服訊息了<br>
                     建議先加入我們的 LINE 官方帳號 👇
@@ -2075,7 +2073,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 { code: 'fr',    label: 'Français', enabled: true, builtin: true },
                 { code: 'de',    label: 'Deutsch',  enabled: true, builtin: true }
             ];
-            const AI_PERSONA = '你是這家腕錶商店的線上客服助理。請用「繁體中文」簡潔友善地回答客人關於商品、價格、發貨、物流、退換售後的問題。規則：1) 只回答與本店購物相關的問題，其他話題婉轉帶回購物；2) 不確定的資訊（例如具體庫存、議價）不要編造，請客人留言等待人工客服回覆；3) 回覆控制在 120 字以內。';
+            const AI_PERSONA = '你是「尊享嚴選」多產品綜合商店的線上客服助理，本店販售水晶飾品、家居生活、3C小物、送禮好物等多類商品。請用「繁體中文」簡潔友善地回答客人關於商品、價格、發貨、物流、退換售後的問題。規則：1) 只回答與本店購物相關的問題，其他話題婉轉帶回購物；2) 不確定的資訊（例如具體庫存、議價）不要編造，請客人留言等待人工客服回覆；3) 回覆控制在 120 字以內。';
             const DEFAULTS = {
                 currency: { symbol: '$', code: 'TWD', label: '台幣', rate: 1, position: 'before', decimals: 0, thousands: true },
                 languages: BUILTIN_LANGS,
@@ -2093,8 +2091,8 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                         { k: '退,換,退貨,換貨,售後', a: '收到商品 7 天內、未使用且包裝完整可申請退換。直接在這裡留言說明問題，我們會盡快為您處理。' },
                         { k: '運費,免運,郵費', a: '🏪 超商取貨免運費；🚚 宅配運費 $100，消費滿 $3000 免運。' },
                         { k: '付款,支付,付款方式,貨到付款,轉帳', a: '超商取貨支援貨到付款；宅配可選貨到付款或 ATM 轉帳，下單時選擇即可。' },
-                        { k: '尺寸,錶徑,大小,手圍', a: '各款尺寸以商品頁規格為準。您可以告訴我手圍或偏好，我幫您推薦合適的款式。' },
-                        { k: '品質,真偽,保固,保修', a: '本店商品出貨前皆經過嚴格品檢，提供一年保固；非人為損壞可免費維修。' }
+                        { k: '尺寸,大小,規格,顏色,款式', a: '各商品的尺寸、顏色與規格以商品頁標示為準。您可以告訴我想找的類型或預算，我幫您推薦合適的商品。' },
+                        { k: '品質,保固,保修,瑕疵', a: '本店商品出貨前皆經過品檢，實拍出貨、不換貨；天然材質的礦缺或紋理會先講清楚，收到破損包換。保固依各商品頁標示為準。' }
                     ]
                 },
                 geoBlock: {
@@ -2106,23 +2104,35 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 productSpecs: {},
                 productParams: {},
                 productDetailImgs: {},
-                categories: [],
+                categories: [
+                    { name: '熱賣爆款', icon: '🔥' }, { name: '水晶飾品', icon: '🔮' },
+                    { name: '家居生活', icon: '🏠' }, { name: '3C小物', icon: '📱' },
+                    { name: '送禮推薦', icon: '🎁' }, { name: '生活好物', icon: '🛍️' }
+                ],
+                categoryTree: [
+                    { name: '熱賣爆款', icon: '🔥', children: [], groups: [{ name: '人氣推薦', items: ['本週熱賣', '新品上架', '限時優惠'] }] },
+                    { name: '水晶飾品', icon: '🔮', children: [], groups: [{ name: '水晶盆栽', items: ['紫水晶盆栽', '黃水晶盆栽', '粉水晶盆栽'] }, { name: '水晶手串', items: ['粉晶手串', '虎眼石手串', '黑曜石手串', '多寶手串'] }, { name: '開運擺件', items: ['桌面擺件', '店面擺件', '送禮擺件'] }] },
+                    { name: '家居生活', icon: '🏠', children: [], groups: [{ name: '收納整理', items: ['收納用品', '清潔用品'] }, { name: '居家好物', items: ['桌面好物', '廚房好物', '寵物用品'] }] },
+                    { name: '3C小物', icon: '📱', children: [], groups: [{ name: '手機平板', items: ['迷你手機', '備用機', '學生機', '長輩機'] }, { name: '電子配件', items: ['耳機', '充電配件', '錄音設備'] }] },
+                    { name: '送禮推薦', icon: '🎁', children: [], groups: [{ name: '節日送禮', items: ['新年禮品', '生日禮物', '開幕賀禮'] }, { name: '實用禮品', items: ['送長輩', '送朋友', '送客戶'] }] },
+                    { name: '生活好物', icon: '🛍️', children: [], groups: [{ name: '日常用品', items: ['個人用品', '戶外用品'] }] }
+                ],
                 brand: {
-                    siteName: '尊享腕錶 精品展示',
-                    shortName: '尊享腕錶',
+                    siteName: '尊享嚴選｜台灣精選好物',
+                    shortName: '尊享嚴選',
                     eyebrow: 'PREMIUM SELECT COLLECTION',
-                    heroTitle1: '精選好物',
-                    heroTitle2: '找到你的風格',
-                    heroDesc: '多元類型 · 嚴選品質 · 全台貨到付款',
-                    heroImage: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop',
-                    heroStatPrefix: '🏆 全台累計服務',
+                    heroTitle1: '多類好物，一站選齊',
+                    heroTitle2: '水晶 · 家居 · 3C · 送禮',
+                    heroDesc: '實拍出貨 · 貨到付款 · 破損包換 · 全台配送',
+                    heroImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop',
+                    heroStatPrefix: '🚚 全台配送 · 超商 / 宅配 · 貨到付款',
                     serviceName: '小美',
                     serviceTitle: '真人客服 · 小美',
                     serviceDesc: '一對一在線解答',
                     serviceAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop',
-                    greeting: '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？',
-                    footerText: '© 2026 尊享腕錶 精品展示. All rights reserved.',
-                    footerNote: '本網站商品均為嚴選品質，售出前皆經過嚴格品檢。'
+                    greeting: '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？',
+                    footerText: '© 2026 尊享嚴選｜台灣精選好物. All rights reserved.',
+                    footerNote: '實拍出貨、不換貨；天然材質礦缺先講，破損包換。'
                 },
                 homepage: {
                     services: [
@@ -2132,15 +2142,12 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                         { icon: '🛡️', title: '7天鑑賞', sub: '購物無憂' },
                         { icon: '🎁', title: '專屬折扣', sub: '客服發碼' }
                     ],
-                    buyerShows: [
-                        { image: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=400', text: '實體真的超美！戴去聚會朋友以為我花了好幾十萬，物流也很快！', author: '新北市 陳先生 (購買：經典水鬼款)' },
-                        { image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=400', text: '包裝很嚴實，開箱那一刻真的有驚豔到，客服回覆也很即時。', author: '台中市 林小姐 (購買：奢華運動款)' },
-                        { image: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=400', text: '原本很怕貨到付款買到假的，結果質感直接拉滿，絕對物超所值！', author: '高雄市 張先生 (購買：經典黑面款)' }
-                    ],
+                    buyerShows: [], /* 真實買家秀請在後台「站點設定」填寫，填了前台才顯示 */
                     faqs: [
-                        { q: 'Q1: 請問品質有保固嗎？', a: '我們所有商品皆為嚴選品質保證，並提供 7 天鑑賞期。若收到商品有任何非人為瑕疵，均可聯繫客服辦理退換貨。' },
+                        { q: 'Q1: 商品品質如何？有保固嗎？', a: '實拍出貨、不換貨；天然水晶等材質的礦缺與紋理會在商品頁先講清楚，收到破損包換。保固依各商品頁標示，並提供 7 天鑑賞期。' },
                         { q: 'Q2: 付款方式有哪些？', a: '本網站一律採用「貨到付款」。您只需填寫收件資訊，待商品送達時將款項交給物流司機即可，安全有保障。' },
-                        { q: 'Q3: 下單後多久會出貨？', a: '確認訂單後，我們會在第 1-3 個工作天內安排出貨。出貨後會將物流單號發送至您的 LINE，請耐心等候。' }
+                        { q: 'Q3: 下單後多久會出貨？', a: '現貨商品確認訂單後 1-3 個工作天內出貨，超商取貨約 2-3 天、宅配約 1-2 天送達。出貨後可到「我的訂單」查物流單號。' },
+                        { q: 'Q4: 想找的商品沒看到怎麼辦？', a: '本店商品會持續上架更新。找不到想要的類型，直接點右下角客服或加 LINE 告訴我們，我們幫您找。' }
                     ]
                 }
             };
@@ -2162,10 +2169,48 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 });
                 return out;
             }
+
+            /* ===== 多產品店遷移：舊手錶店設定自動換成綜合店（只換手錶字樣的欄位，不動其他自訂） ===== */
+            function normalizeLegacy(c) {
+                try {
+                    var watchRe = /腕錶|手錶|手表/;
+                    if (!c.brand) c.brand = {};
+                    if (watchRe.test(String(c.brand.siteName || '')) || watchRe.test(String(c.brand.shortName || '')) || watchRe.test(String(c.brand.greeting || ''))) {
+                        c.brand.siteName = DEFAULTS.brand.siteName;
+                        c.brand.shortName = DEFAULTS.brand.shortName;
+                        c.brand.greeting = DEFAULTS.brand.greeting;
+                        c.brand.footerText = DEFAULTS.brand.footerText;
+                        if (String(c.brand.heroImage || '').indexOf('1523170335258') >= 0) c.brand.heroImage = DEFAULTS.brand.heroImage;
+                    }
+                    if (c.homepage && Array.isArray(c.homepage.buyerShows) &&
+                        c.homepage.buyerShows.some(function (s) { return /水鬼|腕錶|手錶|經典黑面|奢華運動/.test(String((s && s.text) || '') + String((s && s.author) || '')); })) {
+                        c.homepage.buyerShows = [];
+                    }
+                    if (c.aiChat && watchRe.test(String(c.aiChat.persona || ''))) {
+                        c.aiChat.persona = DEFAULTS.aiChat.persona;
+                        c.aiChat.kb = JSON.parse(JSON.stringify(DEFAULTS.aiChat.kb));
+                    }
+                    var watchCats = ['腕錶','手錶','手表','經典款','運動款','奢華款','潛水款','計時款','商務款','機械錶','石英錶'];
+                    if (Array.isArray(c.categories)) {
+                        c.categories = c.categories.filter(function (x) {
+                            var nm = String((x && typeof x === 'object') ? (x.name || '') : (x || ''));
+                            return watchCats.indexOf(nm) < 0;
+                        });
+                        if (!c.categories.length) c.categories = JSON.parse(JSON.stringify(DEFAULTS.categories));
+                    }
+                    if (Array.isArray(c.categoryTree)) {
+                        c.categoryTree = c.categoryTree.filter(function (n) {
+                            return watchCats.indexOf(String((n && n.name) || '')) < 0;
+                        });
+                        if (!c.categoryTree.length && DEFAULTS.categoryTree) c.categoryTree = JSON.parse(JSON.stringify(DEFAULTS.categoryTree));
+                    }
+                } catch (e) {}
+                return c;
+            }
             function loadLocal() {
                 try {
                     const raw = localStorage.getItem(KEY);
-                    if (raw) return merge(DEFAULTS, JSON.parse(raw));
+                    if (raw) return normalizeLegacy(merge(DEFAULTS, JSON.parse(raw)));
                 } catch (e) {}
                 return clone(DEFAULTS);
             }
@@ -2216,7 +2261,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                     const { data, error } = await supabase.from('site_settings')
                         .select('config').eq('id', 1).maybeSingle();
                     if (!error && data && data.config) {
-                        cfg = merge(DEFAULTS, data.config);
+                        cfg = normalizeLegacy(merge(DEFAULTS, data.config));
                         source = 'db';
                         saveLocal();
                     }
@@ -2354,8 +2399,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         const modalProductName = document.getElementById('modalProductName');
 
         let selectedBudget = '基礎';
-        /* 中性腕錶占位圖：僅在商品完全沒有圖片／影片時使用，避免出現不相關的示意圖 */
-        const fallbackImg = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop';
+        const fallbackImg = 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600&auto=format&fit=crop';
 
         function selectBudget(btn, budget) {
             document.querySelectorAll('.budget-btn').forEach(b => b.classList.remove('active'));
@@ -2367,6 +2411,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         let watchData = {};
         let currentSearch = '';
         let currentCategory = '全部';
+        let currentSort = 'recommend';
+        function setSort(v) { currentSort = v || 'recommend'; loadProducts(false); }
+        function quickSearch(kw) { var inp = document.getElementById('searchInput'); if (inp) inp.value = kw; currentCategory = '全部'; renderCategoryTabs(); currentSearch = kw; loadProducts(false); var g = document.getElementById('productGrid'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         let currentIds = [];
         let renderedCount = 0;
         let totalMatches = 0;
@@ -2374,133 +2421,14 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         let isLoadingPage = false;
         let productsChannel = null;
 
-        const BUILTIN_CATEGORIES = [];
-        const CAT_SEP = ' / ';
-        let productCategories = [];       /* 一級（大類）列表 */
+        const BUILTIN_CATEGORIES = ['熱賣爆款','水晶飾品','家居生活','3C小物','送禮推薦','生活好物'];
+        const BUILTIN_CATEGORY_ICONS = { '熱賣爆款':'🔥','水晶飾品':'🔮','家居生活':'🏠','3C小物':'📱','送禮推薦':'🎁','生活好物':'🛍️' };
+        const LEGACY_WATCH_CATEGORIES = ['腕錶','手錶','手表','經典款','運動款','奢華款','潛水款','計時款','商務款','機械錶','石英錶'];
+        let productCategories = [];
         let categoryIcons = {};
-        let CAT_TREE = [];                /* [{name, children:[]}]，與後台 categoryTree 同步 */
-        let currentSubCategory = '全部';  /* 目前選中的小類，'全部' 代表整的大類 */
 
         function cleanCategory(value) {
             return String(value == null ? '' : value).trim().slice(0, 60);
-        }
-        /* category 為路徑字串：大類 / 分組 / 小類，1~3 段都相容 */
-        const FLAT_GROUP = '全部分類';
-        function tailOf(group, item) {
-            return (group && group !== FLAT_GROUP) ? group + CAT_SEP + item : item;
-        }
-        function splitCategory(v) {
-            const parts = String(v == null ? '' : v).trim().split(CAT_SEP).map(function (s) { return s.trim(); }).filter(Boolean);
-            if (!parts.length) return { parent: '未分類', group: '', child: '', tail: '', parts: [] };
-            return {
-                parent: parts[0],
-                group: parts.length >= 3 ? parts[1] : '',
-                child: parts.length >= 2 ? parts[parts.length - 1] : '',
-                tail: parts.slice(1).join(CAT_SEP),
-                parts: parts
-            };
-        }
-        function joinCategory(parent, tail) {
-            const p = String(parent || '').trim() || '未分類';
-            const c = String(tail || '').trim();
-            return c ? p + CAT_SEP + c : p;
-        }
-        function catGroups(node) {
-            if (!node) return [];
-            if (node.groups && node.groups.length) return node.groups;
-            if (node.children && node.children.length) return [{ name: FLAT_GROUP, items: node.children.slice() }];
-            return [];
-        }
-        /* 某大類下所有「後半段路徑」，供小類條與篩選使用 */
-        function categoryChildren(parent) {
-            const node = CAT_TREE.find(function (n) { return n.name === parent; });
-            const out = [];
-            catGroups(node).forEach(function (g) {
-                g.items.forEach(function (it) {
-                    const t = tailOf(g.name, it);
-                    if (out.indexOf(t) < 0) out.push(t);
-                });
-            });
-            return out;
-        }
-        /* ===== 大型分類面板（左側大類 + 右側分組行） ===== */
-        let currentPanelCat = '';
-        function toggleCategoryPanel(ev) {
-            if (ev) ev.stopPropagation();
-            const panel = document.getElementById('categoryPanel');
-            if (!panel) return;
-            const open = !panel.classList.contains('open');
-            panel.classList.toggle('open', open);
-            if (open) renderCategoryPanel(currentPanelCat || (productCategories[0] || ''));
-        }
-        function closeCategoryPanel() {
-            const panel = document.getElementById('categoryPanel');
-            if (panel) panel.classList.remove('open');
-        }
-        function renderCategoryPanel(cat) {
-            const left = document.getElementById('megaCats');
-            const right = document.getElementById('megaGroups');
-            if (!left || !right) return;
-            const names = productCategories.filter(function (n) { return n && n !== '全部'; });
-            currentPanelCat = names.indexOf(cat) >= 0 ? cat : (names[0] || '');
-            left.innerHTML = names.map(function (n) {
-                return '<div class="jd-mega-cat' + (currentPanelCat === n ? ' on' : '') + '" data-pcat="' + escapeHtmlF(n) + '">' +
-                    '<span class="mi">' + (categoryIcons[n] || '🏷') + '</span>' + escapeHtmlF(n) + '<span class="arw">›</span></div>';
-            }).join('') || '<div class="jd-mega-empty" style="padding:16px;">尚無分類</div>';
-            left.querySelectorAll('[data-pcat]').forEach(function (el) {
-                el.addEventListener('mouseenter', function () { renderCategoryPanel(el.dataset.pcat); });
-                el.addEventListener('click', function () { renderCategoryPanel(el.dataset.pcat); });
-            });
-            const node = CAT_TREE.find(function (n) { return n.name === currentPanelCat; });
-            const groups = catGroups(node);
-            right.innerHTML = groups.length ? groups.map(function (g) {
-                return '<div class="jd-mega-group">' +
-                    '<div class="jd-mega-gname" data-pgroup="' + escapeHtmlF(g.name) + '">' + escapeHtmlF(g.name === FLAT_GROUP ? '全部分類' : g.name) + ' <b>›</b></div>' +
-                    '<div class="jd-mega-items">' + g.items.map(function (it) {
-                        const t = tailOf(g.name, it);
-                        return '<span class="jd-mega-item" data-ptail="' + escapeHtmlF(t) + '">' + escapeHtmlF(it) + '</span>';
-                    }).join('') + '</div></div>';
-            }).join('') : '<div class="jd-mega-empty">此大類尚未設定分組與小類，請到後台「分類管理」新增。</div>';
-            right.querySelectorAll('[data-ptail]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    setCategory(currentPanelCat, null, el.dataset.ptail);
-                    closeCategoryPanel();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-            });
-            right.querySelectorAll('[data-pgroup]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    const g = el.dataset.pgroup;
-                    setCategory(currentPanelCat, null, g === FLAT_GROUP ? '' : g);
-                    closeCategoryPanel();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-            });
-        }
-        document.addEventListener('click', function (e) {
-            if (!e.target.closest || !e.target.closest('.jd-mega-wrap')) closeCategoryPanel();
-        });
-        function renderSubCategoryTabs() {
-            const bar = document.getElementById('subCategoryBar');
-            const box = document.getElementById('subCategoryTabs');
-            if (!bar || !box) return;
-            const kids = currentCategory === '全部' ? [] : categoryChildren(currentCategory);
-            if (!kids.length) { bar.style.display = 'none'; box.innerHTML = ''; return; }
-            bar.style.display = 'flex';
-            const list = ['全部'].concat(kids);
-            box.innerHTML = list.map(function (c) {
-                return '<button type="button" class="sub-cat-btn' + (currentSubCategory === c ? ' active' : '') +
-                    '" data-sub="' + escapeHtmlF(c) + '" aria-pressed="' + (currentSubCategory === c) + '">' +
-                    escapeHtmlF(c === '全部' ? '全部小類' : String(c).split(CAT_SEP).pop()) + '</button>';
-            }).join('');
-            box.querySelectorAll('[data-sub]').forEach(function (b) {
-                b.addEventListener('click', function () { setSubCategory(b.dataset.sub); });
-            });
-        }
-        function setSubCategory(sub) {
-            currentSubCategory = sub || '全部';
-            renderSubCategoryTabs();
-            loadProducts(false);
         }
 
         function renderCategoryTabs() {
@@ -2526,53 +2454,53 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             fav.addEventListener('click', openFavModal);
             box.appendChild(fav);
             updateFavCount();
+            renderCatEntryCards();
+        }
+
+        const CAT_ENTRY_SUB = { '熱賣爆款':'人氣推薦 · 限時優惠', '水晶飾品':'盆栽 · 手串 · 擺件', '家居生活':'收納 · 居家好物', '3C小物':'迷你手機 · 配件', '送禮推薦':'節日 · 開幕 · 生日', '生活好物':'日常實用選物' };
+        function renderCatEntryCards() {
+            const grid = document.getElementById('catEntryGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            productCategories.forEach(function (cat) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'jd-cat-card' + (currentCategory === cat ? ' active' : '');
+                const ico = document.createElement('span'); ico.className = 'ico';
+                ico.textContent = categoryIcons[cat] || '🛍️';
+                const txt = document.createElement('span');
+                const b = document.createElement('b'); b.textContent = cat;
+                const sm = document.createElement('small'); sm.textContent = CAT_ENTRY_SUB[cat] || '點此看此分類商品';
+                txt.appendChild(b); txt.appendChild(sm);
+                btn.appendChild(ico); btn.appendChild(txt);
+                btn.addEventListener('click', function () {
+                    setCategory(cat);
+                    var g = document.getElementById('shop');
+                    if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                grid.appendChild(btn);
+            });
         }
 
         function selectCategoryByName(name) {
-            const s = splitCategory(name);
-            const cat = productCategories.indexOf(s.parent) >= 0 ? s.parent : '全部';
-            setCategory(cat, null, cat === '全部' ? '' : s.tail);
+            const cat = productCategories.indexOf(name) >= 0 ? name : '全部';
+            setCategory(cat);
         }
 
         async function loadCategoryTabs() {
             try {
-                let custom = [], tree = [];
+                let custom = [];
                 try {
                     const { data: cfgData } = await supabase.from('site_settings')
                         .select('config').eq('id', 1).maybeSingle();
-                    const cfg = cfgData && cfgData.config;
-                    const arr = cfg && cfg.categories;
+                    const arr = cfgData && cfgData.config && cfgData.config.categories;
                     if (Array.isArray(arr)) {
                         arr.forEach(function (c) {
                             const nm = cleanCategory(c && typeof c === 'object' ? c.name : c);
-                            if (!nm || custom.indexOf(nm) >= 0) return;
+                            if (!nm) return;
                             custom.push(nm);
                             const ic = (c && typeof c === 'object') ? String(c.icon || '') : '';
                             if (ic) categoryIcons[nm] = ic;
-                        });
-                    }
-                    const t = cfg && cfg.categoryTree;
-                    if (Array.isArray(t)) {
-                        t.forEach(function (n) {
-                            const nm = cleanCategory(n && typeof n === 'object' ? n.name : n);
-                            if (!nm) return;
-                            if (custom.indexOf(nm) < 0) custom.push(nm);
-                            const ic = (n && typeof n === 'object') ? String(n.icon || '') : '';
-                            if (ic) categoryIcons[nm] = ic;
-                            if (tree.some(function (x) { return x.name === nm; })) return;
-                            const kids = (n && Array.isArray(n.children)) ? n.children.map(function (c) {
-                                return cleanCategory(c && typeof c === 'object' ? c.name : c);
-                            }).filter(Boolean) : [];
-                            let groups = (n && Array.isArray(n.groups)) ? n.groups.map(function (g) {
-                                return {
-                                    name: cleanCategory(g && typeof g === 'object' ? g.name : g),
-                                    items: (g && Array.isArray(g.items)) ? g.items.map(function (x) {
-                                        return cleanCategory(x && typeof x === 'object' ? x.name : x);
-                                    }).filter(Boolean) : []
-                                };
-                            }).filter(function (g) { return g.name; }) : [];
-                            if (!groups.length && kids.length) groups = [{ name: FLAT_GROUP, items: kids }];
-                            tree.push({ name: nm, children: kids, groups: groups });
                         });
                     }
                 } catch (e) {}
@@ -2583,30 +2511,17 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                     .order('id', { ascending: true })
                     .limit(1000);
                 if (error) throw error;
-                const found = (data || []).map(function (p) { return cleanCategory(p.category); }).filter(Boolean);
-                const foundParents = found.map(function (c) { return splitCategory(c).parent; }).filter(Boolean);
-                const merged = [];
-                custom.concat(foundParents).concat(productCategories.map(function (c) { return splitCategory(c).parent; })).forEach(function (cat) {
-                    if (cat && merged.indexOf(cat) < 0) merged.push(cat);
+                /* 商品分類存的是「大類 / 分組 / 小類」路徑，分頁只顯示大類 */
+                const found = (data || []).map(function (p) { return cleanCategory(p.category).split(' / ')[0].trim(); }).filter(Boolean);
+                const customTop = custom.map(function (c) { return c.split(' / ')[0].trim(); });
+                let merged = [];
+                customTop.concat(found).forEach(function (cat) {
+                    if (cat && LEGACY_WATCH_CATEGORIES.indexOf(cat) < 0 && merged.indexOf(cat) < 0) merged.push(cat);
                 });
+                if (!merged.length) merged = BUILTIN_CATEGORIES.slice();
+                Object.keys(BUILTIN_CATEGORY_ICONS).forEach(function (k) { if (!categoryIcons[k]) categoryIcons[k] = BUILTIN_CATEGORY_ICONS[k]; });
                 productCategories = merged;
-                /* 商品裡出現、但後台還沒登錄的小類，自動補進樹，前台不會漏 */
-                found.forEach(function (c) {
-                    const s = splitCategory(c);
-                    if (!s.child || s.parent === '未分類') return;
-                    let node = tree.find(function (n) { return n.name === s.parent; });
-                    if (!node) { node = { name: s.parent, children: [], groups: [] }; tree.push(node); }
-                    if (node.children.indexOf(s.child) < 0) node.children.push(s.child);
-                    const g = s.group || FLAT_GROUP;
-                    let grp = node.groups.filter(function (x) { return x.name === g; })[0];
-                    if (!grp) { grp = { name: g, items: [] }; node.groups.push(grp); }
-                    if (grp.items.indexOf(s.child) < 0) grp.items.push(s.child);
-                });
-                CAT_TREE = tree;
-                if (currentCategory !== '全部' && merged.indexOf(currentCategory) < 0) { currentCategory = '全部'; currentSubCategory = '全部'; }
                 renderCategoryTabs();
-                renderSubCategoryTabs();
-                renderCategoryPanel(currentPanelCat);
                 if (typeof translatePage === 'function' && (localStorage.getItem('site_lang') || 'zh-TW') !== 'zh-TW') translatePage();
             } catch (err) {
                 console.warn('[分類] 使用內建分類：', err.message || err);
@@ -2642,10 +2557,8 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 const heroImg = document.getElementById('jdHeroImg');
                 if (heroImg && pick('heroImage')) heroImg.src = pick('heroImage');
                 const statPrefix = document.getElementById('jdHeroStats');
-                if (statPrefix && pick('heroStatPrefix')) {
-                    const cnt = document.getElementById('realOrderCount');
-                    const num = cnt ? cnt.textContent : '12,580';
-                    statPrefix.innerHTML = escapeHtmlF(pick('heroStatPrefix')) + ' <span id="realOrderCount">' + escapeHtmlF(num) + '</span> 人次';
+                if (statPrefix && pick('heroStatPrefix') && statPrefix.textContent.indexOf('累計訂單') < 0) {
+                    statPrefix.textContent = pick('heroStatPrefix');
                 }
                 const svcTitle = document.getElementById('jdServiceTitle');
                 if (svcTitle) svcTitle.textContent = pick('serviceTitle');
@@ -2677,7 +2590,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                         return '<div><span>' + escapeHtmlF(s.icon || '') + '</span><b>' + escapeHtmlF(s.title || '') + '</b><small>' + escapeHtmlF(s.sub || '') + '</small></div>';
                     }).join('');
                 }
-                const shows = (hp.buyerShows && hp.buyerShows.length) ? hp.buyerShows : d.buyerShows;
+                const shows = (hp.buyerShows && hp.buyerShows.length) ? hp.buyerShows : [];
+                const showsSection = document.getElementById('buyerShowSection');
+                if (showsSection) showsSection.style.display = shows.length ? '' : 'none';
                 const showsBox = document.getElementById('jdBuyerShows');
                 if (showsBox && shows) {
                     showsBox.innerHTML = shows.map(function (s) {
@@ -2751,9 +2666,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 params: normalizeParams(p.params),
                 detail_images: normalizeImages(p.detail_images),
                 price: {
-                    base: Number(p.price_base) || 6000,
-                    mid: Number(p.price_mid) || 12000,
-                    custom: Number(p.price_custom) || 19999,
+                    base: Number(p.price_base) || 0,
+                    mid: Number(p.price_mid) || 0,
+                    custom: Number(p.price_custom) || 0,
                     original: cfg.originalPriceOf(p, p.id)
                 }
             };
@@ -2782,21 +2697,16 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             let q = supabase
                 .from('products')
                 .select('*', { count: 'exact' })
-                .eq('is_active', true)
-                .order('sort_order', { ascending: true })
-                .order('id', { ascending: true })
-                .range(from, to);
+                .eq('is_active', true);
+            if (currentSort === 'newest') q = q.order('id', { ascending: false });
+            else if (currentSort === 'priceAsc') q = q.order('price_base', { ascending: true }).order('id', { ascending: true });
+            else if (currentSort === 'priceDesc') q = q.order('price_base', { ascending: false }).order('id', { ascending: true });
+            else q = q.order('sort_order', { ascending: true }).order('id', { ascending: true });
+            q = q.range(from, to);
 
             const kw = String(currentSearch || '').replace(/[,()%*]/g, ' ').trim();
             if (kw) q = q.or(`name.ilike.%${kw}%,description.ilike.%${kw}%,category.ilike.%${kw}%`);
-            if (currentCategory !== '全部') {
-                if (currentSubCategory !== '全部') {
-                    const full = joinCategory(currentCategory, currentSubCategory);
-                    /* 選到「分組」時用前綴涵蓋該分組下所有小類；選到末端小類時精確比對 */
-                    if (categoryChildren(currentCategory).indexOf(currentSubCategory) >= 0) q = q.eq('category', full);
-                    else q = q.like('category', full + CAT_SEP + '*');
-                } else q = q.or('category.eq.' + currentCategory + ',category.like.' + currentCategory + CAT_SEP + '*');
-            }
+            if (currentCategory !== '全部') q = q.or('category.eq.' + currentCategory + ',category.like.' + currentCategory + ' / %');
 
             return q;
         }
@@ -2839,7 +2749,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             } catch (err) {
                 console.error('[商品] 讀取失敗：', err);
                 if (!append) {
-                    productGrid.innerHTML = `<div class="empty-hint"><span>⚠️</span>商品載入失敗<br>請稍後重新整理</div>`;
+                    productGrid.innerHTML = `<div class="empty-hint"><span>⚠️</span>商品載入失敗，可能是網路不穩<br><button type="button" class="empty-action" onclick="location.reload()">重新載入</button></div>`;
                 }
             } finally {
                 isLoadingPage = false;
@@ -2850,6 +2760,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
 
         function renderProducts(append) {
             if (!append) {
+                productGrid.removeAttribute('aria-busy');
                 productGrid.innerHTML = '';
                 renderedCount = 0;
             }
@@ -2857,8 +2768,8 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             if (currentIds.length === 0) {
                 const filtered = (currentSearch || currentCategory !== '全部');
                 productGrid.innerHTML = filtered
-                    ? `<div class="empty-hint"><span>🔍</span>查無符合條件的商品<br>換個關鍵字或分類試試</div>`
-                    : `<div class="empty-hint"><span>📭</span>目前沒有上架中的商品<br>請到後台「商品管理」新增</div>`;
+                    ? `<div class="empty-hint"><span>🔍</span>查無符合條件的商品<br>換個關鍵字或分類試試<br><button type="button" class="empty-action" onclick="clearStoreFilters()">看全部商品</button></div>`
+                    : `<div class="empty-hint"><span>📭</span>新品陸續上架中<br>想找什麼直接問客服，我們幫您找<br><button type="button" class="empty-action" onclick="if(typeof toggleChat==='function')toggleChat()">💬 詢問客服</button></div>`;
                 return;
             }
 
@@ -2869,29 +2780,17 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 const watch = watchData[i];
                 if (!watch) return;
 
-                const cover = coverImg(watch.images);
-                const firstVideo = (Array.isArray(watch.images) ? watch.images : []).find(u => isVideoUrl(u));
-                const mainImgSrc = cover || fallbackImg;
-                /* 沒有封面圖但有影片時，直接用影片首幀當主視覺，不再套用占位示意圖 */
-                const mainMediaHtml = cover
-                    ? `<img src="${escapeHtmlF(mainImgSrc)}" loading="lazy" decoding="async" alt="${escapeHtmlF(watch.name)}"
-                             onload="this.classList.add('loaded'); var l=document.getElementById('loader-${i}'); if(l) l.style.display='none';"
-                             onerror="this.onerror=null; this.src='${fallbackImg}'; this.classList.add('loaded'); var l=document.getElementById('loader-${i}'); if(l) l.style.display='none';">`
-                    : (firstVideo
-                        ? `<video src="${escapeHtmlF(firstVideo + (firstVideo.indexOf('#') >= 0 ? '' : '#t=0.1'))}" muted playsinline webkit-playsinline preload="metadata"
-                             onloadeddata="var l=document.getElementById('loader-${i}'); if(l) l.style.display='none';"
-                             onerror="this.style.display='none'; var l2=document.getElementById('loader-${i}'); if(l2) l2.style.display='none';"></video>`
-                        : `<img src="${escapeHtmlF(mainImgSrc)}" loading="lazy" decoding="async" alt="${escapeHtmlF(watch.name)}"
-                             onload="this.classList.add('loaded'); var l=document.getElementById('loader-${i}'); if(l) l.style.display='none';"
-                             onerror="this.onerror=null; this.src='${fallbackImg}'; this.classList.add('loaded'); var l=document.getElementById('loader-${i}'); if(l) l.style.display='none';">`);
-                const showHotBadge = isHot(i) ? `<div class="stock-badge">🔥 人氣爆款</div>` : '';
+                const mainImgSrc = coverImg(watch.images) || fallbackImg;
+                const showHotBadge = ''; /* 不再用假人氣徽章，熱賣請用「熱賣爆款」分類 */
                 const stockText = (typeof watch.stock === 'number' && watch.stock > 0)
                     ? `<div style="font-size:11px; color:${watch.stock <= 5 ? '#ff4757' : '#0b8a3e'}; margin-bottom:8px; font-weight:bold;">${watch.stock <= 5 ? '⚠️ 庫存僅剩 ' : '✅ 現貨 '}${watch.stock} 件</div>` : '';
-                                                const price = watch.price || { base: 6000, original: 0 };
+                                                const price = watch.price || { base: 0, original: 0 };
                                const saleVal = Number(price.base) || 0;
                 const origVal = Number(price.original) || 0;
                 const offPct = (origVal > saleVal && saleVal > 0) ? Math.round((1 - saleVal / origVal) * 100) : 0;
-                const priceText = ''; /* 前台不顯示商品價格 */
+                const priceText = saleVal > 0
+                    ? `<div class="price-row"><span class="price-sale">${formatMoney(saleVal)}</span>${origVal > saleVal ? `<span class="price-original">${formatMoney(origVal)}</span><span class="price-off">省 ${offPct}%</span>` : ''}</div>`
+                    : `<div class="price-row"><span class="price-sale">價格請諮詢客服</span></div>`;
                 const imagesJson = escapeHtmlF(JSON.stringify(watch.images || []));
 
                 const card = document.createElement('div');
@@ -2903,7 +2802,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                         <button class="fav-btn${isFav(i) ? ' on' : ''}" data-id="${i}" title="收藏此款">${isFav(i) ? '❤️' : '🤍'}</button>
                         <div class="image-number-badge">${seqMap.get(i)}</div>
                         ${showHotBadge}
-                        ${mainMediaHtml}
+                        <img src="${escapeHtmlF(mainImgSrc)}" loading="lazy" decoding="async" alt="${escapeHtmlF(watch.name)}"
+                             onload="this.classList.add('loaded'); var l=document.getElementById('loader-${i}'); if(l) l.style.display='none';"
+                             onerror="this.onerror=null; this.src='${fallbackImg}'; this.classList.add('loaded'); var l=document.getElementById('loader-${i}'); if(l) l.style.display='none';">
                     </div>
                     <div class="product-info">
                         <h3>${escapeHtmlF(watch.name)}</h3>
@@ -2912,7 +2813,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                         ${stockText}
                         <div class="card-trust-tags">
                             <span class="highlight">📦 支持開箱驗貨</span>
-                            <span class="highlight">🙈 隱密包裝</span>
+                            <span class="highlight">✅ 實拍出貨</span>
                             <span>🛡️ 7天退換</span>
                             <span>🚚 貨到付款</span>
                         </div>
@@ -2988,11 +2889,11 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
 
         function updateProductCount(total) {
             const sub = document.querySelector('.header-section .subtitle');
-            if (sub && total > 0) sub.textContent = `精選 ${total} 款經典腕錶，請挑選您的最愛`;
+            if (sub && total > 0) sub.textContent = `目前上架 ${total} 件商品，點分類快速找你要的`;
         }
 
         function priceOf(id, budget) {
-            const p = (watchData[id] && watchData[id].price) || { base: 6000, mid: 12000, custom: 19999 };
+            const p = (watchData[id] && watchData[id].price) || { base: 0, mid: 0, custom: 0 };
             if (budget === '高端') return p.mid;
             if (budget === '定制') return p.custom;
             return p.base;
@@ -3004,7 +2905,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         }
 
         function cartPriceOf(c) {
-            const p = c.price || (watchData[c.id] && watchData[c.id].price) || { base: 6000, mid: 12000, custom: 19999 };
+            const p = c.price || (watchData[c.id] && watchData[c.id].price) || { base: 0, mid: 0, custom: 0 };
             if (c.budget === '高端') return p.mid;
             if (c.budget === '定制') return p.custom;
             return p.base;
@@ -3033,16 +2934,15 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             }, 350);
         }
 
-        function setCategory(cat, btn, child) {
+        function setCategory(cat, btn) {
             currentCategory = cat || '全部';
-            currentSubCategory = child || '全部';
             document.querySelectorAll('#categoryTabs .category-btn').forEach(function (b) {
                 const active = b.dataset.category === currentCategory;
                 b.classList.toggle('active', active);
                 b.setAttribute('aria-pressed', active ? 'true' : 'false');
             });
             if (btn && btn.dataset.category) btn.classList.add('active');
-            renderSubCategoryTabs();
+            renderCatEntryCards();
             loadProducts(false);
         }
 
@@ -3133,7 +3033,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 var pid = parseInt(params.get('p'), 10);
                 var w = (!isNaN(pid) && watchData[pid]) ? watchData[pid] : null;
                 if (!w) return;
-                var title = w.name + '｜尊享腕錶 精品展示';
+                var title = w.name + '｜尊享嚴選';
                 var img = coverImg(w.images);
                 var pr = Number((w.price && w.price.base) || 0);
                 document.title = title;
@@ -3164,9 +3064,6 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             var track = document.getElementById('pdTrack'), dots = document.getElementById('pdDots');
             if (!track) return;
             track.innerHTML = PD_IMGS.map(function (src) {
-                if (isVideoUrl(src)) {
-                    return '<video src="' + escapeHtmlF(src) + '" controls muted playsinline webkit-playsinline preload="metadata"></video>';
-                }
                 return '<img src="' + escapeHtmlF(src) + '" alt="' + escapeHtmlF(name || '') + '" onclick="openLightbox(PD_IMGS)">';
             }).join('');
             if (dots) dots.innerHTML = PD_IMGS.length > 1 ? PD_IMGS.map(function (_, i) {
@@ -3188,12 +3085,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         function pdSlide(d) { pdGo(PD_IDX + d); }
 
         /* ===== 商品規格（選配加價） ===== */
-        var SPEC_DEFAULT = [
-            { name: '標準款', extra: 0 },
-            { name: '精鋼錶帶', extra: 300 },
-            { name: '真皮錶帶', extra: 200 },
-            { name: '陶瓷錶帶', extra: 500 }
-        ];
+        var SPEC_DEFAULT = [{ name: '標準款', extra: 0 }]; /* 規格在後台逐件商品設定：顏色/尺寸/配置等 */
         var SPEC = { name: '標準款', extra: 0 };
         function renderSpecs(watch) {
             var list = (watch && Array.isArray(watch.specs) && watch.specs.length) ? watch.specs : null;
@@ -3207,6 +3099,8 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             var box = document.getElementById('specGroup');
             if (!box) return;
             SPEC = { name: list[0].name, extra: Number(list[0].extra) || 0 };
+            var _specWrap = document.getElementById('specWrap');
+            if (_specWrap) _specWrap.style.display = (list.length === 1 && Number(list[0].extra || 0) === 0 && String(list[0].name || '') === '標準款') ? 'none' : 'block';
             box.innerHTML = list.map(function (s, i) {
                 var ex = Number(s.extra) || 0;
                 var nm = String(s.name || '').replace(/'/g, '');
@@ -3645,7 +3539,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             const url = location.origin + location.pathname + (pid != null ? '?p=' + pid : '');
             const text = w ? `推薦這款「${w.name}」` : '推薦你看看這款';
             if (navigator.share) {
-                try { await navigator.share({ title: '尊享腕錶', text: text, url: url }); return; } catch (e) { /* 使用者取消 */ }
+                try { await navigator.share({ title: '尊享嚴選', text: text, url: url }); return; } catch (e) { /* 使用者取消 */ }
             }
             const lineUrl = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
             try {
@@ -3858,7 +3752,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 alert('送出失敗，請稍後再試。\n' + (err && err.message ? err.message : ''));
             } finally {
                 isSubmitting = false;
-                submitBtn.innerText = '🔒 確認送出，加 LINE 獲取報價';
+                submitBtn.innerText = '🔒 確認下單（貨到付款）';
                 submitBtn.disabled = false;
             }
         });
@@ -3883,10 +3777,10 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             const watch = watchData[ids[Math.floor(Math.random() * ids.length)]];
 
             const templates = [
-                `🔥 剛剛 ${city} ${surname}${title} 購買了「${watch.name}」！全館免運中 🎁`,
-                `🎉 恭喜 ${city} ${surname}${title} 搶到最後現貨「${watch.name}」！🚚`,
-                `⚡ 來自 ${city} 的 ${surname}${title} 剛剛預約了「${watch.name}」！立即加入 LINE 享專屬價 💎`,
-                `🛒 ${city} ${surname}${title} 已成功下單「${watch.name}」！7天鑑賞期最安心 🛡️`
+                `🔥 「${watch.name}」現貨上架中，貨到付款、看到貨再付 🎁`,
+                `🛍️ 多類好物持續上架，點分類快速找你要的 🚚`,
+                `✅ 實拍出貨、不換貨，天然礦缺先講，破損包換 🛡️`,
+                `🎁 加入官方 LINE 再領專屬折扣碼，7天鑑賞期最安心`
             ];
             return templates[Math.floor(Math.random() * templates.length)];
         }
@@ -3913,8 +3807,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         async function fetchRealStats() {
             try {
                 const { data, error } = await supabase.rpc('public_order_count');
-                if (!error && typeof data === 'number') {
-                    document.getElementById('realOrderCount').innerText = (12500 + data).toLocaleString();
+                if (!error && typeof data === 'number' && data > 0) {
+                    var el = document.getElementById('jdHeroStats');
+                    if (el) el.innerText = '🧾 累計訂單 ' + data.toLocaleString() + ' 筆 · 全台貨到付款';
                 }
             } catch (err) {}
         }
@@ -4011,7 +3906,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             if (Notification.permission !== 'granted') return;
             if (document.visibilityState === 'visible') return;
             try {
-                const n = new Notification('尊享腕錶客服', { body: text, icon: 'images/icon-192.png', tag: 'admin-chat' });
+                const n = new Notification('尊享嚴選客服', { body: text, icon: 'images/icon-192.png', tag: 'admin-chat' });
                 n.onclick = () => {
                     window.focus();
                     const w = document.getElementById('chatWidget');
@@ -4529,7 +4424,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             pendingCartItemId = id;
             document.getElementById('budgetModalProductName').innerText = `「${w.name}」`;
 
-            const p = w.price || { base: 6000, mid: 12000, custom: 19999 };
+            const p = w.price || { base: 0, mid: 0, custom: 0 };
             document.getElementById('priceOptBase').innerText = `約 ${formatMoney(p.base)}`;
             document.getElementById('priceOptMid').innerText = `約 ${formatMoney(p.mid)}`;
             document.getElementById('priceOptCustom').innerText = `約 ${formatMoney(p.custom)}`;
@@ -4711,7 +4606,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 html += '<div class="my-bind"><input id="myPhoneInput" type="tel" maxlength="14" placeholder="輸入手機號查看全部訂單"><button onclick="bindMyPhone()">綁定</button></div>';
             }
             if (!list.length) {
-                html += '<div class="my-empty">' + (MY_ORDERS.length ? '這個狀態下沒有訂單' : '還沒有訂單紀錄<br>選一款喜歡的手錶試試吧') + '</div>';
+                html += '<div class="my-empty">' + (MY_ORDERS.length ? '這個狀態下沒有訂單' : '還沒有訂單紀錄<br>選一款喜歡的商品試試吧') + '</div>';
                 body.innerHTML = html;
                 return;
             }
@@ -4876,7 +4771,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         }
 
         async function requestAfterSale(id) {
-            const reason = prompt('請簡述售後原因（例如：時間不準、錶帶問題）');
+            const reason = prompt('請簡述售後原因（例如：商品破損、尺寸不合、與描述不符）');
             if (!reason) return;
             try {
                 await supabase.from('chat_messages').insert([{ session_id: sessionId, sender: 'user', message: '【售後申請】訂單 #' + id + '：' + reason, msg_type: 'text' }]);
@@ -5099,7 +4994,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         const legalContents = {
             'privacy': `
                 <h2>隱私權政策</h2>
-                <p>歡迎使用「尊享腕錶」。我們非常重視您的個人隱私與資料安全。本政策說明我們如何收集、使用及保護您的個人資料。</p>
+                <p>歡迎使用「尊享嚴選」。我們非常重視您的個人隱私與資料安全。本政策說明我們如何收集、使用及保護您的個人資料。</p>
                 <h3>1. 資料收集</h3>
                 <p>當您使用本網站填寫預約表單時，我們會收集您的姓名、電話號碼及收件地址，僅用於「貨到付款」之物流配送。</p>
                 <h3>2. 資料使用與保護</h3>
@@ -5111,7 +5006,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 <h2>服務條款</h2>
                 <p>使用本網站服務即代表您同意以下條款：</p>
                 <h3>1. 商品性質</h3>
-                <p>本網站販售之腕錶均為嚴選品質之商品，出貨前皆經過嚴格品檢，並提供一年保固服務。</p>
+                <p>本網站販售之商品出貨前皆經過品檢；天然水晶等材質的礦缺與紋理會在商品頁先講清楚，收到破損包換，保固依各商品頁標示。</p>
                 <h3>2. 交易方式</h3>
                 <p>本網站一律採用「貨到付款」方式。您收到商品並確認無誤後，再將款項交給物流司機即可。</p>
                 <h3>3. 防範詐騙</h3>
@@ -5161,7 +5056,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
         'use strict';
 
         const DICT = {
-            '尊享腕錶 精品展示':            { cn: '尊享腕表 精品展示', en: 'Premium Watch Gallery', ja: 'プレミアムウォッチ ギャラリー', ko: '프리미엄 시계 갤러리' },
+            '尊享嚴選｜台灣精選好物':            { cn: '尊享严选｜台湾精选好物', en: 'Premium Select Store', ja: 'プレミアムセレクト', ko: '프리미엄 셀렉트' },
             '7天鑑賞期':                    { cn: '7天鉴赏期', en: '7-Day Returns', ja: '7日間返品保証', ko: '7일 반품 보장' },
             '支持開箱驗貨':                 { cn: '支持开箱验货', en: 'Inspect Before Pay', ja: '開封確認OK', ko: '개봉 확인 가능' },
             '嚴選品質保證':                 { cn: '严选品质保证', en: 'Quality Guaranteed', ja: '品質保証', ko: '품질 보장' },
@@ -5190,14 +5085,14 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                   en: 'We never ask you to use an ATM or provide card passwords. Contact us on LINE if in doubt.',
                   ja: 'ATM操作やカード暗証番号をお聞きすることはありません。ご不安な場合はLINEへご連絡ください。',
                   ko: 'ATM 조작이나 카드 비밀번호를 요구하지 않습니다. 의심되면 LINE으로 문의하세요.' },
-            '📸 真實買家實拍反饋 (點擊看大圖)': { cn: '📸 真实买家实拍反馈 (点击看大图)', en: '📸 Real Customer Photos (click to zoom)', ja: '📸 お客様の実写レビュー（クリックで拡大）', ko: '📸 실제 구매자 사진 (클릭 확대)' },
-            '搜尋手錶名稱或關鍵字...':       { cn: '搜寻手表名称或关键字...', en: 'Search watches...', ja: '時計名・キーワードで検索...', ko: '시계 이름 또는 키워드 검색...' },
+            '📸 買家實拍反饋 (點擊看大圖)': { cn: '📸 真实买家实拍反馈 (点击看大图)', en: '📸 Real Customer Photos (click to zoom)', ja: '📸 お客様の実写レビュー（クリックで拡大）', ko: '📸 실제 구매자 사진 (클릭 확대)' },
+            '搜尋商品名稱或關鍵字...':       { cn: '搜寻商品名称或关键字...', en: 'Search products...', ja: '商品名・キーワードで検索...', ko: '상품명 또는 키워드 검색...' },
             '全部':                         { cn: '全部', en: 'All', ja: 'すべて', ko: '전체' },
             '全部商品':                     { cn: '全部商品', en: 'All Products', ja: 'すべての商品', ko: '전체 상품' },
             '搜尋商品名稱、分類或關鍵字…':   { cn: '搜索商品名称、分类或关键字…', en: 'Search products, categories...', ja: '商品名・分類・キーワードで検索…', ko: '상품명, 분류 또는 키워드 검색…' },
             '找到你的風格':                 { cn: '找到你的风格', en: 'Find Your Style', ja: 'あなたらしいスタイルを', ko: '당신만의 스타일을 찾아보세요' },
-            '多元類型 · 嚴選品質 · 全台貨到付款': { cn: '多元类型 · 严选品质 · 全台货到付款', en: 'More categories · Quality selected · Cash on delivery', ja: '豊富な種類 · 厳選品質 · 代金引換', ko: '다양한 종류 · 엄선된 품질 · 착불 결제' },
-            '每一件，都值得細看':           { cn: '每一件，都值得细看', en: 'Every piece deserves a closer look', ja: '一つひとつを丁寧に厳選', ko: '모든 상품을 꼼꼼히 선별했습니다' },
+            '實拍出貨 · 貨到付款 · 破損包換 · 全台配送': { cn: '多元类型 · 严选品质 · 全台货到付款', en: 'More categories · Quality selected · Cash on delivery', ja: '豊富な種類 · 厳選品質 · 代金引換', ko: '다양한 종류 · 엄선된 품질 · 착불 결제' },
+            '水晶飾品、家居生活、3C小物、送禮好物，持續上架中':           { cn: '每一件，都值得细看', en: 'Every piece deserves a closer look', ja: '一つひとつを丁寧に厳選', ko: '모든 상품을 꼼꼼히 선별했습니다' },
             '經典款':                       { cn: '经典款', en: 'Classic', ja: 'クラシック', ko: '클래식' },
             '運動款':                       { cn: '运动款', en: 'Sport', ja: 'スポーツ', ko: '스포츠' },
             '奢華款':                       { cn: '奢华款', en: 'Luxury', ja: 'ラグジュアリー', ko: '럭셔리' },
@@ -5223,7 +5118,7 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             '⭐ 買家真實好評':              { cn: '⭐ 买家真实好评', en: '⭐ Verified Reviews', ja: '⭐ お客様の声', ko: '⭐ 실제 구매 후기' },
             '📦 出貨實拍保證':              { cn: '📦 出货实拍保证', en: '📦 Real Shipping Photos', ja: '📦 発送実写保証', ko: '📦 실제 발송 사진' },
             '💡 常見問題 (FAQ)':            { cn: '💡 常见问题 (FAQ)', en: '💡 FAQ', ja: '💡 よくある質問', ko: '💡 자주 묻는 질문' },
-            'Q1: 請問品質有保固嗎？':       { cn: 'Q1: 请问品质有保固吗？', en: 'Q1: Is there a warranty?', ja: 'Q1: 品質保証はありますか？', ko: 'Q1: 품질 보증이 있나요?' },
+            'Q1: 商品品質如何？有保固嗎？':       { cn: 'Q1: 请问品质有保固吗？', en: 'Q1: Is there a warranty?', ja: 'Q1: 品質保証はありますか？', ko: 'Q1: 품질 보증이 있나요?' },
             'Q2: 付款方式有哪些？':         { cn: 'Q2: 付款方式有哪些？', en: 'Q2: Payment methods?', ja: 'Q2: 支払い方法は？', ko: 'Q2: 결제 방법은?' },
             'Q3: 下單後多久會出貨？':       { cn: 'Q3: 下单后多久会出货？', en: 'Q3: When will it ship?', ja: 'Q3: いつ発送されますか？', ko: 'Q3: 언제 발송되나요?' },
             '隱私權政策':                   { cn: '隐私权政策', en: 'Privacy Policy', ja: 'プライバシーポリシー', ko: '개인정보 처리방침' },
@@ -5240,19 +5135,19 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
             '請輸入 10 碼手機號碼':         { cn: '请输入 10 码手机号码', en: 'Mobile number', ja: '携帯番号', ko: '휴대폰 번호' },
             '請輸入詳細收件地址':           { cn: '请输入详细收件地址', en: 'Shipping address', ja: 'お届け先住所', ko: '배송 주소' },
             '✅ 本公司安心承諾：':          { cn: '✅ 本公司安心承诺：', en: '✅ Our promise:', ja: '✅ 当社の約束：', ko: '✅ 저희 약속:' },
-            '🔒 確認送出，加 LINE 獲取報價': { cn: '🔒 确认送出，加 LINE 获取报价', en: '🔒 Submit & get price on LINE', ja: '🔒 送信してLINEで価格取得', ko: '🔒 제출 후 LINE으로 가격 확인' },
+            '🔒 確認下單（貨到付款）': { cn: '🔒 确认送出，加 LINE 获取报价', en: '🔒 Submit & get price on LINE', ja: '🔒 送信してLINEで価格取得', ko: '🔒 제출 후 LINE으로 가격 확인' },
             '處理中，請稍候...':            { cn: '处理中，请稍候...', en: 'Processing...', ja: '処理中...', ko: '처리 중...' },
-            '送出後請加入 LINE，才能收到訂單進度與客服通知': { cn: '送出后请加入 LINE，才能收到订单进度与客服通知', en: 'Please join LINE to receive order updates.', ja: '注文状況の通知はLINEで受け取れます。', ko: '주문 진행 상황은 LINE으로 받으세요.' },
-            '✅ 已收到您的預約！':          { cn: '✅ 已收到您的预约！', en: '✅ Order received!', ja: '✅ ご注文を承りました！', ko: '✅ 주문이 접수되었습니다!' },
+            '送出後客服會確認訂單並安排出貨；加入 LINE 可收到出貨通知': { cn: '送出后请加入 LINE，才能收到订单进度与客服通知', en: 'Please join LINE to receive order updates.', ja: '注文状況の通知はLINEで受け取れます。', ko: '주문 진행 상황은 LINE으로 받으세요.' },
+            '✅ 訂單已送出！':          { cn: '✅ 已收到您的预约！', en: '✅ Order received!', ja: '✅ ご注文を承りました！', ko: '✅ 주문이 접수되었습니다!' },
             '系統已收到您的資料！':         { cn: '系统已收到您的资料！', en: 'We have received your details.', ja: 'ご情報を受け付けました。', ko: '정보가 접수되었습니다.' },
             '點下方按鈕直接聯繫客服，馬上為您報價。': { cn: '点下方按钮直接联系客服，马上为您报价。', en: 'Tap below to chat with us for a quote.', ja: '下のボタンから担当者へご連絡ください。', ko: '아래 버튼으로 상담원에게 문의하세요.' },
             '💬 立即聯繫 LINE 客服':        { cn: '💬 立即联系 LINE 客服', en: '💬 Contact us on LINE', ja: '💬 LINEで問い合わせる', ko: '💬 LINE으로 문의하기' },
             '📷 手機可掃描，或直接點 QR 開啟 LINE': { cn: '📷 手机可扫描，或直接点 QR 开启 LINE', en: '📷 Scan on mobile or tap the QR', ja: '📷 スマホで読み取り、またはタップ', ko: '📷 휴대폰으로 스캔하거나 QR을 탭하세요' },
             '💬 您也可以直接在左下角聊天室與客服對話': { cn: '💬 您也可以直接在左下角聊天室与客服对话', en: '💬 Or chat with us using the button at bottom-left', ja: '💬 左下のチャットからも相談できます', ko: '💬 왼쪽 아래 채팅으로도 상담 가능' },
             '※ 關閉網頁後將收不到客服訊息，建議點上方按鈕加入 LINE': { cn: '※ 关闭网页后将收不到客服讯息，建议点上方按钮加入 LINE', en: '＊Messages stop after you close the page — please join LINE.', ja: '＊ページを閉じると通知が届きません。LINE追加推奨。', ko: '※ 페이지를 닫으면 알림이 오지 않습니다. LINE 추가를 권장합니다.' },
-            '尊享腕錶客服 - 小美':          { cn: '尊享腕表客服 - 小美', en: 'Support - Mei', ja: 'サポート - メイ', ko: '고객센터 - 메이' },
+            '尊享嚴選客服 - 小美':          { cn: '尊享严选客服 - 小美', en: 'Support - Mei', ja: 'サポート - メイ', ko: '고객센터 - 메이' },
             '在線中，秒回覆':               { cn: '在线中，秒回复', en: 'Online · instant reply', ja: 'オンライン・即返信', ko: '온라인 · 즉시 응답' },
-            '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？': { cn: '👋 您好！我是尊享腕表客服，请问想看哪一款手表呢？', en: '👋 Hi! Which watch are you interested in?', ja: '👋 こんにちは！どの時計をお探しですか？', ko: '👋 안녕하세요! 어떤 시계를 찾으시나요?' },
+            '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？': { cn: '👋 您好！我是尊享严选客服，本店有多类商品，请问想找哪一类呢？', en: '👋 Hi! What are you looking for today?', ja: '👋 こんにちは！何をお探しですか？', ko: '👋 안녕하세요! 무엇을 찾으시나요?' },
             '⚠️ 關閉網頁後就收不到客服訊息了': { cn: '⚠️ 关闭网页后就收不到客服讯息了', en: '⚠️ You will miss messages after closing this page', ja: '⚠️ ページを閉じるとメッセージが届きません', ko: '⚠️ 페이지를 닫으면 메시지를 받을 수 없습니다' },
             '建議先加入我們的 LINE 官方帳號 👇': { cn: '建议先加入我们的 LINE 官方帐号 👇', en: 'Please add our LINE first 👇', ja: '先にLINE公式を追加してください 👇', ko: '먼저 LINE 공식 계정을 추가하세요 👇' },
             '📱 加入 LINE 官方帳號':        { cn: '📱 加入 LINE 官方帐号', en: '📱 Add our LINE', ja: '📱 LINE公式を追加', ko: '📱 LINE 공식 추가' },
@@ -5274,9 +5169,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
 
         const EXTRA = {
             th: {
-                '尊享腕錶 精品展示': 'ดูนาฬิกาพรีเมียม', '7天鑑賞期': 'คืนได้ภายใน 7 วัน', '支持開箱驗貨': 'เปิดตรวจก่อนจ่าย',
+                '尊享嚴選｜台灣精選好物': 'ร้านค้าคัดสรรคุณภาพ', '7天鑑賞期': 'คืนได้ภายใน 7 วัน', '支持開箱驗貨': 'เปิดตรวจก่อนจ่าย',
                 '嚴選品質保證': 'รับประกันคุณภาพ', '100% 隱密包裝': 'แพ็คปิดมิดชิด 100%', '全台累計服務突破': 'ให้บริการแล้วกว่า',
-                '人次，好評不斷！': 'ราย ได้รับคำชมมากมาย!', '搜尋手錶名稱或關鍵字...': 'ค้นหาชื่อนาฬิกาหรือคำสำคัญ...',
+                '人次，好評不斷！': 'ราย ได้รับคำชมมากมาย!', '搜尋商品名稱或關鍵字...': 'ค้นหาชื่อสินค้าหรือคำสำคัญ...',
                 '全部': 'ทั้งหมด', '經典款': 'คลาสสิก', '運動款': 'สปอร์ต', '奢華款': 'หรูหรา', '潛水款': 'ดำน้ำ', '計時款': 'โครโนกราฟ',
                 '人氣爆款': 'ขายดี', '👉 加 LINE 獲取專屬報價': '👉 เพิ่ม LINE เพื่อรับราคาพิเศษ', '💬 立即諮詢此款': '💬 สอบถามรุ่นนี้',
                 '🛒 加入購物車': '🛒 เพิ่มลงตะกร้า', '📦 支持開箱驗貨': '📦 เปิดกล่องตรวจได้', '🙈 隱密包裝': '🙈 แพ็คปิดมิดชิด',
@@ -5287,12 +5182,12 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '您選擇的商品：': 'สินค้าที่คุณเลือก:', '人查看此商品': 'คนกำลังดู', '請選擇您的預算區間：': 'เลือกช่วงงบประมาณ:',
                 '基礎': 'พื้นฐาน', '高端': 'พรีเมียม', '定制': 'สั่งทำ', '請輸入收件人姓名': 'ชื่อผู้รับ',
                 '請輸入 10 碼手機號碼': 'เบอร์มือถือ', '請輸入詳細收件地址': 'ที่อยู่จัดส่ง',
-                '🔒 確認送出，加 LINE 獲取報價': '🔒 ส่งข้อมูลและรับราคาทาง LINE', '處理中，請稍候...': 'กำลังดำเนินการ...',
-                '✅ 已收到您的預約！': '✅ ได้รับข้อมูลแล้ว!', '系統已收到您的資料！': 'ระบบได้รับข้อมูลของคุณแล้ว',
+                '🔒 確認下單（貨到付款）': '🔒 ส่งข้อมูลและรับราคาทาง LINE', '處理中，請稍候...': 'กำลังดำเนินการ...',
+                '✅ 訂單已送出！': '✅ ได้รับข้อมูลแล้ว!', '系統已收到您的資料！': 'ระบบได้รับข้อมูลของคุณแล้ว',
                 '點下方按鈕直接聯繫客服，馬上為您報價。': 'กดปุ่มด้านล่างเพื่อติดต่อเจ้าหน้าที่', '💬 立即聯繫 LINE 客服': '💬 ติดต่อผ่าน LINE',
                 '※ 關閉網頁後將收不到客服訊息，建議點上方按鈕加入 LINE': '※ ปิดหน้าเว็บแล้วจะไม่ได้รับข้อความ แนะนำให้เพิ่ม LINE',
-                '尊享腕錶客服 - 小美': 'ฝ่ายบริการ - เหมย', '在線中，秒回覆': 'ออนไลน์ ตอบไว',
-                '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？': '👋 สวัสดีค่ะ อยากดูนาฬิการุ่นไหนดีคะ?',
+                '尊享嚴選客服 - 小美': 'ฝ่ายบริการ - เหมย', '在線中，秒回覆': 'ออนไลน์ ตอบไว',
+                '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？': '👋 สวัสดีค่ะ กำลังมองหาสินค้าอะไรคะ?',
                 '⚠️ 關閉網頁後就收不到客服訊息了': '⚠️ ปิดหน้าเว็บแล้วจะไม่ได้รับข้อความ',
                 '建議先加入我們的 LINE 官方帳號 👇': 'แนะนำให้เพิ่ม LINE ทางการของเราก่อน 👇',
                 '📱 加入 LINE 官方帳號': '📱 เพิ่ม LINE ทางการ', '輸入訊息...': 'พิมพ์ข้อความ...', '送出': 'ส่ง',
@@ -5301,10 +5196,10 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '隱私權政策': 'นโยบายความเป็นส่วนตัว', '服務條款': 'ข้อกำหนดการใช้งาน', '退換貨政策': 'นโยบายคืนสินค้า'
             },
             vi: {
-                '尊享腕錶 精品展示': 'Bộ sưu tập đồng hồ cao cấp', '7天鑑賞期': 'Đổi trả trong 7 ngày',
+                '尊享嚴選｜台灣精選好物': 'Cửa hàng chọn lọc', '7天鑑賞期': 'Đổi trả trong 7 ngày',
                 '支持開箱驗貨': 'Kiểm tra trước khi trả tiền', '嚴選品質保證': 'Đảm bảo chất lượng',
                 '100% 隱密包裝': 'Đóng gói kín đáo 100%', '全台累計服務突破': 'Đã phục vụ hơn', '人次，好評不斷！': 'khách hàng!',
-                '搜尋手錶名稱或關鍵字...': 'Tìm tên đồng hồ hoặc từ khóa...', '全部': 'Tất cả', '經典款': 'Cổ điển', '運動款': 'Thể thao',
+                '搜尋商品名稱或關鍵字...': 'Tìm tên sản phẩm hoặc từ khóa...', '全部': 'Tất cả', '經典款': 'Cổ điển', '運動款': 'Thể thao',
                 '奢華款': 'Sang trọng', '潛水款': 'Lặn', '計時款': 'Chronograph', '人氣爆款': 'Bán chạy',
                 '👉 加 LINE 獲取專屬報價': '👉 Nhắn LINE để nhận giá', '💬 立即諮詢此款': '💬 Hỏi về mẫu này',
                 '🛒 加入購物車': '🛒 Thêm vào giỏ', '📦 支持開箱驗貨': '📦 Mở kiểm tra khi nhận', '🙈 隱密包裝': '🙈 Gói kín đáo',
@@ -5315,12 +5210,12 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '您選擇的商品：': 'Sản phẩm đã chọn:', '人查看此商品': 'người đã xem', '請選擇您的預算區間：': 'Chọn khoảng ngân sách:',
                 '基礎': 'Cơ bản', '高端': 'Cao cấp', '定制': 'Tùy chỉnh', '請輸入收件人姓名': 'Tên người nhận',
                 '請輸入 10 碼手機號碼': 'Số điện thoại', '請輸入詳細收件地址': 'Địa chỉ nhận hàng',
-                '🔒 確認送出，加 LINE 獲取報價': '🔒 Gửi & nhận giá qua LINE', '處理中，請稍候...': 'Đang xử lý...',
-                '✅ 已收到您的預約！': '✅ Đã nhận đơn của bạn!', '系統已收到您的資料！': 'Chúng tôi đã nhận thông tin của bạn',
+                '🔒 確認下單（貨到付款）': '🔒 Gửi & nhận giá qua LINE', '處理中，請稍候...': 'Đang xử lý...',
+                '✅ 訂單已送出！': '✅ Đã nhận đơn của bạn!', '系統已收到您的資料！': 'Chúng tôi đã nhận thông tin của bạn',
                 '點下方按鈕直接聯繫客服，馬上為您報價。': 'Nhấn nút bên dưới để liên hệ', '💬 立即聯繫 LINE 客服': '💬 Liên hệ LINE',
                 '※ 關閉網頁後將收不到客服訊息，建議點上方按鈕加入 LINE': '※ Đóng trang sẽ không nhận tin nhắn, hãy thêm LINE',
-                '尊享腕錶客服 - 小美': 'Hỗ trợ - Mei', '在線中，秒回覆': 'Đang online, phản hồi nhanh',
-                '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？': '👋 Xin chào! Bạn muốn xem mẫu nào?',
+                '尊享嚴選客服 - 小美': 'Hỗ trợ - Mei', '在線中，秒回覆': 'Đang online, phản hồi nhanh',
+                '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？': '👋 Xin chào! Bạn đang tìm gì?',
                 '⚠️ 關閉網頁後就收不到客服訊息了': '⚠️ Đóng trang sẽ không nhận được tin nhắn',
                 '建議先加入我們的 LINE 官方帳號 👇': 'Hãy thêm LINE chính thức của chúng tôi 👇',
                 '📱 加入 LINE 官方帳號': '📱 Thêm LINE chính thức', '輸入訊息...': 'Nhập tin nhắn...', '送出': 'Gửi',
@@ -5329,9 +5224,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '隱私權政策': 'Chính sách bảo mật', '服務條款': 'Điều khoản dịch vụ', '退換貨政策': 'Chính sách đổi trả'
             },
             id: {
-                '尊享腕錶 精品展示': 'Galeri Jam Premium', '7天鑑賞期': 'Retur 7 hari', '支持開箱驗貨': 'Cek dulu baru bayar',
+                '尊享嚴選｜台灣精選好物': 'Toko Pilihan Premium', '7天鑑賞期': 'Retur 7 hari', '支持開箱驗貨': 'Cek dulu baru bayar',
                 '嚴選品質保證': 'Jaminan kualitas', '100% 隱密包裝': 'Paket rahasia 100%', '全台累計服務突破': 'Melayani lebih dari',
-                '人次，好評不斷！': 'pelanggan!', '搜尋手錶名稱或關鍵字...': 'Cari nama jam atau kata kunci...',
+                '人次，好評不斷！': 'pelanggan!', '搜尋商品名稱或關鍵字...': 'Cari nama produk atau kata kunci...',
                 '全部': 'Semua', '經典款': 'Klasik', '運動款': 'Sport', '奢華款': 'Mewah', '潛水款': 'Penyelam', '計時款': 'Kronograf',
                 '人氣爆款': 'Terlaris', '👉 加 LINE 獲取專屬報價': '👉 Hubungi LINE untuk harga', '💬 立即諮詢此款': '💬 Tanya model ini',
                 '🛒 加入購物車': '🛒 Tambah ke keranjang', '📦 支持開箱驗貨': '📦 Bisa dicek saat datang', '🙈 隱密包裝': '🙈 Paket rahasia',
@@ -5342,12 +5237,12 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '您選擇的商品：': 'Produk dipilih:', '人查看此商品': 'orang melihat', '請選擇您的預算區間：': 'Pilih anggaran Anda:',
                 '基礎': 'Dasar', '高端': 'Premium', '定制': 'Kustom', '請輸入收件人姓名': 'Nama penerima',
                 '請輸入 10 碼手機號碼': 'Nomor HP', '請輸入詳細收件地址': 'Alamat pengiriman',
-                '🔒 確認送出，加 LINE 獲取報價': '🔒 Kirim & minta harga via LINE', '處理中，請稍候...': 'Memproses...',
-                '✅ 已收到您的預約！': '✅ Pesanan diterima!', '系統已收到您的資料！': 'Data Anda sudah kami terima',
+                '🔒 確認下單（貨到付款）': '🔒 Kirim & minta harga via LINE', '處理中，請稍候...': 'Memproses...',
+                '✅ 訂單已送出！': '✅ Pesanan diterima!', '系統已收到您的資料！': 'Data Anda sudah kami terima',
                 '點下方按鈕直接聯繫客服，馬上為您報價。': 'Tekan tombol di bawah untuk menghubungi kami', '💬 立即聯繫 LINE 客服': '💬 Hubungi via LINE',
                 '※ 關閉網頁後將收不到客服訊息，建議點上方按鈕加入 LINE': '※ Setelah ditutup pesan tidak masuk, tambahkan LINE',
-                '尊享腕錶客服 - 小美': 'Layanan - Mei', '在線中，秒回覆': 'Online, balas cepat',
-                '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？': '👋 Halo! Mau lihat model apa?',
+                '尊享嚴選客服 - 小美': 'Layanan - Mei', '在線中，秒回覆': 'Online, balas cepat',
+                '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？': '👋 Halo! Lagi cari apa?',
                 '⚠️ 關閉網頁後就收不到客服訊息了': '⚠️ Pesan tidak masuk setelah halaman ditutup',
                 '建議先加入我們的 LINE 官方帳號 👇': 'Silakan tambah LINE resmi kami 👇',
                 '📱 加入 LINE 官方帳號': '📱 Tambah LINE resmi', '輸入訊息...': 'Tulis pesan...', '送出': 'Kirim',
@@ -5356,10 +5251,10 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '隱私權政策': 'Kebijakan privasi', '服務條款': 'Ketentuan layanan', '退換貨政策': 'Kebijakan retur'
             },
             es: {
-                '尊享腕錶 精品展示': 'Galería de Relojes Premium', '7天鑑賞期': 'Devolución 7 días',
+                '尊享嚴選｜台灣精選好物': 'Tienda Selecta Premium', '7天鑑賞期': 'Devolución 7 días',
                 '支持開箱驗貨': 'Revisar antes de pagar', '嚴選品質保證': 'Calidad garantizada',
                 '100% 隱密包裝': 'Embalaje discreto 100%', '全台累計服務突破': 'Más de', '人次，好評不斷！': 'clientes satisfechos!',
-                '搜尋手錶名稱或關鍵字...': 'Buscar reloj o palabra clave...', '全部': 'Todo', '經典款': 'Clásico', '運動款': 'Deportivo',
+                '搜尋商品名稱或關鍵字...': 'Buscar producto o palabra clave...', '全部': 'Todo', '經典款': 'Clásico', '運動款': 'Deportivo',
                 '奢華款': 'Lujo', '潛水款': 'Buceo', '計時款': 'Cronógrafo', '人氣爆款': 'Más vendido',
                 '👉 加 LINE 獲取專屬報價': '👉 Pide precio por LINE', '💬 立即諮詢此款': '💬 Preguntar por este',
                 '🛒 加入購物車': '🛒 Añadir al carrito', '📦 支持開箱驗貨': '📦 Revisar al recibir', '🙈 隱密包裝': '🙈 Embalaje discreto',
@@ -5370,12 +5265,12 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '您選擇的商品：': 'Producto elegido:', '人查看此商品': 'personas vieron', '請選擇您的預算區間：': 'Elige tu presupuesto:',
                 '基礎': 'Básico', '高端': 'Premium', '定制': 'Personalizado', '請輸入收件人姓名': 'Nombre del destinatario',
                 '請輸入 10 碼手機號碼': 'Número de móvil', '請輸入詳細收件地址': 'Dirección de envío',
-                '🔒 確認送出，加 LINE 獲取報價': '🔒 Enviar y pedir precio por LINE', '處理中，請稍候...': 'Procesando...',
-                '✅ 已收到您的預約！': '✅ ¡Pedido recibido!', '系統已收到您的資料！': 'Hemos recibido tus datos',
+                '🔒 確認下單（貨到付款）': '🔒 Enviar y pedir precio por LINE', '處理中，請稍候...': 'Procesando...',
+                '✅ 訂單已送出！': '✅ ¡Pedido recibido!', '系統已收到您的資料！': 'Hemos recibido tus datos',
                 '點下方按鈕直接聯繫客服，馬上為您報價。': 'Pulsa el botón para contactarnos', '💬 立即聯繫 LINE 客服': '💬 Contactar por LINE',
                 '※ 關閉網頁後將收不到客服訊息，建議點上方按鈕加入 LINE': '※ Al cerrar la página no recibirás mensajes, añade LINE',
-                '尊享腕錶客服 - 小美': 'Atención - Mei', '在線中，秒回覆': 'En línea, respuesta rápida',
-                '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？': '👋 ¡Hola! ¿Qué reloj te interesa?',
+                '尊享嚴選客服 - 小美': 'Atención - Mei', '在線中，秒回覆': 'En línea, respuesta rápida',
+                '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？': '👋 ¡Hola! ¿Qué estás buscando?',
                 '⚠️ 關閉網頁後就收不到客服訊息了': '⚠️ No recibirás mensajes tras cerrar',
                 '建議先加入我們的 LINE 官方帳號 👇': 'Añade nuestro LINE oficial 👇',
                 '📱 加入 LINE 官方帳號': '📱 Añadir LINE oficial', '輸入訊息...': 'Escribe un mensaje...', '送出': 'Enviar',
@@ -5384,10 +5279,10 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '隱私權政策': 'Política de privacidad', '服務條款': 'Términos del servicio', '退換貨政策': 'Política de devoluciones'
             },
             fr: {
-                '尊享腕錶 精品展示': 'Galerie de Montres Premium', '7天鑑賞期': 'Retour sous 7 jours',
+                '尊享嚴選｜台灣精選好物': 'Boutique Premium', '7天鑑賞期': 'Retour sous 7 jours',
                 '支持開箱驗貨': 'Vérifier avant de payer', '嚴選品質保證': 'Qualité garantie',
                 '100% 隱密包裝': 'Emballage discret 100%', '全台累計服務突破': 'Plus de', '人次，好評不斷！': 'clients satisfaits !',
-                '搜尋手錶名稱或關鍵字...': 'Rechercher une montre...', '全部': 'Tout', '經典款': 'Classique', '運動款': 'Sport',
+                '搜尋商品名稱或關鍵字...': 'Rechercher un produit...', '全部': 'Tout', '經典款': 'Classique', '運動款': 'Sport',
                 '奢華款': 'Luxe', '潛水款': 'Plongée', '計時款': 'Chronographe', '人氣爆款': 'Best-seller',
                 '👉 加 LINE 獲取專屬報價': '👉 Demander un prix sur LINE', '💬 立即諮詢此款': '💬 Demander pour ce modèle',
                 '🛒 加入購物車': '🛒 Ajouter au panier', '📦 支持開箱驗貨': '📦 Vérification à réception', '🙈 隱密包裝': '🙈 Emballage discret',
@@ -5398,12 +5293,12 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '您選擇的商品：': 'Article choisi :', '人查看此商品': 'personnes ont vu', '請選擇您的預算區間：': 'Choisissez votre budget :',
                 '基礎': 'Basique', '高端': 'Premium', '定制': 'Personnalisé', '請輸入收件人姓名': 'Nom du destinataire',
                 '請輸入 10 碼手機號碼': 'Numéro de mobile', '請輸入詳細收件地址': 'Adresse de livraison',
-                '🔒 確認送出，加 LINE 獲取報價': '🔒 Envoyer et obtenir le prix sur LINE', '處理中，請稍候...': 'Traitement...',
-                '✅ 已收到您的預約！': '✅ Commande reçue !', '系統已收到您的資料！': 'Nous avons reçu vos informations',
+                '🔒 確認下單（貨到付款）': '🔒 Envoyer et obtenir le prix sur LINE', '處理中，請稍候...': 'Traitement...',
+                '✅ 訂單已送出！': '✅ Commande reçue !', '系統已收到您的資料！': 'Nous avons reçu vos informations',
                 '點下方按鈕直接聯繫客服，馬上為您報價。': 'Cliquez ci-dessous pour nous contacter', '💬 立即聯繫 LINE 客服': '💬 Contacter sur LINE',
                 '※ 關閉網頁後將收不到客服訊息，建議點上方按鈕加入 LINE': '※ Vous ne recevrez plus de messages après fermeture, ajoutez LINE',
-                '尊享腕錶客服 - 小美': 'Support - Mei', '在線中，秒回覆': 'En ligne, réponse rapide',
-                '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？': '👋 Bonjour ! Quelle montre vous intéresse ?',
+                '尊享嚴選客服 - 小美': 'Support - Mei', '在線中，秒回覆': 'En ligne, réponse rapide',
+                '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？': '👋 Bonjour ! Que cherchez-vous ?',
                 '⚠️ 關閉網頁後就收不到客服訊息了': '⚠️ Plus de messages après fermeture',
                 '建議先加入我們的 LINE 官方帳號 👇': 'Ajoutez notre LINE officiel 👇',
                 '📱 加入 LINE 官方帳號': '📱 Ajouter notre LINE', '輸入訊息...': 'Écrivez un message...', '送出': 'Envoyer',
@@ -5412,9 +5307,9 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '隱私權政策': 'Politique de confidentialité', '服務條款': "Conditions d'utilisation", '退換貨政策': 'Politique de retour'
             },
             de: {
-                '尊享腕錶 精品展示': 'Premium-Uhrengalerie', '7天鑑賞期': '7 Tage Rückgabe', '支持開箱驗貨': 'Prüfen vor Zahlung',
+                '尊享嚴選｜台灣精選好物': 'Premium-Auswahlshop', '7天鑑賞期': '7 Tage Rückgabe', '支持開箱驗貨': 'Prüfen vor Zahlung',
                 '嚴選品質保證': 'Qualitätsgarantie', '100% 隱密包裝': '100% diskrete Verpackung', '全台累計服務突破': 'Über',
-                '人次，好評不斷！': 'zufriedene Kunden!', '搜尋手錶名稱或關鍵字...': 'Uhr oder Stichwort suchen...',
+                '人次，好評不斷！': 'zufriedene Kunden!', '搜尋商品名稱或關鍵字...': 'Produkt oder Stichwort suchen...',
                 '全部': 'Alle', '經典款': 'Klassisch', '運動款': 'Sport', '奢華款': 'Luxus', '潛水款': 'Taucher', '計時款': 'Chronograph',
                 '人氣爆款': 'Bestseller', '👉 加 LINE 獲取專屬報價': '👉 Preis per LINE anfragen', '💬 立即諮詢此款': '💬 Zu diesem Modell fragen',
                 '🛒 加入購物車': '🛒 In den Warenkorb', '📦 支持開箱驗貨': '📦 Prüfung bei Lieferung', '🙈 隱密包裝': '🙈 Diskrete Verpackung',
@@ -5425,12 +5320,12 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 '您選擇的商品：': 'Ausgewähltes Produkt:', '人查看此商品': 'Personen sahen', '請選擇您的預算區間：': 'Budget wählen:',
                 '基礎': 'Basis', '高端': 'Premium', '定制': 'Individuell', '請輸入收件人姓名': 'Empfängername',
                 '請輸入 10 碼手機號碼': 'Handynummer', '請輸入詳細收件地址': 'Lieferadresse',
-                '🔒 確認送出，加 LINE 獲取報價': '🔒 Senden & Preis per LINE', '處理中，請稍候...': 'Wird verarbeitet...',
-                '✅ 已收到您的預約！': '✅ Bestellung erhalten!', '系統已收到您的資料！': 'Wir haben Ihre Daten erhalten',
+                '🔒 確認下單（貨到付款）': '🔒 Senden & Preis per LINE', '處理中，請稍候...': 'Wird verarbeitet...',
+                '✅ 訂單已送出！': '✅ Bestellung erhalten!', '系統已收到您的資料！': 'Wir haben Ihre Daten erhalten',
                 '點下方按鈕直接聯繫客服，馬上為您報價。': 'Unten klicken, um uns zu kontaktieren', '💬 立即聯繫 LINE 客服': '💬 Per LINE kontaktieren',
                 '※ 關閉網頁後將收不到客服訊息，建議點上方按鈕加入 LINE': '※ Nach dem Schließen keine Nachrichten mehr – bitte LINE hinzufügen',
-                '尊享腕錶客服 - 小美': 'Support - Mei', '在線中，秒回覆': 'Online, schnelle Antwort',
-                '👋 您好！我是尊享腕錶客服，請問想看哪一款手錶呢？': '👋 Hallo! Welche Uhr interessiert Sie?',
+                '尊享嚴選客服 - 小美': 'Support - Mei', '在線中，秒回覆': 'Online, schnelle Antwort',
+                '👋 您好！我是尊享嚴選客服，本店有多類商品，請問想找哪一類呢？': '👋 Hallo! Was suchen Sie?',
                 '⚠️ 關閉網頁後就收不到客服訊息了': '⚠️ Nach dem Schließen keine Nachrichten mehr',
                 '建議先加入我們的 LINE 官方帳號 👇': 'Bitte zuerst unseren LINE hinzufügen 👇',
                 '📱 加入 LINE 官方帳號': '📱 LINE hinzufügen', '輸入訊息...': 'Nachricht eingeben...', '送出': 'Senden',
@@ -5452,8 +5347,8 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
                 cn: m => `优惠价：${m[1]}`, en: m => `Sale: ${m[1]}`, ja: m => `セール価格：${m[1]}`, ko: m => `할인가: ${m[1]}`,
                 th: m => `ราคาพิเศษ: ${m[1]}`, vi: m => `Giá ưu đãi: ${m[1]}`, id: m => `Harga promo: ${m[1]}`,
                 es: m => `Oferta: ${m[1]}`, fr: m => `Prix promo : ${m[1]}`, de: m => `Angebot: ${m[1]}` } },
-            { re: /^精選\s*(\d+)\s*款經典腕錶，請挑選您的最愛$/, out: {
-                cn: m => `精选 ${m[1]} 款经典腕表，请挑选您的最爱`, en: m => `${m[1]} watches selected for you`,
+            { re: /^目前上架\s*(\d+)\s*件商品，點分類快速找你要的$/, out: {
+                cn: m => `目前上架 ${m[1]} 件商品，点分类快速找你要的`, en: m => `${m[1]} products available`,
                 ja: m => `厳選 ${m[1]} 点の腕時計`, ko: m => `엄선한 ${m[1]}개 시계`,
                 th: m => `คัดสรร ${m[1]} รุ่น`, vi: m => `${m[1]} mẫu đồng hồ`, id: m => `${m[1]} model jam`,
                 es: m => `${m[1]} relojes`, fr: m => `${m[1]} montres`, de: m => `${m[1]} Uhren` } },
@@ -5639,8 +5534,8 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
     function basePrice(id) {
         var w = null;
         try { w = (typeof watchData !== 'undefined' && watchData[id]) || null; } catch (e) { }
-        if (!w || !w.price) return 6000;
-        return Number(w.price.base) || 6000;
+        if (!w || !w.price) return 0;
+        return Number(w.price.base) || 0;
     }
 
     /* 覆寫單價計算：忽略 budget */
@@ -5988,5 +5883,40 @@ src="https://www.facebook.com/tr?id=1130809799848386&ev=PageView&noscript=1"
     })();
     </script>
 
+
+    <script>
+    /* opt-v1：清除篩選 / 回到頂部 / 電話自動去空白 */
+    window.clearStoreFilters = function () {
+        var input = document.getElementById('searchInput');
+        if (input) input.value = '';
+        try { currentSearch = ''; } catch (e) {}
+        if (typeof setCategory === 'function') setCategory('全部', null);
+        var g = document.getElementById('productGrid');
+        if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    (function () {
+        var btn = document.createElement('button');
+        btn.id = 'backTopBtn'; btn.type = 'button'; btn.textContent = '↑';
+        btn.setAttribute('aria-label', '回到頂部');
+        btn.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        document.body.appendChild(btn);
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (ticking) return; ticking = true;
+            requestAnimationFrame(function () {
+                btn.classList.toggle('show', window.scrollY > 900);
+                var hd = document.querySelector('.jd-header');
+                if (hd) hd.classList.toggle('is-stuck', window.scrollY > 80);
+                ticking = false;
+            });
+        }, { passive: true });
+        ['custPhone', 'lookupPhone'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.addEventListener('blur', function () {
+                el.value = el.value.replace(/[\s\-()]/g, '').replace(/^\+?886/, '0');
+            });
+        });
+    })();
+    </script>
 </body>
 </html>
