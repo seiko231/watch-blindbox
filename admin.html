@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -901,7 +902,16 @@
                 <div><label>首頁大標題（第二行）</label><input id="cfg-brand-heroTitle2" placeholder="找到你的風格"></div>
                 <div><label>首頁副標題</label><input id="cfg-brand-heroDesc" placeholder="多元類型 · 嚴選品質 · 全台貨到付款"></div>
                 <div><label>眉題（英文小字）</label><input id="cfg-brand-eyebrow" placeholder="EASTERN HERITAGE COLLECTION"></div>
-                <div><label>主視覺圖片 URL</label><input id="cfg-brand-heroImage"></div>
+                <div style="grid-column:1/-1;"><label>首頁封面圖（直接上傳，不用填網址）</label>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <img id="cfg-hero-preview" style="width:220px;height:110px;object-fit:cover;border-radius:10px;border:1px solid #e5ddd0;background:#f6f0e4;">
+                        <div>
+                            <label class="btn-save" style="display:inline-block;cursor:pointer;padding:10px 18px;">📷 上傳新封面<input type="file" accept="image/*" hidden onchange="uploadHeroCover(this)"></label>
+                            <div id="cfg-hero-status" style="font-size:12px;color:#888;margin-top:6px;">上傳後自動儲存，前台刷新即換新封面</div>
+                        </div>
+                    </div>
+                    <input id="cfg-brand-heroImage" placeholder="封面圖片網址（上傳後自動填入，也可手填）" style="margin-top:8px;width:100%;">
+                </div>
                 <div><label>統計文字前綴</label><input id="cfg-brand-heroStatPrefix" placeholder="🏆 全台累計服務"></div>
                 <div><label>客服名稱</label><input id="cfg-brand-serviceName" placeholder="小美"></div>
                 <div><label>客服標題</label><input id="cfg-brand-serviceTitle" placeholder="真人客服 · 小美"></div>
@@ -1281,8 +1291,8 @@
                     siteName: '尊享嚴選｜台灣精選好物',
                     shortName: '尊享嚴選',
                     eyebrow: 'EASTERN HERITAGE COLLECTION',
-                    heroTitle1: '多類好物，一站選齊',
-                    heroTitle2: '水晶 · 家居 · 3C · 送禮',
+                    heroTitle1: '東方傳承之美',
+                    heroTitle2: '融入現代生活',
                     heroDesc: '實拍出貨 · 貨到付款 · 破損包換 · 全台配送',
                     heroImage: 'hero-cover.webp',
                     heroStatPrefix: '🚚 全台配送 · 超商 / 宅配 · 貨到付款',
@@ -4692,6 +4702,7 @@
             set('cfg-brand-heroDesc', b.heroDesc);
             set('cfg-brand-eyebrow', b.eyebrow);
             set('cfg-brand-heroImage', b.heroImage);
+            const hp = document.getElementById('cfg-hero-preview'); if (hp) hp.src = b.heroImage || '';
             set('cfg-brand-heroStatPrefix', b.heroStatPrefix);
             set('cfg-brand-serviceName', b.serviceName);
             set('cfg-brand-serviceTitle', b.serviceTitle);
@@ -4701,6 +4712,27 @@
             set('cfg-brand-footerText', b.footerText);
             set('cfg-brand-footerNote', b.footerNote);
         }
+        async function uploadHeroCover(input) {
+            const f0 = input.files && input.files[0];
+            if (!f0) return;
+            const status = document.getElementById('cfg-hero-status');
+            status.textContent = '上傳中...';
+            let f = f0;
+            try { f = await compressImageToWebp(f); } catch (e) {}
+            const ext = (f.name.split('.').pop() || 'webp').toLowerCase();
+            const path = 'hero_' + Date.now() + '.' + ext;
+            const { error } = await supabase.storage.from(PRODUCT_IMG_BUCKET)
+                .upload(path, f, { cacheControl: '31536000', upsert: false, contentType: f.type || 'image/webp' });
+            if (error) { status.textContent = '上傳失敗：' + error.message; alert('封面上傳失敗：' + error.message); return; }
+            const url = supabase.storage.from(PRODUCT_IMG_BUCKET).getPublicUrl(path).data.publicUrl;
+            document.getElementById('cfg-brand-heroImage').value = url;
+            document.getElementById('cfg-hero-preview').src = url;
+            status.textContent = '✅ 已上傳，儲存中...';
+            await saveBrandSettings();
+            status.textContent = '✅ 封面已更新，前台刷新就看得到';
+            input.value = '';
+        }
+
         async function saveBrandSettings() {
             const b = brandConfig();
             const g = function (id, d) { const el = document.getElementById(id); return el && el.value !== '' ? el.value : d; };
