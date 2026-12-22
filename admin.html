@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -315,7 +314,7 @@
         .lux-user-avatar { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; color:#f7ead0; background:linear-gradient(135deg,#3a2f20,#a9854f); font-family:Georgia,serif; }
 
         /* ===== Hero ===== */
-        .lux-hero { min-height:214px; margin:26px 0 20px; border-radius:18px; overflow:hidden; position:relative; display:flex; align-items:center; background:#201b15 url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop') center 46%/cover no-repeat; box-shadow:0 18px 44px rgba(50,38,20,.18); }
+        .lux-hero { min-height:214px; margin:26px 0 20px; border-radius:18px; overflow:hidden; position:relative; display:flex; align-items:center; background:#201b15 url('hero-cover.webp') center 46%/cover no-repeat; box-shadow:0 18px 44px rgba(50,38,20,.18); }
         .lux-hero::before { content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(24,19,13,.97) 0%,rgba(26,21,15,.9) 34%,rgba(26,21,15,.28) 68%,rgba(26,21,15,.08)); }
         .lux-hero-copy { position:relative; z-index:1; padding:34px 40px; color:#fff; }
         .lux-eyebrow { color:#c8a96a; font-size:10px; letter-spacing:5px; text-transform:uppercase; }
@@ -873,7 +872,14 @@
                 填好幣別與匯率後按「💾 儲存」，前台立即套用（同一瀏覽器）；執行隨附 SQL 後全站同步。
             </div>
 
-            <h3 class="cfg-title">💱 幣種設定</h3>
+            <h3 class="cfg-title">🌐 全站語言（前台無選單，由這裡控制）</h3>
+            <div class="panel-hint">選好按儲存，所有客人打開網站都是這個語言，商品名稱與分類也會自動翻譯。</div>
+            <div class="cfg-grid">
+                <div><label>全站顯示語言</label><select id="cfg-default-lang"></select></div>
+            </div>
+            <button class="btn-save" onclick="saveDefaultLang()" style="margin-top:10px;">💾 儲存全站語言</button>
+
+            <h3 class="cfg-title" style="margin-top:26px;">💱 幣種設定</h3>
             <div class="cfg-grid">
                 <div><label>幣別符號（可自訂）</label><input id="cfg-symbol" placeholder="$ / NT$ / ¥ / € / 元"></div>
                 <div><label>幣別代碼</label><input id="cfg-code" placeholder="TWD / CNY / USD"></div>
@@ -894,7 +900,7 @@
                 <div><label>首頁大標題（第一行）</label><input id="cfg-brand-heroTitle1" placeholder="精選好物"></div>
                 <div><label>首頁大標題（第二行）</label><input id="cfg-brand-heroTitle2" placeholder="找到你的風格"></div>
                 <div><label>首頁副標題</label><input id="cfg-brand-heroDesc" placeholder="多元類型 · 嚴選品質 · 全台貨到付款"></div>
-                <div><label>眉題（英文小字）</label><input id="cfg-brand-eyebrow" placeholder="PREMIUM SELECT COLLECTION"></div>
+                <div><label>眉題（英文小字）</label><input id="cfg-brand-eyebrow" placeholder="EASTERN HERITAGE COLLECTION"></div>
                 <div><label>主視覺圖片 URL</label><input id="cfg-brand-heroImage"></div>
                 <div><label>統計文字前綴</label><input id="cfg-brand-heroStatPrefix" placeholder="🏆 全台累計服務"></div>
                 <div><label>客服名稱</label><input id="cfg-brand-serviceName" placeholder="小美"></div>
@@ -1230,6 +1236,7 @@
             const DEFAULTS = {
                 currency: { symbol: '$', code: 'TWD', label: '台幣', rate: 1, position: 'before', decimals: 0, thousands: true },
                 languages: BUILTIN_LANGS,
+                defaultLang: 'zh-TW',
                 translations: {},
                 originalPrices: {},
                 productI18n: {},
@@ -1273,11 +1280,11 @@
                 brand: {
                     siteName: '尊享嚴選｜台灣精選好物',
                     shortName: '尊享嚴選',
-                    eyebrow: 'PREMIUM SELECT COLLECTION',
+                    eyebrow: 'EASTERN HERITAGE COLLECTION',
                     heroTitle1: '多類好物，一站選齊',
                     heroTitle2: '水晶 · 家居 · 3C · 送禮',
                     heroDesc: '實拍出貨 · 貨到付款 · 破損包換 · 全台配送',
-                    heroImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop',
+                    heroImage: 'hero-cover.webp',
                     heroStatPrefix: '🚚 全台配送 · 超商 / 宅配 · 貨到付款',
                     serviceName: '小美',
                     serviceTitle: '真人客服 · 小美',
@@ -1996,7 +2003,7 @@
             (adminProducts || []).forEach(function(p){ const s = splitCategory(p.category); const key = s.parent; if(!groups[key]) groups[key] = {count:0,image:'',kids:{}}; groups[key].count++; if(s.child) groups[key].kids[s.child] = 1; if(!groups[key].image) groups[key].image = coverImg(p.images); });
             catTreeNames().forEach(function(n){ if(!groups[n]) groups[n] = {count:0,image:'',kids:{}}; });
             const names = Object.keys(groups).slice(0,12);
-            box.innerHTML = names.length ? names.map(function(name){ const g = groups[name]; const img = g.image || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=500&auto=format&fit=crop'; const kc = Object.keys(g.kids).length; return '<div class="lux-category" data-lux-category="' + escapeHtml(name) + '"><img src="' + escapeHtml(img) + '" alt="' + escapeHtml(name) + '" loading="lazy"><span>' + escapeHtml(name) + '管理</span><small>' + g.count + ' 件' + (kc ? ' · ' + kc + ' 小類' : '') + '</small></div>'; }).join('') : '<div style="grid-column:1/-1;color:#a29a90;font-size:12px;padding:20px 0;">尚無商品分類，請先新增商品。</div>';
+            box.innerHTML = names.length ? names.map(function(name){ const g = groups[name]; const img = g.image || 'hero-cover.webp'; const kc = Object.keys(g.kids).length; return '<div class="lux-category" data-lux-category="' + escapeHtml(name) + '"><img src="' + escapeHtml(img) + '" alt="' + escapeHtml(name) + '" loading="lazy"><span>' + escapeHtml(name) + '管理</span><small>' + g.count + ' 件' + (kc ? ' · ' + kc + ' 小類' : '') + '</small></div>'; }).join('') : '<div style="grid-column:1/-1;color:#a29a90;font-size:12px;padding:20px 0;">尚無商品分類，請先新增商品。</div>';
             box.querySelectorAll('[data-lux-category]').forEach(function(el){ el.addEventListener('click',function(){ filterLuxCategory(el.dataset.luxCategory); }); });
             renderCategoryManager();
         }
@@ -4702,7 +4709,7 @@
             b.heroTitle1 = g('cfg-brand-heroTitle1', '精選好物');
             b.heroTitle2 = g('cfg-brand-heroTitle2', '找到你的風格');
             b.heroDesc = g('cfg-brand-heroDesc', '多元類型 · 嚴選品質 · 全台貨到付款');
-            b.eyebrow = g('cfg-brand-eyebrow', 'PREMIUM SELECT COLLECTION');
+            b.eyebrow = g('cfg-brand-eyebrow', 'EASTERN HERITAGE COLLECTION');
             b.heroImage = g('cfg-brand-heroImage', '');
             b.heroStatPrefix = g('cfg-brand-heroStatPrefix', '🏆 全台累計服務');
             b.serviceName = g('cfg-brand-serviceName', '小美');
@@ -4774,6 +4781,12 @@
                 </tr>`;
             }).join('');
 
+            const dlSel = document.getElementById('cfg-default-lang');
+            if (dlSel) {
+                dlSel.innerHTML = list.filter(function (l) { return l.enabled !== false; })
+                    .map(function (l) { return `<option value="${escapeHtml(l.code)}">${escapeHtml(l.label || l.code)}</option>`; }).join('');
+                dlSel.value = SiteConfig.get().defaultLang || 'zh-TW';
+            }
             const sel = document.getElementById('cfg-trans-lang');
             if (sel) {
                 const cur = sel.value;
@@ -4781,6 +4794,14 @@
                     .map(function (l) { return `<option value="${escapeHtml(l.code)}">${escapeHtml(l.label || l.code)}</option>`; }).join('');
                 if (cur && Array.prototype.some.call(sel.options, function (o) { return o.value === cur; })) sel.value = cur;
             }
+        }
+
+        async function saveDefaultLang() {
+            const sel = document.getElementById('cfg-default-lang');
+            if (!sel || !sel.value) return;
+            SiteConfig.get().defaultLang = sel.value;
+            const ok = await SiteConfig.save();
+            alert(ok ? '✅ 全站語言已儲存，客人重新整理網站後生效' : '⚠️ 已存於本機瀏覽器（資料庫未連線），同瀏覽器前台生效');
         }
 
         async function persistLangChange(msg) {
