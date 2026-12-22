@@ -492,7 +492,18 @@
             <h3>➕ 手動補登訂單</h3>
             <input type="text" id="addName" placeholder="收件人姓名">
             <input type="tel" id="addPhone" placeholder="聯絡電話 (09...)">
-            <input type="text" id="addAddress" placeholder="詳細收件地址">
+            <input type="text" id="addAddress" placeholder="詳細收件地址（超商取貨填門市名＋店號）">
+            <select id="addShip">
+                <option value="cvs7">🏪 7-11 超商取貨（貨到付款）</option>
+                <option value="cvsFamily">🏬 全家超商取貨（貨到付款）</option>
+                <option value="cvsHilife">🛒 萊爾富超商取貨（貨到付款）</option>
+                <option value="cvsOk">🏪 OK超商取貨（貨到付款）</option>
+                <option value="home">🚚 黑貓宅配（統一速達）</option>
+                <option value="homeEcan">📦 台灣宅配通</option>
+                <option value="homeHct">🚛 新竹物流</option>
+                <option value="homeKerry">🚚 嘉里大榮物流</option>
+                <option value="post">📮 中華郵政包裹</option>
+            </select>
             <select id="addProduct"></select>
             <div class="add-modal-btns">
                 <button class="btn-cancel" onclick="document.getElementById('addOrderModal').classList.remove('active')">取消</button>
@@ -671,7 +682,7 @@
         </section>
         <section class="lux-overview-grid">
             <article class="lux-card"><div class="lux-card-head"><h2 class="lux-card-title">銷售數據趨勢</h2><div class="lux-periods"><button class="active" data-lux-days="7">近 7 天</button><button data-lux-days="30">近 30 天</button><button data-lux-days="90">近 90 天</button></div></div><canvas id="luxSalesChart" aria-label="銷售趨勢圖"></canvas></article>
-            <article class="lux-card"><div class="lux-card-head"><h2 class="lux-card-title">訂單概覽</h2><button class="lux-link" onclick="jumpToLuxPanel('luxOrdersSection')">查看更多 ›</button></div><div class="lux-order-grid"><div class="lux-order-stat" onclick="filterLuxOrders('pending')"><b id="luxPending">0</b><span>待付款</span></div><div class="lux-order-stat" onclick="filterLuxOrders('pending')"><b id="luxPendingShip">0</b><span>待發貨</span></div><div class="lux-order-stat" onclick="filterLuxOrders('shipped')"><b id="luxShipped">0</b><span>已發貨</span></div><div class="lux-order-stat" onclick="filterLuxOrders('reviewed')"><b id="luxCompleted">0</b><span>已完成</span></div></div><div class="lux-vip"><div><small>MEMBERS</small><b>會員與回購經營</b></div><button onclick="jumpToLuxPanel('luxMembersSection')">會員管理</button></div></article>
+            <article class="lux-card"><div class="lux-card-head"><h2 class="lux-card-title">訂單概覽</h2><button class="lux-link" onclick="jumpToLuxPanel('luxOrdersSection')">查看更多 ›</button></div><div class="lux-order-grid"><div class="lux-order-stat" onclick="filterLuxOrders('pending')"><b id="luxPending">0</b><span>待處理</span></div><div class="lux-order-stat" onclick="filterLuxOrders('pending')"><b id="luxPendingShip">0</b><span>待發貨</span></div><div class="lux-order-stat" onclick="filterLuxOrders('shipped')"><b id="luxShipped">0</b><span>已發貨</span></div><div class="lux-order-stat" onclick="filterLuxOrders('reviewed')"><b id="luxCompleted">0</b><span>已完成</span></div></div><div class="lux-vip"><div><small>MEMBERS</small><b>會員與回購經營</b></div><button onclick="jumpToLuxPanel('luxMembersSection')">會員管理</button></div></article>
         </section>
         <section class="lux-card" style="margin-bottom:22px;"><div class="lux-card-head"><h2 class="lux-card-title">最新訂單</h2><button class="lux-link" onclick="jumpToLuxPanel('luxOrdersSection')">查看全部 ›</button></div><div style="overflow-x:auto;"><table class="lux-latest-table"><thead><tr><th>訂單編號</th><th>商品</th><th>金額</th><th>狀態</th><th>下單時間</th></tr></thead><tbody id="luxLatestOrders"><tr><td colspan="5">載入中...</td></tr></tbody></table></div></section>
         </main>
@@ -1227,10 +1238,10 @@
                     model: 'deepseek-chat',
                     persona: AI_PERSONA,
                     kb: [
-                        { k: '發貨,出貨,多久到,幾天到,物流', a: '現貨商品 48 小時內出貨：超商取貨約 2-3 天、宅配約 1-2 天送達。出貨後可到「購物車 · 我的訂單」點「查物流」看單號。' },
+                        { k: '發貨,出貨,多久到,幾天到,物流,配送', a: '現貨商品 48 小時內出貨。超商取貨可選 7-11／全家／萊爾富／OK，約 2-3 天送達；宅配可選黑貓／宅配通／新竹物流／嘉里大榮／中華郵政，約 1-2 天送達。全部貨到付款。' },
                         { k: '退,換,退貨,換貨,售後', a: '收到商品 7 天內、未使用且包裝完整可申請退換。直接在這裡留言說明問題，我們會盡快為您處理。' },
                         { k: '運費,免運,郵費', a: '🏪 超商取貨免運費；🚚 宅配運費 $100，消費滿 $3000 免運。' },
-                        { k: '付款,支付,付款方式,貨到付款,轉帳', a: '超商取貨支援貨到付款；宅配可選貨到付款或 ATM 轉帳，下單時選擇即可。' },
+                        { k: '付款,支付,付款方式,貨到付款,轉帳,匯款,刷卡', a: '本店一律貨到付款：超商取貨到店再付，宅配送到家再付，不用先匯款、不用刷卡。' },
                         { k: '尺寸,大小,規格,顏色,款式', a: '各商品的尺寸、顏色與規格以商品頁標示為準。您可以告訴我想找的類型或預算，我幫您推薦合適的商品。' },
                         { k: '品質,保固,保修,瑕疵', a: '本店商品出貨前皆經過品檢，實拍出貨、不換貨；天然材質的礦缺或紋理會先講清楚，收到破損包換。保固依各商品頁標示為準。' }
                     ]
@@ -2474,8 +2485,8 @@
                         const tArr = Array.isArray(order.items) ? order.items : [];
                         const tk = tArr.find(function (i) { return i && i.tracking; });
                         if (tk) trackingBadge = '<div style="font-size:11px; color:#0052d9; font-weight:600; margin-top:4px;">🚚 單號：' + tk.tracking + '</div>';
-                        const si = tArr.map(function (i) { return i && i.shipping; }).filter(Boolean)[0];
-                        if (si) trackingBadge += '<div style="font-size:11px; color:#00a870; font-weight:600; margin-top:2px;">' + (si.method === 'home' ? '🚚' : '🏪') + ' ' + (si.label || '') + (si.store ? '：' + si.store : '') + (si.fee ? '（運費$' + si.fee + '）' : '（免運）') + '</div>';
+                        const si = shipOfOrder(order);
+                        if (si) trackingBadge += '<div style="font-size:11px; color:#00a870; font-weight:600; margin-top:2px;">' + shipIcon(si.method) + ' ' + (si.label || SHIP_LABEL[si.method] || '') + (si.store ? '：' + si.store : '') + '（貨到付款' + (si.fee ? '，運費$' + si.fee : '，免運') + '）</div>';
                     } catch (e) {}
 
                     let productDisplay = order.product_name || '-';
@@ -2657,10 +2668,22 @@
             const product = document.getElementById('addProduct').value;
             if (!name || !phone || !address) { alert('請填寫完整資訊！'); return; }
             try {
-                const { error } = await supabase.from('orders').insert([{
+                const shipMethod = document.getElementById('addShip').value;
+                const isCvs = SHIP_CVS.indexOf(shipMethod) !== -1;
+                const payload = {
                     customer_name: name, customer_phone: phone, customer_address: address, product_name: product, product_id: 0,
-                    items: [{ id: 0, name: product, qty: 1, budget: '基礎' }]
-                }]);
+                    payment_method: 'cod', shipping_method: shipMethod, shipping_label: SHIP_LABEL[shipMethod] || '',
+                    pickup_store: isCvs ? address : '', shipping_fee: isCvs ? 0 : 100,
+                    items: [{ id: 0, name: product, qty: 1, budget: '基礎',
+                              shipping: { method: shipMethod, label: SHIP_LABEL[shipMethod] || '', store: isCvs ? address : '', fee: isCvs ? 0 : 100 } }]
+                };
+                let { error } = await supabase.from('orders').insert([payload]);
+                if (error) {
+                    ['payment_method','shipping_method','shipping_label','pickup_store','shipping_fee']
+                        .forEach(function (k) { delete payload[k]; });
+                    const retry = await supabase.from('orders').insert([payload]);
+                    error = retry.error;
+                }
                 if (error) throw error;
                 alert('✅ 手動訂單已成功補登！');
                 document.getElementById('addOrderModal').classList.remove('active');
@@ -2720,6 +2743,19 @@
             loadOrders();
         }
 
+        /* logistics-sync-v1：與前台 / SQL 同步的物流對照 */
+        const SHIP_LABEL = { cvs7: '7-11 超商取貨', cvsFamily: '全家超商取貨', cvsHilife: '萊爾富超商取貨', cvsOk: 'OK超商取貨',
+            home: '黑貓宅配（統一速達）', homeEcan: '台灣宅配通', homeHct: '新竹物流', homeKerry: '嘉里大榮物流', post: '中華郵政包裹' };
+        const SHIP_CVS = ['cvs7', 'cvsFamily', 'cvsHilife', 'cvsOk'];
+        function shipOfOrder(order) {
+            if (order && order.shipping_method) {
+                return { method: order.shipping_method, label: order.shipping_label || SHIP_LABEL[order.shipping_method] || '',
+                         store: order.pickup_store || '', fee: Number(order.shipping_fee) || 0 };
+            }
+            const arr = Array.isArray(order && order.items) ? order.items : [];
+            return arr.map(function (i) { return i && i.shipping; }).filter(Boolean)[0] || null;
+        }
+        function shipIcon(method) { return SHIP_CVS.indexOf(method) !== -1 ? '🏪' : '🚚'; }
         const ST_LABEL = { pending: '待發貨', shipped: '已出貨', delivered: '已送達', reviewed: '已評價', aftersale: '售後處理中', cancelled: '已取消' };
 
         /* ===== 優惠券管理 ===== */
@@ -3108,7 +3144,7 @@
             const ST = { pending: '🟡 待發貨', shipped: '🚚 已出貨', delivered: '📦 已送達', reviewed: '⭐ 已評價', aftersale: '🛠 售後處理中', cancelled: '🚫 已取消' };
             const time = o.created_at ? new Date(o.created_at).toLocaleString('zh-TW', { hour12: false }) : '-';
             const items = Array.isArray(o.items) ? o.items : [];
-            const ship = items.map(function (i) { return i && i.shipping; }).filter(Boolean)[0] || null;
+            const ship = shipOfOrder(order);
             const tk = items.map(function (i) { return i && i.tracking; }).filter(Boolean)[0] || '';
             const goods = items.reduce(function (s, i) { return s + (Number(i.price) || 0) * (Number(i.qty) || 1); }, 0);
             const fee = ship ? Number(ship.fee) || 0 : 0;
@@ -3134,7 +3170,7 @@
                     '<div class="od-kv"><span>姓名</span><b>' + escapeHtml(o.customer_name || '-') + '</b></div>' +
                     '<div class="od-kv"><span>電話</span><b><a href="tel:' + escapeHtml(o.customer_phone || '') + '" style="color:#00a870;">' + escapeHtml(o.customer_phone || '-') + '</a></b></div>' +
                     '<div class="od-kv"><span>地址</span><b>' + escapeHtml(o.customer_address || '-') + '</b></div>' +
-                    '<div class="od-kv"><span>配送方式</span><b>' + (ship ? ((ship.method === 'home' ? '🚚 ' : '🏪 ') + escapeHtml(ship.label || '') + (ship.store ? '（' + escapeHtml(ship.store) + '）' : '')) : '未指定') + '</b></div>' +
+                    '<div class="od-kv"><span>配送方式</span><b>' + (ship ? (shipIcon(ship.method) + ' ' + escapeHtml(ship.label || SHIP_LABEL[ship.method] || '') + (ship.store ? '（' + escapeHtml(ship.store) + '）' : '')) : '未指定') + '</b></div>' +
                     (tk ? '<div class="od-kv"><span>物流單號</span><b style="color:#0052d9; letter-spacing:.5px;">' + escapeHtml(tk) + '</b></div>' : '') +
                 '</div>' +
                 '<div class="od-sec"><h4>商品明細</h4>' +
