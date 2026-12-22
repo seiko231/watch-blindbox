@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -1343,6 +1344,19 @@
                     之後到「我的訂單」輸入<b>下單時的手機號碼</b>，就能看到全部購買紀錄和出貨進度。<b>換手機也一樣</b>，輸入同一個手機號就行。
                 </div>
 
+                <!-- auto-register-v1：下單後一鍵註冊（用下單手機號） -->
+                <div id="autoRegBox" style="background:#fff8f0; border:1px solid #e8590c; border-radius:10px; padding:14px; margin-bottom:14px; text-align:left;">
+                    <b style="font-size:15px;">👤 設定密碼，自動完成註冊</b>
+                    <p style="color:#666; font-size:13px; margin:6px 0 10px; line-height:1.6;">用你下單的手機號註冊，之後登入就能查訂單、看進度，不用再輸入手機號查詢。</p>
+                    <div style="display:flex; gap:8px;">
+                        <input type="password" id="autoRegPassword" placeholder="設定密碼（至少 6 碼）" autocomplete="new-password"
+                            style="flex:1; padding:12px; border:1px solid #d9dde3; border-radius:8px; min-width:0;">
+                        <button type="button" onclick="autoRegisterAfterOrder()"
+                            style="flex:0 0 auto; padding:12px 18px; border:0; border-radius:8px; background:#e8590c; color:#fff; font-weight:800; cursor:pointer;">完成註冊</button>
+                    </div>
+                    <div id="autoRegMsg" style="font-size:13px; margin-top:8px;"></div>
+                </div>
+
                 <a id="mobile-line-btn" href="https://line.me/ti/p/vCEhGhnT9Z?openExternalBrowser=1" target="_blank" rel="noopener"
                    style="display:block; width:100%; padding:16px; background:#00c800; color:#fff; border-radius:10px;
                           font-size:18px; font-weight:bold; text-decoration:none; box-sizing:border-box;
@@ -1904,7 +1918,9 @@
             if (!userId || !ordersHasUserId || typeof sessionId === 'undefined') return;
             try {
                 await supabase.from('orders').update({ user_id: userId }).eq('session_id', sessionId).is('user_id', null);
-                const ph = (typeof MY_PHONE !== 'undefined' && MY_PHONE) ? MY_PHONE : (function(){ try { return localStorage.getItem('wb_phone') || ''; } catch(e){ return ''; } })();
+                const metaPhone = (currentCustomer && currentCustomer.user_metadata && currentCustomer.user_metadata.phone) || '';
+                const ph = metaPhone || ((typeof MY_PHONE !== 'undefined' && MY_PHONE) ? MY_PHONE : (function(){ try { return localStorage.getItem('wb_phone') || ''; } catch(e){ return ''; } })());
+                if (ph) { try { localStorage.setItem('wb_phone', ph); MY_PHONE = ph; } catch (e) {} }
                 if (ph) await supabase.from('orders').update({ user_id: userId }).eq('customer_phone', ph).is('user_id', null);
             } catch (e) {}
         }
@@ -2609,7 +2625,13 @@
                     statPrefix.textContent = pick('heroStatPrefix');
                 }
                 const svcTitle = document.getElementById('jdServiceTitle');
-                if (svcTitle) svcTitle.textContent = pick('serviceTitle');
+                if (svcTitle) {
+                    /* 客服名稱同步：標題跟著後台 serviceName 走，避免小美/小進不一致 */
+                    const sName = pick('serviceName');
+                    let sTitle = pick('serviceTitle') || '';
+                    if (sName) sTitle = sTitle ? sTitle.replace(/·.*$/, '· ' + sName) : ('真人客服 · ' + sName);
+                    svcTitle.textContent = sTitle;
+                }
                 const svcDesc = document.getElementById('jdServiceDesc');
                 if (svcDesc) svcDesc.textContent = pick('serviceDesc');
                 const svcAvatar = document.getElementById('customerAvatarImg');
@@ -3788,6 +3810,8 @@
 
                 formContainer.style.display = 'none';
                 successContainer.style.display = 'block';
+                var _arb = document.getElementById('autoRegBox');
+                if (_arb) _arb.style.display = currentCustomer ? 'none' : 'block';
 
                 const encodedText = encodeURIComponent(`您好，我想購買「${productName}」，我已填寫收件資料，請協助我確認訂單！`);
                 const lineUrl = `https://line.me/ti/p/${LINE_ID}?openExternalBrowser=1&text=${encodedText}`;
@@ -4651,8 +4675,9 @@
                     .select('id, created_at, product_name, items, total_amount, status, customer_name')
                     .order('created_at', { ascending: false })
                     .limit(50);
+                const acctPhone = (currentCustomer && currentCustomer.user_metadata && currentCustomer.user_metadata.phone) || MY_PHONE || '';
                 q = (currentCustomer && ordersHasUserId)
-                    ? q.eq('user_id', currentCustomer.id)
+                    ? (acctPhone ? q.or('user_id.eq.' + currentCustomer.id + ',customer_phone.eq.' + acctPhone) : q.eq('user_id', currentCustomer.id))
                     : (MY_PHONE
                         ? q.or('session_id.eq.' + sessionId + ',customer_phone.eq.' + MY_PHONE)
                         : q.eq('session_id', sessionId));
@@ -6199,6 +6224,17 @@
         });
         refreshSubKeys();
 
+
+        /* auto-register-v1 i18n */
+        const EXTRA9_EN = {"👤 設定密碼，自動完成註冊": "👤 Set a password to finish registration", "用你下單的手機號註冊，之後登入就能查訂單、看進度，不用再輸入手機號查詢。": "Register with your checkout phone number to track orders anytime.", "設定密碼（至少 6 碼）": "Set password (min. 6 characters)", "完成註冊": "Register"};
+        const EXTRA9_CN = {"👤 設定密碼，自動完成註冊": "👤 设置密码，自动完成注册", "用你下單的手機號註冊，之後登入就能查訂單、看進度，不用再輸入手機號查詢。": "用你下单的手机号注册，之后登录就能查订单、看进度，不用再输入手机号查询。", "設定密碼（至少 6 碼）": "设置密码（至少 6 码）", "完成註冊": "完成注册"};
+        Object.keys(EXTRA9_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA9_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA9_CN[k];
+        });
+        refreshSubKeys();
+
         function walk(node) {
             if (node.nodeType === Node.TEXT_NODE) {
                 const out = translateText(node.nodeValue, LANG);
@@ -6214,7 +6250,7 @@
             if (node.classList && (node.classList.contains('msg') || node.classList.contains('chat-msg'))) return;
 
             ATTRS.forEach(a => {
-                if (a === 'value' && (tag === 'INPUT' || tag === 'TEXTAREA')) return; /* 不動使用者輸入 */
+                if (a === 'value' && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'OPTION' || tag === 'SELECT')) return; /* 不動使用者輸入與選項值 */
                 if (node.hasAttribute && node.hasAttribute(a)) {
                     const val = node.getAttribute(a);
                     const out = translateText(val, LANG);
@@ -6764,7 +6800,8 @@
         window.spOnCounty = function () {
             var county = document.getElementById('spCounty').value;
             var list = cache[brand] || [];
-            var districts = Array.from(new Set(list.filter(function (x) { return x.county === county; })
+            var normC = function (t) { return String(t || '').replace(/县/g, '縣').replace(/台/g, '臺'); };
+            var districts = Array.from(new Set(list.filter(function (x) { return normC(x.county) === normC(county); })
                 .map(function (x) { return x.district; })));
             document.getElementById('spDistrict').innerHTML =
                 '<option value="">選擇鄉鎮市區</option>' + districts.map(function (d) {
@@ -6782,9 +6819,10 @@
                 box.innerHTML = '<div style="text-align:center; color:#999; padding:36px 16px; font-size:14px;">先選縣市，或直接搜尋門市名稱</div>';
                 return;
             }
+            var norm = function (t) { return String(t || '').replace(/县/g, '縣').replace(/区/g, '區').replace(/乡/g, '鄉').replace(/镇/g, '鎮').replace(/台/g, '臺'); };
             var rows = list.filter(function (x) {
-                if (county && x.county !== county) return false;
-                if (district && x.district !== district) return false;
+                if (county && norm(x.county) !== norm(county)) return false;
+                if (district && norm(x.district) !== norm(district)) return false;
                 if (kw && (x.name + x.address + x.id).indexOf(kw) === -1) return false;
                 return true;
             }).slice(0, 100);
@@ -6930,6 +6968,67 @@
         document.addEventListener('DOMContentLoaded', function () { loadSold(); openDeepLink(); ensureStickyBar(); });
         if (document.readyState !== 'loading') { loadSold(); openDeepLink(); ensureStickyBar(); }
     })();
+    </script>
+
+    <script>
+    /* pwa-install-v1：加入主畫面按鈕 */
+    (function () {
+        var deferred = null;
+        function showBtn(label, fn) {
+            if (document.getElementById('pwaInstallBtn')) return;
+            var b = document.createElement('button');
+            b.id = 'pwaInstallBtn'; b.type = 'button'; b.textContent = label;
+            b.style.cssText = 'position:fixed; left:14px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:2147482900; padding:11px 16px; border:0; border-radius:999px; background:#0052d9; color:#fff; font-size:14px; font-weight:700; box-shadow:0 6px 18px rgba(0,82,217,.35); cursor:pointer;';
+            b.addEventListener('click', fn);
+            document.body.appendChild(b);
+        }
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault(); deferred = e;
+            showBtn('📲 加入主畫面', function () {
+                if (!deferred) return;
+                deferred.prompt();
+                deferred.userChoice.then(function () { deferred = null; var b=document.getElementById('pwaInstallBtn'); if(b) b.remove(); });
+            });
+        });
+        var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+        if (isIos && !standalone) {
+            showBtn('📲 加入主畫面', function () {
+                alert('iPhone 加入主畫面：\n1. 點 Safari 下方「分享」按鈕\n2. 往下滑選「加入主畫面」\n3. 按「新增」完成');
+            });
+        }
+    })();
+    </script>
+
+    <script>
+    /* auto-register-v1 */
+    window.autoRegisterAfterOrder = async function () {
+        var msg = document.getElementById('autoRegMsg');
+        var pw = (document.getElementById('autoRegPassword') || {}).value || '';
+        var phone = '';
+        try { phone = localStorage.getItem('wb_phone') || ''; } catch (e) {}
+        if (!phone) { msg.style.color = '#c00'; msg.textContent = '找不到下單手機號，請到「我的訂單」用手機號查詢'; return; }
+        if (pw.length < 6) { msg.style.color = '#c00'; msg.textContent = '密碼至少需要 6 個字元'; return; }
+        msg.style.color = '#666'; msg.textContent = '註冊中...';
+        try {
+            var result = await callCustomerAuth('register', { phone: phone, password: pw, name: '' });
+            if (result && result.session) {
+                var r = await supabase.auth.setSession({ access_token: result.session.access_token, refresh_token: result.session.refresh_token });
+                if (r.error) throw r.error;
+                await setCustomerSession(result.user || null);
+                if (typeof currentCustomer !== 'undefined' && currentCustomer && typeof syncCustomerAccount === 'function') {
+                    await syncCustomerAccount(currentCustomer, phone, '');
+                }
+            }
+            msg.style.color = '#0b8a3e';
+            msg.textContent = '✅ 註冊完成並已登入，訂單已自動歸到你的帳號';
+            var box = document.getElementById('autoRegBox');
+            if (box) setTimeout(function () { box.style.display = 'none'; }, 2500);
+        } catch (err) {
+            msg.style.color = '#c00';
+            msg.textContent = (err && err.message) ? err.message : '註冊失敗，請稍後再試';
+        }
+    };
     </script>
 </body>
 </html>
