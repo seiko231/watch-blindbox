@@ -4706,7 +4706,8 @@
             b.heroImage = g('cfg-brand-heroImage', '');
             b.heroStatPrefix = g('cfg-brand-heroStatPrefix', '🏆 全台累計服務');
             b.serviceName = g('cfg-brand-serviceName', '小美');
-            b.serviceTitle = g('cfg-brand-serviceTitle', '真人客服 · 小美');
+            b.serviceTitle = g('cfg-brand-serviceTitle', '真人客服 · ' + b.serviceName);
+            if (b.serviceTitle) b.serviceTitle = b.serviceTitle.replace(/·.*$/, '· ' + b.serviceName);
             b.serviceDesc = g('cfg-brand-serviceDesc', '一對一在線解答');
             b.serviceAvatar = g('cfg-brand-serviceAvatar', '');
             b.greeting = g('cfg-brand-greeting', '');
