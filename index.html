@@ -1058,11 +1058,7 @@
         </section>
 
 
-        <!-- 熱門分類入口 -->
-        <section class="jd-cat-entry" aria-label="熱門分類">
-            <div class="jd-cat-entry-head"><span>SHOP BY CATEGORY</span><h2>熱門分類</h2></div>
-            <div class="jd-cat-entry-grid" id="catEntryGrid"></div>
-        </section>
+        <!-- 熱門分類入口已移除（分類改用上方導航） -->
 
         <!-- 商品區 -->
         <section class="jd-product-section" id="shop">
@@ -1210,6 +1206,8 @@
                     </div>
                     <div class="ship-pick" id="shipPick">
                         <p class="ship-pick-title">🚚 請選擇配送方式</p>
+                        <!-- logistics-all-v1：台灣物流全選項 -->
+                        <p style="margin:4px 0 2px; font-size:13px; color:#888; font-weight:700;">超商取貨（貨到付款）</p>
                         <label class="ship-opt active" id="shipOptCvs7" onclick="selectShip('cvs7')">
                             <span class="ship-ico">🏪</span>
                             <span class="ship-txt"><b>7-11 超商取貨</b><small>到店取貨 · 貨到付款</small></span>
@@ -1220,10 +1218,41 @@
                             <span class="ship-txt"><b>全家超商取貨</b><small>到店取貨 · 貨到付款</small></span>
                             <span class="ship-fee free">免運</span>
                         </label>
+                        <label class="ship-opt" id="shipOptCvsHilife" onclick="selectShip('cvsHilife')">
+                            <span class="ship-ico">🛒</span>
+                            <span class="ship-txt"><b>萊爾富超商取貨</b><small>到店取貨 · 貨到付款</small></span>
+                            <span class="ship-fee free">免運</span>
+                        </label>
+                        <label class="ship-opt" id="shipOptCvsOk" onclick="selectShip('cvsOk')">
+                            <span class="ship-ico">🏪</span>
+                            <span class="ship-txt"><b>OK超商取貨</b><small>到店取貨 · 貨到付款</small></span>
+                            <span class="ship-fee free">免運</span>
+                        </label>
+                        <p style="margin:10px 0 2px; font-size:13px; color:#888; font-weight:700;">宅配到府（貨到付款）</p>
                         <label class="ship-opt" id="shipOptHome" onclick="selectShip('home')">
                             <span class="ship-ico">🚚</span>
-                            <span class="ship-txt"><b>黑貓宅配到府</b><small>專人配送到家 · 貨到付款</small></span>
-                            <span class="ship-fee" id="shipHomeFee">運費 $100</span>
+                            <span class="ship-txt"><b>黑貓宅配（統一速達）</b><small>專人配送到家 · 貨到付款</small></span>
+                            <span class="ship-fee ship-home-fee" id="shipHomeFee">運費 $100</span>
+                        </label>
+                        <label class="ship-opt" id="shipOptHomeEcan" onclick="selectShip('homeEcan')">
+                            <span class="ship-ico">📦</span>
+                            <span class="ship-txt"><b>台灣宅配通</b><small>專人配送到家 · 貨到付款</small></span>
+                            <span class="ship-fee ship-home-fee">運費 $100</span>
+                        </label>
+                        <label class="ship-opt" id="shipOptHomeHct" onclick="selectShip('homeHct')">
+                            <span class="ship-ico">🚛</span>
+                            <span class="ship-txt"><b>新竹物流</b><small>專人配送到家 · 貨到付款</small></span>
+                            <span class="ship-fee ship-home-fee">運費 $100</span>
+                        </label>
+                        <label class="ship-opt" id="shipOptHomeKerry" onclick="selectShip('homeKerry')">
+                            <span class="ship-ico">🚚</span>
+                            <span class="ship-txt"><b>嘉里大榮物流</b><small>專人配送到家 · 貨到付款</small></span>
+                            <span class="ship-fee ship-home-fee">運費 $100</span>
+                        </label>
+                        <label class="ship-opt" id="shipOptPost" onclick="selectShip('post')">
+                            <span class="ship-ico">📮</span>
+                            <span class="ship-txt"><b>中華郵政包裹</b><small>郵差配送到家 · 貨到付款</small></span>
+                            <span class="ship-fee ship-home-fee">運費 $100</span>
                         </label>
                     </div>
                     <div class="ship-fee-line" id="shipFeeLine"></div>
@@ -1233,8 +1262,13 @@
                     </div>
                     <div class="promo-ok" id="promoOk" style="display:none;"></div>
                     <div class="promo-hints" id="promoHints"></div>
-                    <div class="input-group" data-icon="🏪" id="storeGroup">
-                        <input type="text" id="custStore" placeholder="請輸入取貨門市（例：忠孝門市 / 店號）" maxlength="60" autocomplete="off" enterkeyhint="done">
+                    <div id="storeGroup" style="margin-bottom:14px;">
+                        <button type="button" id="storePickBtn" onclick="openStorePicker()"
+                            style="width:100%; padding:14px; border:2px dashed #0052d9; border-radius:10px; background:#f2f7ff; color:#0052d9; font-size:15px; font-weight:700; cursor:pointer;">
+                            🏪 選擇取貨門市
+                        </button>
+                        <div id="storePicked" style="display:none; margin-top:8px; background:#f0fff0; border:1px solid #00a870; border-radius:8px; padding:10px 12px; font-size:14px; text-align:left;"></div>
+                        <input type="hidden" id="custStore" value="">
                     </div>
                     <div class="input-group" data-icon="🏙️" id="cityGroup" style="display:none;">
                         <select id="custCity">
@@ -1286,6 +1320,10 @@
                         <div>您的資料受嚴格加密保護，僅用於本次「貨到付款」寄送，絕不對外洩漏。</div>
                     </div>
 
+                    <div style="display:flex; align-items:center; gap:8px; background:#f0fff0; border:1px solid #00a870; border-radius:8px; padding:12px 14px; margin-bottom:14px; font-size:14px; text-align:left;">
+                        <span style="font-size:18px;">💵</span>
+                        <span><b>付款方式：貨到付款</b><br><small style="color:#666;">收到商品再付錢，不用先匯款、不用刷卡</small></span>
+                    </div>
                     <button type="button" class="submit-btn" id="submitBtn">
                         🔒 確認下單（貨到付款）
                     </button>
@@ -1419,7 +1457,7 @@
                 </div>
                 <div class="tw-order-summary">
                     <button onclick="openCustomerOrders('all')"><b id="accountOrderAll">0</b><span>全部訂單</span></button>
-                    <button onclick="openCustomerOrders('pending')"><b id="accountOrderPending">0</b><span>待付款</span></button>
+                    <button onclick="openCustomerOrders('pending')"><b id="accountOrderPending">0</b><span>待出貨</span></button>
                     <button onclick="openCustomerOrders('shipped')"><b id="accountOrderShipped">0</b><span>待收貨</span></button>
                     <button onclick="openCustomerOrders('completed')"><b id="accountOrderCompleted">0</b><span>已完成</span></button>
                 </div>
@@ -2090,7 +2128,7 @@
                         { k: '發貨,出貨,多久到,幾天到,物流', a: '現貨商品 48 小時內出貨：超商取貨約 2-3 天、宅配約 1-2 天送達。出貨後可到「購物車 · 我的訂單」點「查物流」看單號。' },
                         { k: '退,換,退貨,換貨,售後', a: '收到商品 7 天內、未使用且包裝完整可申請退換。直接在這裡留言說明問題，我們會盡快為您處理。' },
                         { k: '運費,免運,郵費', a: '🏪 超商取貨免運費；🚚 宅配運費 $100，消費滿 $3000 免運。' },
-                        { k: '付款,支付,付款方式,貨到付款,轉帳', a: '超商取貨支援貨到付款；宅配可選貨到付款或 ATM 轉帳，下單時選擇即可。' },
+                        { k: '付款,支付,付款方式,貨到付款,轉帳,匯款,刷卡', a: '本店一律貨到付款：超商取貨到店再付，宅配送到家再付，不用先匯款、不用刷卡。' },
                         { k: '尺寸,大小,規格,顏色,款式', a: '各商品的尺寸、顏色與規格以商品頁標示為準。您可以告訴我想找的類型或預算，我幫您推薦合適的商品。' },
                         { k: '品質,保固,保修,瑕疵', a: '本店商品出貨前皆經過品檢，實拍出貨、不換貨；天然材質的礦缺或紋理會先講清楚，收到破損包換。保固依各商品頁標示為準。' }
                     ]
@@ -2480,6 +2518,10 @@
                 });
                 grid.appendChild(btn);
             });
+            if (typeof window.translatePage === 'function' &&
+                (localStorage.getItem('site_lang') || 'zh-TW') !== 'zh-TW') {
+                setTimeout(function () { window.translatePage(); }, 30);
+            }
         }
 
         function selectCategoryByName(name) {
@@ -2744,6 +2786,23 @@
                 hasMore = rows.length === PAGE_SIZE && currentIds.length < totalMatches;
 
                 console.log(`[商品] 本批 ${rows.length} 筆，已載入 ${currentIds.length} / ${totalMatches} 筆`);
+                /* 語言適配：新產品名稱/描述/分類/規格/參數先翻譯進快取再渲染 */
+                try {
+                    const langNow = localStorage.getItem('site_lang') || 'zh-TW';
+                    if (langNow !== 'zh-TW' && typeof window.__i18nWarm === 'function') {
+                        const texts = [];
+                        currentIds.forEach(function (id) {
+                            const w = watchData[id]; if (!w) return;
+                            texts.push(w.name, w.desc, w.category);
+                            (w.specs || []).forEach(function (sp) { texts.push(sp.name); });
+                            (w.params || []).forEach(function (pa) { texts.push(pa.name, pa.value); });
+                        });
+                        await Promise.race([
+                            window.__i18nWarm(texts),
+                            new Promise(function (r) { setTimeout(r, 2500); })
+                        ]);
+                    }
+                } catch (e) {}
                 renderProducts(append);
                 updateProductCount(totalMatches);
             } catch (err) {
@@ -3619,11 +3678,11 @@
             const city = cityEl ? cityEl.value.trim() : '';
             const addrText = document.getElementById('custAddress').value.trim();
             let address = '';
-            if (shipMethod === 'home') {
+            if (!isCvsShip(shipMethod)) {
                 if (!city || !addrText) { alert('宅配到府需要填寫收件縣市與完整地址'); return; }
                 address = city + addrText;
             } else {
-                if (!storeName) { alert('請填寫取貨門市名稱或店號（例：忠孝門市）'); return; }
+                if (!storeName) { alert('請先點「選擇取貨門市」，選一間取貨門市'); return; }
                 address = SHIP_LABEL[shipMethod] + '｜門市：' + storeName;
             }
             const mode = form.dataset.mode || 'single';
@@ -3687,7 +3746,20 @@
                     session_id: sessionId
                 };
                 if (currentCustomer && ordersHasUserId) orderPayload.user_id = currentCustomer.id;
-                const { error } = await supabase.from('orders').insert([orderPayload]);
+                /* logistics-sync-v1：物流欄位同步寫入 orders 表 */
+                orderPayload.payment_method = 'cod';
+                orderPayload.shipping_method = shipMethod;
+                orderPayload.shipping_label = SHIP_LABEL[shipMethod] || '';
+                orderPayload.pickup_store = isCvsShip(shipMethod) ? storeName : '';
+                orderPayload.shipping_fee = shipFee;
+                let { error } = await supabase.from('orders').insert([orderPayload]);
+                if (error) {
+                    /* 尚未跑新版 SQL（欄位不存在）時退回舊格式，訂單照常成立 */
+                    ['payment_method','shipping_method','shipping_label','pickup_store','shipping_fee']
+                        .forEach(function (k) { delete orderPayload[k]; });
+                    const retry = await supabase.from('orders').insert([orderPayload]);
+                    error = retry.error;
+                }
                 if (error) throw error;
 
                 if (mode === 'cart') { cart = []; saveCart(); }
@@ -4900,7 +4972,10 @@
         }
 
         /* ===== 物流方式 ===== */
-        var SHIP_LABEL = { cvs7: '7-11 超商取貨', cvsFamily: '全家超商取貨', home: '黑貓宅配到府' };
+        var SHIP_LABEL = { cvs7: '7-11 超商取貨', cvsFamily: '全家超商取貨', cvsHilife: '萊爾富超商取貨', cvsOk: 'OK超商取貨',
+            home: '黑貓宅配（統一速達）', homeEcan: '台灣宅配通', homeHct: '新竹物流', homeKerry: '嘉里大榮物流', post: '中華郵政包裹' };
+        var SHIP_CVS = ['cvs7', 'cvsFamily', 'cvsHilife', 'cvsOk'];
+        function isCvsShip(m) { return SHIP_CVS.indexOf(m) !== -1; }
         var SHIP_HOME_FEE = 100, SHIP_FREE_LINE = 3000;
         var SHIP = { method: 'cvs7', store: '', fee: 0 };
 
@@ -4913,16 +4988,16 @@
             return (Number(priceOf(imgNum, selectedBudget)) || 0) + (Number(SPEC.extra) || 0);
         }
         function shipFeeOf(method, goods) {
-            if (method !== 'home') return 0;
+            if (isCvsShip(method)) return 0;
             return goods >= SHIP_FREE_LINE ? 0 : SHIP_HOME_FEE;
         }
         function selectShip(m) {
             SHIP.method = m;
-            ['cvs7', 'cvsFamily', 'home'].forEach(function (k) {
+            Object.keys(SHIP_LABEL).forEach(function (k) {
                 const el = document.getElementById('shipOpt' + k.charAt(0).toUpperCase() + k.slice(1));
                 if (el) el.classList.toggle('active', k === m);
             });
-            const isHome = m === 'home';
+            const isHome = !isCvsShip(m);
             const sg = document.getElementById('storeGroup');
             const cg = document.getElementById('cityGroup');
             const ag = document.getElementById('addrGroup');
@@ -4941,12 +5016,11 @@
             const goods = shipGoodsTotal();
             const fee = shipFeeOf(SHIP.method, goods);
             SHIP.fee = fee;
-            const hf = document.getElementById('shipHomeFee');
-            if (hf) {
-                const free = goods >= SHIP_FREE_LINE;
-                hf.textContent = free ? '免運' : '運費 $' + SHIP_HOME_FEE;
-                hf.classList.toggle('free', free);
-            }
+            const freeHome = goods >= SHIP_FREE_LINE;
+            document.querySelectorAll('.ship-home-fee').forEach(function (hf) {
+                hf.textContent = freeHome ? '免運' : '運費 $' + SHIP_HOME_FEE;
+                hf.classList.toggle('free', freeHome);
+            });
             const line = document.getElementById('shipFeeLine');
             if (line) {
                 const disc = promoDiscountOf(goods);
@@ -5342,6 +5416,549 @@
             });
         });
 
+
+        /* i18n-full-v1：補齊詞庫（英文為主，其他語種缺字時以英文顯示，不再一半中文） */
+        const EXTRA_EN = {
+        "尊享嚴選": "Premium Select",
+        "你好，歡迎來到尊享嚴選": "Hello, welcome to Premium Select",
+        "登入 / 註冊": "Log in / Sign up",
+        "購物車": "Cart",
+        "查訂單": "Track Order",
+        "我的訂單": "My Orders",
+        "我的收藏": "My Favorites",
+        "❤️ 我的收藏": "❤️ My Favorites",
+        "收藏": "Favorites",
+        "LINE 客服": "LINE Support",
+        "搜尋": "Search",
+        "熱門：": "Popular:",
+        "水晶盆栽": "Crystal Bonsai",
+        "水晶手串": "Crystal Bracelets",
+        "迷你手機": "Mini Phone",
+        "送禮推薦": "Gift Ideas",
+        "全部商品": "All Products",
+        "全部": "All",
+        "首頁": "Home",
+        "7天鑑賞 · 貨到付款 · 開箱驗貨": "7-day returns · Cash on delivery · Inspect on delivery",
+        "📍 配送至：台灣全區": "📍 Deliver to: Taiwan",
+        "配送地區": "Delivery Area",
+        "台灣地區": "Taiwan",
+        "台灣地區 ›": "Taiwan ›",
+        "🔥 全館限時免運！加入官方 LINE 再領專屬折扣碼 🎁 嚴選品質保證，7天鑑賞期，貨到付款最安心 🚚": "🔥 Free shipping storewide! Add our official LINE for an exclusive discount code 🎁 Quality guaranteed, 7-day returns, cash on delivery 🚚",
+        "熱賣爆款": "Best Sellers",
+        "水晶飾品": "Crystal Jewelry",
+        "家居生活": "Home & Living",
+        "3C小物": "Gadgets",
+        "生活好物": "Daily Essentials",
+        "首飾": "Jewelry",
+        "人氣推薦": "Trending",
+        "本週熱賣": "Hot This Week",
+        "新品上架": "New Arrivals",
+        "限時優惠": "Limited Offers",
+        "紫水晶盆栽": "Amethyst Bonsai",
+        "黃水晶盆栽": "Citrine Bonsai",
+        "粉水晶盆栽": "Rose Quartz Bonsai",
+        "粉晶手串": "Rose Quartz Bracelet",
+        "虎眼石手串": "Tiger Eye Bracelet",
+        "黑曜石手串": "Obsidian Bracelet",
+        "多寶手串": "Multi-Gem Bracelet",
+        "開運擺件": "Lucky Ornaments",
+        "桌面擺件": "Desk Ornaments",
+        "店面擺件": "Shop Ornaments",
+        "送禮擺件": "Gift Ornaments",
+        "收納整理": "Storage",
+        "收納用品": "Storage Items",
+        "清潔用品": "Cleaning",
+        "居家好物": "Home Essentials",
+        "桌面好物": "Desk Essentials",
+        "廚房好物": "Kitchen Essentials",
+        "寵物用品": "Pet Supplies",
+        "手機平板": "Phones & Tablets",
+        "備用機": "Backup Phone",
+        "學生機": "Student Phone",
+        "長輩機": "Senior Phone",
+        "電子配件": "Electronics",
+        "耳機": "Earbuds",
+        "充電配件": "Charging Accessories",
+        "錄音設備": "Voice Recorders",
+        "節日送禮": "Holiday Gifts",
+        "新年禮品": "New Year Gifts",
+        "生日禮物": "Birthday Gifts",
+        "開幕賀禮": "Opening Gifts",
+        "實用禮品": "Practical Gifts",
+        "送長輩": "For Parents",
+        "送朋友": "For Friends",
+        "送客戶": "For Clients",
+        "日常用品": "Daily Items",
+        "個人用品": "Personal Care",
+        "戶外用品": "Outdoor",
+        "未分類": "Uncategorized",
+        "多類好物，一站選齊": "Everything you love, in one store",
+        "水晶 · 家居 · 3C · 送禮": "Crystal · Home · Gadgets · Gifts",
+        "實拍出貨 · 貨到付款 · 破損包換 · 全台配送": "Real photos · Cash on delivery · Damage replacement · Taiwan-wide delivery",
+        "立即選購": "Shop Now",
+        "全台配送": "Taiwan-wide Delivery",
+        "超商 / 宅配": "Pickup / Home Delivery",
+        "貨到付款": "Cash on Delivery",
+        "安心再付款": "Pay when it arrives",
+        "開箱驗貨": "Inspect on Delivery",
+        "確認再簽收": "Check before signing",
+        "7天鑑賞": "7-Day Returns",
+        "購物無憂": "Shop with confidence",
+        "專屬折扣": "Exclusive Discounts",
+        "客服發碼": "Ask support for a code",
+        "熱門分類": "Shop by Category",
+        "為你精選": "Picked for You",
+        "為您推薦": "Recommended for You",
+        "水晶飾品、家居生活、3C小物、送禮好物，持續上架中": "Crystal jewelry, home essentials, gadgets and gifts — new items added regularly",
+        "點上方分類快速找商品，收藏喜愛款式結帳更快速": "Tap a category above to find items fast. Save favorites for quicker checkout.",
+        "排序": "Sort",
+        "綜合推薦": "Recommended",
+        "最新上架": "Newest",
+        "價格低到高": "Price: Low to High",
+        "價格高到低": "Price: High to Low",
+        "實拍出貨、不換貨；天然材質礦缺先講，破損包換。": "Real-photo shipping. Natural mineral marks are disclosed upfront; damaged items replaced.",
+        "目前線上": "Online now",
+        "人": "people",
+        "人查看": "people viewing",
+        "🔥 今日已有": "🔥 Today ",
+        "約 —": "About —",
+        "真人客服 · 小美": "Live Support · Mei",
+        "一對一在線解答": "One-on-one live help",
+        "點擊立即諮詢 →": "Chat now →",
+        "買家評價": "Customer Reviews",
+        "⭐ 評價這次購買": "⭐ Rate this purchase",
+        "立即購買": "Buy Now",
+        "加入購物車": "Add to Cart",
+        "價格請諮詢客服": "Ask support for price",
+        "免運": "Free shipping",
+        "運費 $100": "Shipping $100",
+        "選擇規格": "Choose options",
+        "選擇規格（選配）": "Choose options (optional)",
+        "商品詳情": "Product Details",
+        "商品參數": "Specifications",
+        "商品名稱": "Product Name",
+        "← 左右滑動查看更多細節 →": "← Swipe for more details →",
+        "📦 支持開箱驗貨": "📦 Inspect on delivery",
+        "✅ 實拍出貨": "✅ Real-photo shipping",
+        "🛡️ 7天退換": "🛡️ 7-day returns",
+        "🚚 貨到付款": "🚚 Cash on delivery",
+        "↩ 7天退換": "↩ 7-day returns",
+        "7天無理由退換": "7-day no-questions returns",
+        "🛡 7 天鑑賞期": "🛡 7-day returns",
+        "🛡 正品保障": "🛡 Authenticity guaranteed",
+        "🔒 隱密包裝": "🔒 Discreet packaging",
+        "🔒 隱私包裝": "🔒 Discreet packaging",
+        "📦 開箱驗貨": "📦 Inspect on delivery",
+        "📦 拆箱驗貨": "📦 Inspect on delivery",
+        "優惠": "Deals",
+        "優惠券": "Coupons",
+        "券": "Coupon",
+        "套用": "Apply",
+        "消息": "Messages",
+        "客服": "Support",
+        "聯繫客服": "Contact Support",
+        "💬 您也可以直接在右下角聊天室與客服對話": "💬 You can also chat with support at the bottom right",
+        "📋 發送訂單": "📋 Send Order",
+        "📤 分享給朋友": "📤 Share",
+        "🛒 前往購物車結帳": "🛒 Go to Cart Checkout",
+        "下單後客服將為您提供專屬報價": "Support will confirm your order after checkout",
+        "🚚 請選擇配送方式": "🚚 Choose delivery method",
+        "7-11 超商取貨": "7-Eleven Pickup",
+        "全家超商取貨": "FamilyMart Pickup",
+        "黑貓宅配到府": "Home Delivery (Black Cat)",
+        "到店取貨 · 貨到付款": "Pick up in store · Cash on delivery",
+        "專人配送到家 · 貨到付款": "Delivered to your door · Cash on delivery",
+        "🏪 超商取貨": "🏪 Store Pickup",
+        "🏪 超商取貨免運": "🏪 Free store pickup",
+        "🚚 預計 2–3 天到貨": "🚚 Arrives in 2–3 days",
+        "💵 貨到付款": "💵 Cash on delivery",
+        "請選擇收件縣市": "Select city / county",
+        "1. 100% 貨到付款，確認質感再付錢。": "1. 100% cash on delivery — check the quality before you pay.",
+        "2. 支持拆箱驗貨，不滿意直接拒收。": "2. Inspect on delivery; refuse it if you are not satisfied.",
+        "3. 外包裝不標示商品內容，保護您的隱私。": "3. Plain outer packaging protects your privacy.",
+        "4. 7天無條件退換貨，運費我們吸收。": "4. 7-day unconditional returns, return shipping on us.",
+        "您的資料受嚴格加密保護，僅用於本次「貨到付款」寄送，絕不對外洩漏。": "Your information is encrypted and used only for this delivery. We never share it.",
+        "🔒 確認下單（貨到付款）": "🔒 Place Order (Cash on Delivery)",
+        "送出後客服會確認訂單並安排出貨；加入 LINE 可收到出貨通知": "Support will confirm your order and arrange shipping. Add LINE for shipping updates.",
+        "✅ 訂單已送出！": "✅ Order placed!",
+        "我們會盡快確認訂單並安排出貨，貨到再付款。": "We will confirm your order and ship soon. Pay when it arrives.",
+        "想查進度或修改資料，點下方聯繫客服。": "To track or change your order, contact support below.",
+        "💬 立即聯繫 LINE 客服": "💬 Contact LINE Support",
+        "我的": "My Account",
+        "尊貴會員": "Valued Member",
+        "客": "G",
+        "手機登入": "Phone Login",
+        "註冊新帳號": "Create Account",
+        "手機號碼註冊／登入": "Sign up / log in with phone",
+        "台灣手機號碼": "Taiwan mobile number",
+        "姓名": "Name",
+        "姓名（選填）": "Name (optional)",
+        "設定密碼": "Set Password",
+        "註冊並登入": "Sign Up & Log In",
+        "登出帳號": "Log Out",
+        "帳號設定": "Account Settings",
+        "收貨資料與帳號設定": "Delivery info & account settings",
+        "常用收貨地址": "Saved delivery address",
+        "儲存資料": "Save",
+        "設定": "Settings",
+        "瀏覽足跡": "Recently Viewed",
+        "不需電子郵件、不需簡訊。使用台灣手機號碼與密碼即可註冊，同一組帳號可在不同裝置查看你的訂單。": "No email or SMS needed. Register with your Taiwan mobile number and a password, and view your orders on any device.",
+        "全部訂單": "All Orders",
+        "待付款": "To Pay",
+        "待發貨": "To Ship",
+        "待收貨": "To Receive",
+        "待評價": "To Review",
+        "已完成": "Completed",
+        "售後": "After-sales",
+        "共 0 筆訂單": "0 orders",
+        "出貨進度・物流單號": "Shipping & tracking",
+        "查詢我的訂單": "Find My Order",
+        "🔍 查詢訂單": "🔍 Find Order",
+        "🔍 查詢訂單進度": "🔍 Track My Order",
+        "查詢": "Search",
+        "輸入下單時填寫的手機號碼即可查詢": "Enter the phone number used for your order",
+        "您的評價會同步給客服，幫助我們做得更好": "Your review helps us improve.",
+        "送出評價": "Submit Review",
+        "實拍出貨、不換貨；天然水晶等材質的礦缺與紋理會在商品頁先講清楚，收到破損包換。保固依各商品頁標示，並提供 7 天鑑賞期。": "Real-photo shipping. Natural crystal marks and textures are disclosed on the product page; damaged items are replaced. Warranty as stated per product, with 7-day returns.",
+        "現貨商品確認訂單後 1-3 個工作天內出貨，超商取貨約 2-3 天、宅配約 1-2 天送達。出貨後可到「我的訂單」查物流單號。": "In-stock items ship within 1–3 business days after confirmation. Store pickup takes about 2–3 days, home delivery 1–2 days. Track your parcel under My Orders.",
+        "本網站一律採用「貨到付款」。您只需填寫收件資訊，待商品送達時將款項交給物流司機即可，安全有保障。": "We only offer cash on delivery. Fill in your delivery details and pay the courier when your order arrives.",
+        "&copy; 2026 尊享嚴選｜台灣精選好物. All rights reserved.": "© 2026 Premium Select. All rights reserved.",
+        "回到頂部": "Back to top",
+        "載入更多商品 ⌄": "Load more ⌄",
+        "已全部載入 ✓": "All loaded ✓",
+        "查無符合條件的商品": "No matching products",
+        "換個關鍵字或分類試試": "Try another keyword or category",
+        "看全部商品": "View all products",
+        "新品陸續上架中": "New items coming soon",
+        "想找什麼直接問客服，我們幫您找": "Tell support what you are looking for",
+        "💬 詢問客服": "💬 Ask Support",
+        "商品載入失敗，可能是網路不穩": "Failed to load products — check your connection",
+        "重新載入": "Reload",
+        "省": "Save",
+        "現貨": "In stock",
+        "庫存僅剩": "Only",
+        "件": "items",
+        "筆": "orders",
+        "台北市": "Taipei City",
+        "新北市": "New Taipei City",
+        "桃園市": "Taoyuan City",
+        "台中市": "Taichung City",
+        "台南市": "Tainan City",
+        "高雄市": "Kaohsiung City",
+        "基隆市": "Keelung City",
+        "新竹市": "Hsinchu City",
+        "新竹縣": "Hsinchu County",
+        "苗栗縣": "Miaoli County",
+        "彰化縣": "Changhua County",
+        "南投縣": "Nantou County",
+        "雲林縣": "Yunlin County",
+        "嘉義市": "Chiayi City",
+        "嘉義縣": "Chiayi County",
+        "屏東縣": "Pingtung County",
+        "宜蘭縣": "Yilan County",
+        "花蓮縣": "Hualien County",
+        "台東縣": "Taitung County",
+        "澎湖縣": "Penghu County",
+        "金門縣": "Kinmen County",
+        "連江縣": "Lienchiang County",
+        "搜尋商品名稱、分類或關鍵字…": "Search products, categories or keywords…",
+        "搜尋商品": "Search products",
+        "請輸入收件人姓名": "Recipient name",
+        "請輸入 10 碼手機號碼（09開頭）": "10-digit mobile number (starts with 09)",
+        "請輸入 10 碼手機號碼": "10-digit mobile number",
+        "請輸入取貨門市（例：忠孝門市 / 店號）": "Pickup store name or store number",
+        "請輸入鄉鎮市區 + 街道門牌": "District + street address",
+        "輸入客服提供的優惠碼（選填）": "Coupon code (optional)",
+        "請輸入姓名": "Your name",
+        "至少 6 個字元": "At least 6 characters",
+        "台灣地區收貨地址": "Delivery address in Taiwan",
+        "收藏此款": "Save to favorites",
+        "諮詢此款": "Ask about this item",
+        "商品排序": "Sort products",
+        "關閉": "Close",
+        "尊享嚴選精選好物": "Premium Select products",
+        "客服專員": "Support agent",
+        "買家秀": "Customer photo",
+        "商品詳情圖": "Product detail image"
+};
+        Object.keys(EXTRA_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = { en: EXTRA_EN[k] };
+            else if (!DICT[k].en) DICT[k].en = EXTRA_EN[k];
+        });
+
+        /* i18n-cn-v1：簡體中文完整詞庫（繁轉簡，含台灣用語轉換） */
+        const EXTRA_CN = {
+        "尊享嚴選": "尊享严选",
+        "你好，歡迎來到尊享嚴選": "你好，欢迎来到尊享严选",
+        "登入 / 註冊": "登录 / 注册",
+        "購物車": "购物车",
+        "查訂單": "查订单",
+        "我的訂單": "我的订单",
+        "我的收藏": "我的收藏",
+        "❤️ 我的收藏": "❤️ 我的收藏",
+        "收藏": "收藏",
+        "LINE 客服": "LINE 客服",
+        "搜尋": "搜索",
+        "熱門：": "热门：",
+        "水晶盆栽": "水晶盆栽",
+        "水晶手串": "水晶手串",
+        "迷你手機": "迷你手机",
+        "送禮推薦": "送礼推荐",
+        "全部商品": "全部商品",
+        "全部": "全部",
+        "首頁": "首页",
+        "7天鑑賞 · 貨到付款 · 開箱驗貨": "7天鉴赏 · 货到付款 · 开箱验货",
+        "📍 配送至：台灣全區": "📍 配送至：台湾全区",
+        "配送地區": "配送地区",
+        "台灣地區": "台湾地区",
+        "台灣地區 ›": "台湾地区 ›",
+        "🔥 全館限時免運！加入官方 LINE 再領專屬折扣碼 🎁 嚴選品質保證，7天鑑賞期，貨到付款最安心 🚚": "🔥 全馆限时免运！加入官方 LINE 再领专属折扣码 🎁 严选品质保证，7天鉴赏期，货到付款最安心 🚚",
+        "熱賣爆款": "热卖爆款",
+        "水晶飾品": "水晶饰品",
+        "家居生活": "家居生活",
+        "3C小物": "3C小物",
+        "生活好物": "生活好物",
+        "首飾": "首饰",
+        "人氣推薦": "人气推荐",
+        "本週熱賣": "本周热卖",
+        "新品上架": "新品上架",
+        "限時優惠": "限时优惠",
+        "紫水晶盆栽": "紫水晶盆栽",
+        "黃水晶盆栽": "黄水晶盆栽",
+        "粉水晶盆栽": "粉水晶盆栽",
+        "粉晶手串": "粉晶手串",
+        "虎眼石手串": "虎眼石手串",
+        "黑曜石手串": "黑曜石手串",
+        "多寶手串": "多宝手串",
+        "開運擺件": "开运摆件",
+        "桌面擺件": "桌面摆件",
+        "店面擺件": "店面摆件",
+        "送禮擺件": "送礼摆件",
+        "收納整理": "收纳整理",
+        "收納用品": "收纳用品",
+        "清潔用品": "清洁用品",
+        "居家好物": "居家好物",
+        "桌面好物": "桌面好物",
+        "廚房好物": "厨房好物",
+        "寵物用品": "宠物用品",
+        "手機平板": "手机平板",
+        "備用機": "备用机",
+        "學生機": "学生机",
+        "長輩機": "长辈机",
+        "電子配件": "电子配件",
+        "耳機": "耳机",
+        "充電配件": "充电配件",
+        "錄音設備": "录音设备",
+        "節日送禮": "节日送礼",
+        "新年禮品": "新年礼品",
+        "生日禮物": "生日礼物",
+        "開幕賀禮": "开幕贺礼",
+        "實用禮品": "实用礼品",
+        "送長輩": "送长辈",
+        "送朋友": "送朋友",
+        "送客戶": "送客户",
+        "日常用品": "日常用品",
+        "個人用品": "个人用品",
+        "戶外用品": "户外用品",
+        "未分類": "未分类",
+        "多類好物，一站選齊": "多类好物，一站选齐",
+        "水晶 · 家居 · 3C · 送禮": "水晶 · 家居 · 3C · 送礼",
+        "實拍出貨 · 貨到付款 · 破損包換 · 全台配送": "实拍出货 · 货到付款 · 破损包换 · 全台配送",
+        "立即選購": "立即选购",
+        "全台配送": "全台配送",
+        "超商 / 宅配": "超商 / 宅配",
+        "貨到付款": "货到付款",
+        "安心再付款": "安心再付款",
+        "開箱驗貨": "开箱验货",
+        "確認再簽收": "确认再签收",
+        "7天鑑賞": "7天鉴赏",
+        "購物無憂": "购物无忧",
+        "專屬折扣": "专属折扣",
+        "客服發碼": "客服发码",
+        "熱門分類": "热门分类",
+        "為你精選": "为你精选",
+        "為您推薦": "为您推荐",
+        "水晶飾品、家居生活、3C小物、送禮好物，持續上架中": "水晶饰品、家居生活、3C小物、送礼好物，持续上架中",
+        "點上方分類快速找商品，收藏喜愛款式結帳更快速": "点上方分类快速找商品，收藏喜爱款式结帐更快速",
+        "排序": "排序",
+        "綜合推薦": "综合推荐",
+        "最新上架": "最新上架",
+        "價格低到高": "价格低到高",
+        "價格高到低": "价格高到低",
+        "實拍出貨、不換貨；天然材質礦缺先講，破損包換。": "实拍出货、不换货；天然材质矿缺先讲，破损包换。",
+        "目前線上": "目前在线",
+        "人": "人",
+        "人查看": "人查看",
+        "🔥 今日已有": "🔥 今日已有",
+        "約 —": "约 —",
+        "真人客服 · 小美": "真人客服 · 小美",
+        "一對一在線解答": "一对一在线解答",
+        "點擊立即諮詢 →": "点击立即咨询 →",
+        "買家評價": "买家评价",
+        "⭐ 評價這次購買": "⭐ 评价这次购买",
+        "立即購買": "立即购买",
+        "加入購物車": "加入购物车",
+        "價格請諮詢客服": "价格请咨询客服",
+        "免運": "免运",
+        "運費 $100": "运费 $100",
+        "選擇規格": "选择规格",
+        "選擇規格（選配）": "选择规格（选配）",
+        "商品詳情": "商品详情",
+        "商品參數": "商品参数",
+        "商品名稱": "商品名称",
+        "← 左右滑動查看更多細節 →": "← 左右滑动查看更多细节 →",
+        "📦 支持開箱驗貨": "📦 支持开箱验货",
+        "✅ 實拍出貨": "✅ 实拍出货",
+        "🛡️ 7天退換": "🛡️ 7天退换",
+        "🚚 貨到付款": "🚚 货到付款",
+        "↩ 7天退換": "↩ 7天退换",
+        "7天無理由退換": "7天无理由退换",
+        "🛡 7 天鑑賞期": "🛡 7 天鉴赏期",
+        "🛡 正品保障": "🛡 正品保障",
+        "🔒 隱密包裝": "🔒 隐密包装",
+        "🔒 隱私包裝": "🔒 隐私包装",
+        "📦 開箱驗貨": "📦 开箱验货",
+        "📦 拆箱驗貨": "📦 拆箱验货",
+        "優惠": "优惠",
+        "優惠券": "优惠券",
+        "券": "券",
+        "套用": "套用",
+        "消息": "消息",
+        "客服": "客服",
+        "聯繫客服": "联系客服",
+        "💬 您也可以直接在右下角聊天室與客服對話": "💬 您也可以直接在右下角聊天室与客服对话",
+        "📋 發送訂單": "📋 发送订单",
+        "📤 分享給朋友": "📤 分享给朋友",
+        "🛒 前往購物車結帳": "🛒 前往购物车结帐",
+        "下單後客服將為您提供專屬報價": "下单后客服将为您提供专属报价",
+        "🚚 請選擇配送方式": "🚚 请选择配送方式",
+        "7-11 超商取貨": "7-11 超商取货",
+        "全家超商取貨": "全家超商取货",
+        "黑貓宅配到府": "黑猫宅配到府",
+        "到店取貨 · 貨到付款": "到店取货 · 货到付款",
+        "專人配送到家 · 貨到付款": "专人配送到家 · 货到付款",
+        "🏪 超商取貨": "🏪 超商取货",
+        "🏪 超商取貨免運": "🏪 超商取货免运",
+        "🚚 預計 2–3 天到貨": "🚚 预计 2–3 天到货",
+        "💵 貨到付款": "💵 货到付款",
+        "請選擇收件縣市": "请选择收件县市",
+        "1. 100% 貨到付款，確認質感再付錢。": "1. 100% 货到付款，确认质感再付钱。",
+        "2. 支持拆箱驗貨，不滿意直接拒收。": "2. 支持拆箱验货，不满意直接拒收。",
+        "3. 外包裝不標示商品內容，保護您的隱私。": "3. 外包装不标示商品内容，保护您的隐私。",
+        "4. 7天無條件退換貨，運費我們吸收。": "4. 7天无条件退换货，运费我们吸收。",
+        "您的資料受嚴格加密保護，僅用於本次「貨到付款」寄送，絕不對外洩漏。": "您的数据受严格加密保护，仅用于本次「货到付款」寄送，绝不对外泄漏。",
+        "🔒 確認下單（貨到付款）": "🔒 确认下单（货到付款）",
+        "送出後客服會確認訂單並安排出貨；加入 LINE 可收到出貨通知": "送出后客服会确认订单并安排出货；加入 LINE 可收到出货通知",
+        "✅ 訂單已送出！": "✅ 订单已送出！",
+        "我們會盡快確認訂單並安排出貨，貨到再付款。": "我们会尽快确认订单并安排出货，货到再付款。",
+        "想查進度或修改資料，點下方聯繫客服。": "想查进度或修改数据，点下方联系客服。",
+        "💬 立即聯繫 LINE 客服": "💬 立即联系 LINE 客服",
+        "我的": "我的",
+        "尊貴會員": "尊贵会员",
+        "客": "客",
+        "手機登入": "手机登录",
+        "註冊新帳號": "注册新帐号",
+        "手機號碼註冊／登入": "手机号码注册／登录",
+        "台灣手機號碼": "台湾手机号码",
+        "姓名": "姓名",
+        "姓名（選填）": "姓名（选填）",
+        "設定密碼": "设置密码",
+        "註冊並登入": "注册并登录",
+        "登出帳號": "注销帐号",
+        "帳號設定": "帐号设置",
+        "收貨資料與帳號設定": "收货数据与帐号设置",
+        "常用收貨地址": "常用收货地址",
+        "儲存資料": "保存数据",
+        "設定": "设置",
+        "瀏覽足跡": "浏览足迹",
+        "不需電子郵件、不需簡訊。使用台灣手機號碼與密碼即可註冊，同一組帳號可在不同裝置查看你的訂單。": "不需电子邮件、不需短信。使用台湾手机号码与密码即可注册，同一组帐号可在不同设备查看你的订单。",
+        "全部訂單": "全部订单",
+        "待付款": "待付款",
+        "待發貨": "待发货",
+        "待收貨": "待收货",
+        "待評價": "待评价",
+        "已完成": "已完成",
+        "售後": "售后",
+        "共 0 筆訂單": "共 0 笔订单",
+        "出貨進度・物流單號": "出货进度・物流单号",
+        "查詢我的訂單": "查找我的订单",
+        "🔍 查詢訂單": "🔍 查找订单",
+        "🔍 查詢訂單進度": "🔍 查找订单进度",
+        "查詢": "查找",
+        "輸入下單時填寫的手機號碼即可查詢": "输入下单时填写的手机号码即可查找",
+        "您的評價會同步給客服，幫助我們做得更好": "您的评价会同步给客服，帮助我们做得更好",
+        "送出評價": "送出评价",
+        "實拍出貨、不換貨；天然水晶等材質的礦缺與紋理會在商品頁先講清楚，收到破損包換。保固依各商品頁標示，並提供 7 天鑑賞期。": "实拍出货、不换货；天然水晶等材质的矿缺与纹理会在商品页先讲清楚，收到破损包换。保固依各商品页标示，并提供 7 天鉴赏期。",
+        "現貨商品確認訂單後 1-3 個工作天內出貨，超商取貨約 2-3 天、宅配約 1-2 天送達。出貨後可到「我的訂單」查物流單號。": "现货商品确认订单后 1-3 个工作天内出货，超商取货约 2-3 天、宅配约 1-2 天送达。出货后可到「我的订单」查物流单号。",
+        "本網站一律採用「貨到付款」。您只需填寫收件資訊，待商品送達時將款項交給物流司機即可，安全有保障。": "本网站一律采用「货到付款」。您只需填写收件信息，待商品送达时将款项交给物流司机即可，安全有保障。",
+        "&copy; 2026 尊享嚴選｜台灣精選好物. All rights reserved.": "&copy; 2026 尊享严选｜台湾精选好物. All rights reserved.",
+        "回到頂部": "回到顶部",
+        "載入更多商品 ⌄": "加载更多商品 ⌄",
+        "已全部載入 ✓": "已全部加载 ✓",
+        "查無符合條件的商品": "查无符合条件的商品",
+        "換個關鍵字或分類試試": "换个关键字或分类试试",
+        "看全部商品": "看全部商品",
+        "新品陸續上架中": "新品陆续上架中",
+        "想找什麼直接問客服，我們幫您找": "想找什么直接问客服，我们帮您找",
+        "💬 詢問客服": "💬 询问客服",
+        "商品載入失敗，可能是網路不穩": "商品加载失败，可能是网络不稳",
+        "重新載入": "重新加载",
+        "省": "省",
+        "現貨": "现货",
+        "庫存僅剩": "库存仅剩",
+        "件": "件",
+        "筆": "笔",
+        "台北市": "台北市",
+        "新北市": "新北市",
+        "桃園市": "桃园市",
+        "台中市": "台中市",
+        "台南市": "台南市",
+        "高雄市": "高雄市",
+        "基隆市": "基隆市",
+        "新竹市": "新竹市",
+        "新竹縣": "新竹县",
+        "苗栗縣": "苗栗县",
+        "彰化縣": "彰化县",
+        "南投縣": "南投县",
+        "雲林縣": "云林县",
+        "嘉義市": "嘉义市",
+        "嘉義縣": "嘉义县",
+        "屏東縣": "屏东县",
+        "宜蘭縣": "宜兰县",
+        "花蓮縣": "花莲县",
+        "台東縣": "台东县",
+        "澎湖縣": "澎湖县",
+        "金門縣": "金门县",
+        "連江縣": "连江县",
+        "搜尋商品名稱、分類或關鍵字…": "搜索商品名称、分类或关键字…",
+        "搜尋商品": "搜索商品",
+        "請輸入收件人姓名": "请输入收件人姓名",
+        "請輸入 10 碼手機號碼（09開頭）": "请输入 10 码手机号码（09开头）",
+        "請輸入 10 碼手機號碼": "请输入 10 码手机号码",
+        "請輸入取貨門市（例：忠孝門市 / 店號）": "请输入取货门市（例：忠孝门市 / 店号）",
+        "請輸入鄉鎮市區 + 街道門牌": "请输入乡镇市区 + 街道门牌",
+        "輸入客服提供的優惠碼（選填）": "输入客服提供的优惠码（选填）",
+        "請輸入姓名": "请输入姓名",
+        "至少 6 個字元": "至少 6 个字符",
+        "台灣地區收貨地址": "台湾地区收货地址",
+        "收藏此款": "收藏此款",
+        "諮詢此款": "咨询此款",
+        "商品排序": "商品排序",
+        "關閉": "关闭",
+        "尊享嚴選精選好物": "尊享严选精选好物",
+        "客服專員": "客服专员",
+        "買家秀": "买家秀",
+        "商品詳情圖": "商品详情图"
+};
+        Object.keys(EXTRA_CN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = { cn: EXTRA_CN[k] };
+            else if (!DICT[k].cn) DICT[k].cn = EXTRA_CN[k];
+        });
+
+        let SUB_KEYS = [];
+        function refreshSubKeys() { SUB_KEYS = Object.keys(DICT).filter(function (k) { return k.length >= 2; }).sort(function (a, b) { return b.length - a.length; }); }
+        refreshSubKeys();
+
         const RULES = [
             { re: /^優惠價：(.+)$/, out: {
                 cn: m => `优惠价：${m[1]}`, en: m => `Sale: ${m[1]}`, ja: m => `セール価格：${m[1]}`, ko: m => `할인가: ${m[1]}`,
@@ -5390,6 +6007,7 @@
 
         function translateText(raw, lang) {
             if (!raw) return null;
+            lang = (lang === 'zh-CN') ? 'cn' : lang; /* i18n-fix-v2 */
             const trimmed = raw.trim();
             if (!trimmed) return null;
 
@@ -5412,25 +6030,168 @@
                     if (fn) return raw.replace(trimmed, fn(m));
                 }
             }
+            /* 子字串替換：組合句（如「收藏 0」「共 3 筆訂單」）也能翻 */
+            let out = trimmed, changed = false;
+            for (const k of SUB_KEYS) {
+                if (out.indexOf(k) === -1) continue;
+                const val = DICT[k][lang] || DICT[k].en;
+                if (val && val !== k) { out = out.split(k).join(val); changed = true; }
+            }
+            if (changed) return raw.replace(trimmed, out);
             return null;
         }
+
+
+        /* i18n-full-v1：詞庫沒有的中文（商品名稱、後台自訂分類等）自動翻譯並快取 */
+        const MT_CACHE_KEY = 'wb_i18n_mt_cache_v1';
+        let mtCache = {};
+        try { mtCache = JSON.parse(localStorage.getItem(MT_CACHE_KEY) || '{}'); } catch (e) { mtCache = {}; }
+        const mtPending = new Set();
+        function mtTarget(lang) {
+            return { cn: 'zh-CN', 'zh-CN': 'zh-CN', en: 'en', ja: 'ja', ko: 'ko', th: 'th', vi: 'vi', id: 'id', es: 'es', fr: 'fr', de: 'de' }[lang] || lang;
+        }
+        function mtTranslate(text, lang) {
+            const key = lang + '|' + text;
+            if (mtCache[key]) return Promise.resolve(mtCache[key]);
+            if (mtPending.has(key)) return Promise.resolve(null);
+            mtPending.add(key);
+            const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-TW&tl='
+                + encodeURIComponent(mtTarget(lang)) + '&dt=t&q=' + encodeURIComponent(text);
+            return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+                const out = (j[0] || []).map(function (x) { return (x && x[0]) ? x[0] : ''; }).join('').trim();
+                if (out && out !== text) {
+                    mtCache[key] = out;
+                    try { localStorage.setItem(MT_CACHE_KEY, JSON.stringify(mtCache)); } catch (e) {}
+                    return out;
+                }
+                return null;
+            }).catch(function () { return null; }).finally(function () { mtPending.delete(key); });
+        }
+        function queueMT(node, attr) {
+            const raw = attr ? node.getAttribute(attr) : node.nodeValue;
+            if (!raw) return;
+            const trimmed = raw.trim();
+            if (!trimmed || trimmed.length > 300 || !/[\u4e00-\u9fff]/.test(trimmed)) return;
+            const key = LANG + '|' + trimmed;
+            const apply = function (out) {
+                if (!out) return;
+                const cur = attr ? node.getAttribute(attr) : node.nodeValue;
+                if (cur && cur.trim() === trimmed) {
+                    const next = cur.replace(trimmed, out);
+                    if (attr) node.setAttribute(attr, next); else node.nodeValue = next;
+                }
+            };
+            if (mtCache[key]) { apply(mtCache[key]); return; }
+            mtTranslate(trimmed, LANG).then(apply);
+        }
+
+
+        /* i18n-products-v1：彈窗/提示詞庫 + 後續新增產品自動適配語言 */
+        const EXTRA2_EN = {"優惠券由客服依活動專屬發放，請訊息客服領取": "Coupons are issued by support for promotions. Message us to get one.", "優惠碼已套用": "Coupon applied", "優惠碼請諮詢線上客服，由客服專屬發放": "Ask online support for a coupon code.", "商品資料讀取失敗，請重新整理": "Failed to load product. Please refresh.", "單號已複製：": "Tracking number copied: ", "圖片上傳失敗：": "Image upload failed: ", "圖片大小請小於 5MB": "Image must be under 5MB", "宅配到府需要填寫收件縣市與完整地址": "Home delivery needs a city and full address.", "客服尚未錄入物流單號，已幫您詢問": "No tracking number yet — we have asked support for you.", "已加入收藏 ❤️": "Saved to favorites ❤️", "已取消收藏": "Removed from favorites", "已把訂單資訊發送給客服，正在為您催發": "Order details sent to support. We are following up on shipping.", "已提交售後申請，客服會盡快聯繫您": "After-sales request submitted. Support will contact you soon.", "已確認收貨，歡迎給個評價 ⭐": "Delivery confirmed. We would love your review ⭐", "影片上傳失敗：": "Video upload failed: ", "影片大小請小於 20MB！建議使用 MP4 格式。": "Video must be under 20MB. MP4 recommended.", "找不到訂單資料": "Order not found", "提交失敗，請直接聯絡客服": "Submission failed. Please contact support.", "提交失敗，請稍後再試": "Submission failed. Please try again later.", "操作失敗，請聯絡客服": "Something went wrong. Please contact support.", "目前配送地區：台灣地區": "Current delivery area: Taiwan", "確認已經收到商品了嗎？": "Have you received your order?", "訂單發送失敗：": "Failed to send order: ", "訊息送出失敗：": "Failed to send message: ", "請先在下方商品列表找到此款，或重新整理頁面": "Find this item in the product list below, or refresh the page.", "請先在商品卡片上點「立即諮詢此款」選擇商品": "Tap “Ask about this item” on a product card first.", "請先註冊或登入帳號，才能購買商品": "Please sign up or log in to buy.", "請填寫取貨門市名稱或店號（例：忠孝門市）": "Enter the pickup store name or number.", "請簡單寫一下使用感受": "Please write a short review.", "請輸入 09 開頭的 10 碼手機號碼": "Enter a 10-digit mobile number starting with 09.", "請選擇圖片檔": "Please choose an image file.", "請選擇影片檔": "Please choose a video file.", "請長按網址複製後分享": "Long-press the link to copy and share.", "購物車是空的": "Your cart is empty.", "購物車是空的，請先加入商品": "Your cart is empty. Add an item first.", "連結已複製！可貼給朋友或群組": "Link copied! Share it with friends.", "載入商品中...": "Loading products...", "處理中，請稍候...": "Processing, please wait...", "✦ 貼心提醒：": "✦ Please note:", "送出後將為您保留商品並安排「貨到付款」。": "We will reserve your item and arrange cash on delivery.", "若無故拒收，將依《民法》追究相關運費損失。": "Refusing delivery without reason may incur shipping costs.", "確認資料無誤並同意送出嗎？": "Please confirm your details are correct and submit.", "我想詢問": "I would like to ask about", "的細節與優惠": " — details and best price", "數量：": "Quantity: ", "商品：": "Product: ", "【訂單資訊】": "[Order Details]", "【系統】我已確認收到商品，謝謝！": "[System] I have received my order, thank you!", "【售後申請】訂單 #": "[After-sales] Order #", "【評價】": "[Review] "};
+        const EXTRA2_CN = {"優惠券由客服依活動專屬發放，請訊息客服領取": "优惠券由客服依活动专属发放，请消息客服领取", "優惠碼已套用": "优惠码已套用", "優惠碼請諮詢線上客服，由客服專屬發放": "优惠码请咨询在线客服，由客服专属发放", "商品資料讀取失敗，請重新整理": "商品数据读取失败，请刷新", "單號已複製：": "单号已拷贝：", "圖片上傳失敗：": "图片上传失败：", "圖片大小請小於 5MB": "图片大小请小于 5MB", "宅配到府需要填寫收件縣市與完整地址": "宅配到府需要填写收件县市与完整地址", "客服尚未錄入物流單號，已幫您詢問": "客服尚未录入物流单号，已帮您询问", "已加入收藏 ❤️": "已加入收藏 ❤️", "已取消收藏": "已取消收藏", "已把訂單資訊發送給客服，正在為您催發": "已把订单信息发送给客服，正在为您催发", "已提交售後申請，客服會盡快聯繫您": "已提交售后申请，客服会尽快联系您", "已確認收貨，歡迎給個評價 ⭐": "已确认收货，欢迎给个评价 ⭐", "影片上傳失敗：": "视频上传失败：", "影片大小請小於 20MB！建議使用 MP4 格式。": "视频大小请小于 20MB！建议使用 MP4 格式。", "找不到訂單資料": "找不到订单数据", "提交失敗，請直接聯絡客服": "提交失败，请直接联系客服", "提交失敗，請稍後再試": "提交失败，请稍后再试", "操作失敗，請聯絡客服": "操作失败，请联系客服", "目前配送地區：台灣地區": "目前配送地区：台湾地区", "確認已經收到商品了嗎？": "确认已经收到商品了吗？", "訂單發送失敗：": "订单发送失败：", "訊息送出失敗：": "消息送出失败：", "請先在下方商品列表找到此款，或重新整理頁面": "请先在下方商品列表找到此款，或刷新页面", "請先在商品卡片上點「立即諮詢此款」選擇商品": "请先在商品卡片上点「立即咨询此款」选择商品", "請先註冊或登入帳號，才能購買商品": "请先注册或登录帐号，才能购买商品", "請填寫取貨門市名稱或店號（例：忠孝門市）": "请填写取货门市名称或店号（例：忠孝门市）", "請簡單寫一下使用感受": "请简单写一下使用感受", "請輸入 09 開頭的 10 碼手機號碼": "请输入 09 开头的 10 码手机号码", "請選擇圖片檔": "请选择图片档", "請選擇影片檔": "请选择视频档", "請長按網址複製後分享": "请长按网址拷贝后分享", "購物車是空的": "购物车是空的", "購物車是空的，請先加入商品": "购物车是空的，请先加入商品", "連結已複製！可貼給朋友或群組": "链接已拷贝！可贴给朋友或群组", "載入商品中...": "加载商品中...", "處理中，請稍候...": "处理中，请稍候...", "✦ 貼心提醒：": "✦ 贴心提醒：", "送出後將為您保留商品並安排「貨到付款」。": "送出后将为您保留商品并安排「货到付款」。", "若無故拒收，將依《民法》追究相關運費損失。": "若无故拒收，将依《民法》追究相关运费损失。", "確認資料無誤並同意送出嗎？": "确认数据无误并同意送出吗？", "我想詢問": "我想询问", "的細節與優惠": "的细节与优惠", "數量：": "数量：", "商品：": "商品：", "【訂單資訊】": "【订单信息】", "【系統】我已確認收到商品，謝謝！": "【系统】我已确认收到商品，谢谢！", "【售後申請】訂單 #": "【售后申请】订单 #", "【評價】": "【评价】"};
+        Object.keys(EXTRA2_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA2_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA2_CN[k];
+        });
+        refreshSubKeys();
+        /* 產品載入前先把名稱/描述/規格/參數/分類翻譯進快取，渲染時直接是目標語言 */
+        window.__i18nWarm = function (texts) {
+            if (LANG === 'zh-TW' || !texts || !texts.length) return Promise.resolve();
+            const uniq = Array.from(new Set(texts.filter(function (t) {
+                return t && /[\u4e00-\u9fff]/.test(t) && String(t).length <= 300;
+            })));
+            if (!uniq.length) return Promise.resolve();
+            return Promise.all(uniq.map(function (t) {
+                return mtTranslate(String(t).trim(), LANG).catch(function () { return null; });
+            })).then(function () {});
+        };
+        /* alert / confirm 也跟語言走 */
+        (function () {
+            const rawAlert = window.alert.bind(window);
+            const rawConfirm = window.confirm.bind(window);
+            function tr(msg) {
+                if (LANG === 'zh-TW' || typeof msg !== 'string') return msg;
+                const out = translateText(msg, LANG);
+                if (out) return out;
+                const cached = mtCache[LANG + '|' + msg.trim()];
+                return cached || msg;
+            }
+            window.alert = function (msg) { return rawAlert(tr(msg)); };
+            window.confirm = function (msg) { return rawConfirm(tr(msg)); };
+        })();
+
+
+        /* i18n-fix-v2：分類卡副標題 + 暴露 translatePage + 漏譯自動掃描 */
+        const EXTRA3_EN = {"點此看此分類商品": "Tap to view this category", "人氣推薦 · 限時優惠": "Trending · Limited offers", "盆栽 · 手串 · 擺件": "Bonsai · Bracelets · Ornaments", "收納 · 居家好物": "Storage · Home essentials", "迷你手機 · 配件": "Mini phones · Accessories", "節日 · 開幕 · 生日": "Holidays · Openings · Birthdays", "日常實用選物": "Everyday practical picks"};
+        const EXTRA3_CN = {"點此看此分類商品": "点此看此分类商品", "人氣推薦 · 限時優惠": "人气推荐 · 限时优惠", "盆栽 · 手串 · 擺件": "盆栽 · 手串 · 摆件", "收納 · 居家好物": "收纳 · 居家好物", "迷你手機 · 配件": "迷你手机 · 配件", "節日 · 開幕 · 生日": "节日 · 开幕 · 生日", "日常實用選物": "日常实用选物"};
+        Object.keys(EXTRA3_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA3_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA3_CN[k];
+        });
+        refreshSubKeys();
+        window.translatePage = translatePage;
+        /* 保險掃描：任何後來渲染出的中文（分類卡、商品、彈窗）都會被補翻 */
+        setInterval(function () {
+            if (LANG === 'zh-TW' || translating || !document.body) return;
+            if (/[\u4e00-\u9fff]/.test(document.body.innerText || '')) translatePage();
+        }, 1500);
+
+
+        /* cod-only-v1：付款一律貨到付款 */
+        const EXTRA4_EN = {"付款方式：貨到付款": "Payment: Cash on Delivery", "收到商品再付錢，不用先匯款、不用刷卡": "Pay when your order arrives — no prepayment or card needed", "待出貨": "To Ship"};
+        const EXTRA4_CN = {"付款方式：貨到付款": "付款方式：货到付款", "收到商品再付錢，不用先匯款、不用刷卡": "收到商品再付钱，不用先汇款、不用刷卡", "待出貨": "待出货"};
+        Object.keys(EXTRA4_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA4_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA4_CN[k];
+        });
+        refreshSubKeys();
+
+
+        /* store-picker-v1 i18n */
+        const EXTRA5_EN = {"🏪 選擇取貨門市": "🏪 Choose pickup store", "🏪 更換取貨門市": "🏪 Change pickup store", "🏪 選擇 7-11 取貨門市": "🏪 Choose a 7-Eleven store", "🏪 選擇全家取貨門市": "🏪 Choose a FamilyMart store", "選擇縣市": "Select city / county", "選擇鄉鎮市區": "Select district", "搜尋門市名稱或地址（選填）": "Search store name or address (optional)", "先選縣市，或直接搜尋門市名稱": "Select a city first, or search by store name", "找不到門市，換個縣市或關鍵字試試": "No stores found. Try another city or keyword.", "門市資料載入中...": "Loading store list...", "門市資料載入失敗，請檢查網路後重試": "Failed to load stores. Check your connection and retry.", "請先點「選擇取貨門市」，選一間取貨門市": "Please tap “Choose pickup store” and select a store.", "門市": "Store", "店號": "Store ID"};
+        const EXTRA5_CN = {"🏪 選擇取貨門市": "🏪 选择取货门市", "🏪 更換取貨門市": "🏪 更换取货门市", "🏪 選擇 7-11 取貨門市": "🏪 选择 7-11 取货门市", "🏪 選擇全家取貨門市": "🏪 选择全家取货门市", "選擇縣市": "选择县市", "選擇鄉鎮市區": "选择乡镇市区", "搜尋門市名稱或地址（選填）": "搜索门市名称或地址（选填）", "先選縣市，或直接搜尋門市名稱": "先选县市，或直接搜索门市名称", "找不到門市，換個縣市或關鍵字試試": "找不到门市，换个县市或关键字试试", "門市資料載入中...": "门市数据加载中...", "門市資料載入失敗，請檢查網路後重試": "门市数据加载失败，请检查网络后重试", "請先點「選擇取貨門市」，選一間取貨門市": "请先点「选择取货门市」，选一间取货门市", "門市": "门市", "店號": "店号"};
+        Object.keys(EXTRA5_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA5_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA5_CN[k];
+        });
+        refreshSubKeys();
+
+
+        /* logistics-all-v1 i18n */
+        const EXTRA6_EN = {"超商取貨（貨到付款）": "Convenience store pickup (COD)", "宅配到府（貨到付款）": "Home delivery (COD)", "萊爾富超商取貨": "Hi-Life pickup", "OK超商取貨": "OK Mart pickup", "黑貓宅配（統一速達）": "T-Cat home delivery", "台灣宅配通": "Taiwan Pelican Express", "新竹物流": "HCT Logistics", "嘉里大榮物流": "Kerry TJ Logistics", "中華郵政包裹": "Chunghwa Post parcel", "🏪 選擇萊爾富取貨門市": "🏪 Choose a Hi-Life store", "🏪 選擇OK超商取貨門市": "🏪 Choose an OK Mart store"};
+        const EXTRA6_CN = {"超商取貨（貨到付款）": "超商取货（货到付款）", "宅配到府（貨到付款）": "宅配到府（货到付款）", "萊爾富超商取貨": "莱尔富超商取货", "OK超商取貨": "OK超商取货", "黑貓宅配（統一速達）": "黑猫宅配（统一速达）", "台灣宅配通": "台湾宅配通", "新竹物流": "新竹物流", "嘉里大榮物流": "嘉里大荣物流", "中華郵政包裹": "中华邮政包裹", "🏪 選擇萊爾富取貨門市": "🏪 选择莱尔富取货门市", "🏪 選擇OK超商取貨門市": "🏪 选择OK超商取货门市"};
+        Object.keys(EXTRA6_EN).forEach(function (k) {
+            if (!DICT[k]) DICT[k] = {};
+            if (!DICT[k].en) DICT[k].en = EXTRA6_EN[k];
+            if (!DICT[k].cn) DICT[k].cn = EXTRA6_CN[k];
+        });
+        refreshSubKeys();
 
         function walk(node) {
             if (node.nodeType === Node.TEXT_NODE) {
                 const out = translateText(node.nodeValue, LANG);
                 if (out !== null && out !== node.nodeValue) node.nodeValue = out;
+                else queueMT(node, null);
                 return;
             }
             if (node.nodeType !== Node.ELEMENT_NODE) return;
             const tag = node.tagName;
             if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
             if (node.id === 'langSwitcher' || node.id === 'langSelect') return;
+            /* 聊天內容是真人對話，不自動改寫 */
+            if (node.classList && (node.classList.contains('msg') || node.classList.contains('chat-msg'))) return;
 
             ATTRS.forEach(a => {
+                if (a === 'value' && (tag === 'INPUT' || tag === 'TEXTAREA')) return; /* 不動使用者輸入 */
                 if (node.hasAttribute && node.hasAttribute(a)) {
                     const val = node.getAttribute(a);
                     const out = translateText(val, LANG);
                     if (out !== null && out !== val) node.setAttribute(a, out);
+                    else if (a !== 'value') queueMT(node, a);
                 }
             });
 
@@ -5442,7 +6203,11 @@
             translating = true;
             try {
                 document.documentElement.lang = LANG;
-                if (LANG !== 'zh-TW') walk(document.body);
+                if (LANG !== 'zh-TW') {
+                    walk(document.body);
+                    const t = translateText(document.title, LANG);
+                    if (t) document.title = t;
+                }
             } finally {
                 translating = false;
             }
@@ -5489,17 +6254,9 @@
             sel.addEventListener('change', function () {
                 const newLang = this.value;
                 if (newLang === LANG) return;
-                if (LANG !== 'zh-TW' && newLang === 'zh-TW') {
-                    localStorage.setItem('site_lang', 'zh-TW');
-                    location.reload();
-                    return;
-                }
-                LANG = newLang;
-                localStorage.setItem('site_lang', LANG);
-                if (typeof renderCategoryTabs === 'function') renderCategoryTabs();
-                translatePage();
-                /* 商品名稱／描述的多語內容需重新向資料庫取得 */
-                if (typeof loadProducts === 'function') loadProducts(false);
+                /* 換語言自動刷新：整頁以新語言重新載入，避免殘留上一種語言 */
+                localStorage.setItem('site_lang', newLang);
+                location.reload();
             });
 
             translatePage();
@@ -5916,6 +6673,162 @@
                 el.value = el.value.replace(/[\s\-()]/g, '').replace(/^\+?886/, '0');
             });
         });
+    })();
+    </script>
+
+    <!-- store-picker-v1：超商門市選擇器（客人自己選，不用打字） -->
+    <div id="storePickerModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:2147483500; align-items:flex-end; justify-content:center;">
+        <div style="background:#fff; width:min(560px,100%); max-height:88dvh; border-radius:16px 16px 0 0; display:flex; flex-direction:column; overflow:hidden;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid #eee;">
+                <b id="storePickerTitle" style="font-size:17px;">🏪 選擇取貨門市</b>
+                <button type="button" onclick="closeStorePicker()" aria-label="關閉" style="border:0; background:#f1f5f9; width:34px; height:34px; border-radius:50%; font-size:18px; cursor:pointer;">×</button>
+            </div>
+            <div style="padding:14px 18px; display:flex; flex-direction:column; gap:10px; border-bottom:1px solid #f3f4f6;">
+                <div style="display:flex; gap:10px;">
+                    <select id="spCounty" onchange="spOnCounty()" style="flex:1; padding:12px; border:1px solid #d9dde3; border-radius:8px; background:#fff;">
+                        <option value="">選擇縣市</option>
+                    </select>
+                    <select id="spDistrict" onchange="spRender()" style="flex:1; padding:12px; border:1px solid #d9dde3; border-radius:8px; background:#fff;">
+                        <option value="">選擇鄉鎮市區</option>
+                    </select>
+                </div>
+                <input type="search" id="spKeyword" oninput="spRender()" placeholder="搜尋門市名稱或地址（選填）" autocomplete="off"
+                    style="padding:12px; border:1px solid #d9dde3; border-radius:8px;">
+            </div>
+            <div id="spList" style="overflow-y:auto; padding:8px 12px 18px;"></div>
+        </div>
+    </div>
+    <script>
+    /* store-picker-v1 */
+    (function () {
+        var DATA_URL = {
+            cvs7: 'https://cdn.jsdelivr.net/gh/Cojad/Taiwan-Convenience-Stores-List@master/stores-711.json',
+            cvsFamily: 'https://cdn.jsdelivr.net/gh/Cojad/Taiwan-Convenience-Stores-List@master/stores-familymart.json',
+            cvsHilife: 'https://cdn.jsdelivr.net/gh/Cojad/Taiwan-Convenience-Stores-List@master/stores-hilife.json',
+            cvsOk: 'https://cdn.jsdelivr.net/gh/Cojad/Taiwan-Convenience-Stores-List@master/stores-okmart.json'
+        };
+        var cache = {};   /* brand -> [{id,name,address,county,district}] */
+        var brand = 'cvs7';
+        function parseAddr(addr) {
+            var m = String(addr || '').match(/^(.+?[市縣])(.+?[區鄉鎮市])/);
+            return m ? { county: m[1], district: m[2] } : { county: '', district: '' };
+        }
+        function loadStores(b) {
+            if (cache[b]) return Promise.resolve(cache[b]);
+            return fetch(DATA_URL[b]).then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            }).then(function (json) {
+                var list = Object.keys(json).map(function (id) {
+                    var it = json[id] || {};
+                    var pa = parseAddr(it.address);
+                    return { id: id, name: it.store || '', address: it.address || '', county: pa.county, district: pa.district };
+                }).filter(function (x) { return x.name && x.county; });
+                cache[b] = list;
+                return list;
+            });
+        }
+        function fillCounties(list) {
+            var sel = document.getElementById('spCounty');
+            var counties = Array.from(new Set(list.map(function (x) { return x.county; })));
+            sel.innerHTML = '<option value="">選擇縣市</option>' + counties.map(function (c) {
+                return '<option value="' + c + '">' + c + '</option>';
+            }).join('');
+            document.getElementById('spDistrict').innerHTML = '<option value="">選擇鄉鎮市區</option>';
+        }
+        window.spOnCounty = function () {
+            var county = document.getElementById('spCounty').value;
+            var list = cache[brand] || [];
+            var districts = Array.from(new Set(list.filter(function (x) { return x.county === county; })
+                .map(function (x) { return x.district; })));
+            document.getElementById('spDistrict').innerHTML =
+                '<option value="">選擇鄉鎮市區</option>' + districts.map(function (d) {
+                    return '<option value="' + d + '">' + d + '</option>';
+                }).join('');
+            spRender();
+        };
+        window.spRender = function () {
+            var box = document.getElementById('spList');
+            var list = cache[brand] || [];
+            var county = document.getElementById('spCounty').value;
+            var district = document.getElementById('spDistrict').value;
+            var kw = (document.getElementById('spKeyword').value || '').trim();
+            if (!county && !kw) {
+                box.innerHTML = '<div style="text-align:center; color:#999; padding:36px 16px; font-size:14px;">先選縣市，或直接搜尋門市名稱</div>';
+                return;
+            }
+            var rows = list.filter(function (x) {
+                if (county && x.county !== county) return false;
+                if (district && x.district !== district) return false;
+                if (kw && (x.name + x.address + x.id).indexOf(kw) === -1) return false;
+                return true;
+            }).slice(0, 100);
+            if (!rows.length) {
+                box.innerHTML = '<div style="text-align:center; color:#999; padding:36px 16px; font-size:14px;">找不到門市，換個縣市或關鍵字試試</div>';
+                return;
+            }
+            box.innerHTML = rows.map(function (x, i) {
+                return '<button type="button" data-sp-idx="' + i + '" style="display:block; width:100%; text-align:left; background:#fff; border:1px solid #e7e9eb; border-radius:10px; padding:12px 14px; margin-top:8px; cursor:pointer;">'
+                    + '<b style="font-size:15px;">🏪 ' + x.name + '門市</b>'
+                    + '<span style="color:#999; font-size:12px;">　店號 ' + x.id + '</span>'
+                    + '<div style="color:#666; font-size:13px; margin-top:4px;">' + x.address + '</div></button>';
+            }).join('');
+            Array.prototype.forEach.call(box.querySelectorAll('[data-sp-idx]'), function (btn) {
+                btn.addEventListener('click', function () { pickStore(rows[Number(btn.dataset.spIdx)]); });
+            });
+            if (typeof window.translatePage === 'function' &&
+                (localStorage.getItem('site_lang') || 'zh-TW') !== 'zh-TW') window.translatePage();
+        };
+        function pickStore(x) {
+            var label = x.name + '門市（店號 ' + x.id + '）';
+            var hidden = document.getElementById('custStore');
+            hidden.value = label + ' ' + x.address;
+            var picked = document.getElementById('storePicked');
+            picked.style.display = 'block';
+            picked.innerHTML = '✅ <b>' + label + '</b><br><small style="color:#666;">' + x.address + '</small>';
+            document.getElementById('storePickBtn').textContent = '🏪 更換取貨門市';
+            closeStorePicker();
+            if (typeof window.translatePage === 'function' &&
+                (localStorage.getItem('site_lang') || 'zh-TW') !== 'zh-TW') window.translatePage();
+        }
+        window.openStorePicker = function () {
+            brand = (typeof SHIP !== 'undefined' && DATA_URL[SHIP.method]) ? SHIP.method : 'cvs7';
+            document.getElementById('storePickerTitle').textContent =
+                { cvs7: '🏪 選擇 7-11 取貨門市', cvsFamily: '🏪 選擇全家取貨門市',
+                  cvsHilife: '🏪 選擇萊爾富取貨門市', cvsOk: '🏪 選擇OK超商取貨門市' }[brand];
+            var modal = document.getElementById('storePickerModal');
+            modal.style.display = 'flex';
+            var box = document.getElementById('spList');
+            box.innerHTML = '<div style="text-align:center; color:#999; padding:36px 16px; font-size:14px;">門市資料載入中...</div>';
+            loadStores(brand).then(function (list) {
+                fillCounties(list);
+                spRender();
+            }).catch(function () {
+                box.innerHTML = '<div style="text-align:center; color:#c00; padding:36px 16px; font-size:14px;">門市資料載入失敗，請檢查網路後重試</div>';
+            });
+        };
+        window.closeStorePicker = function () {
+            document.getElementById('storePickerModal').style.display = 'none';
+        };
+        document.getElementById('storePickerModal').addEventListener('click', function (e) {
+            if (e.target === this) closeStorePicker();
+        });
+        /* 切換 7-11 / 全家時清掉已選門市，避免選錯品牌 */
+        var rawSelectShip = window.selectShip;
+        if (typeof rawSelectShip === 'function') {
+            window.selectShip = function (m) {
+                var prev = (typeof SHIP !== 'undefined') ? SHIP.method : '';
+                rawSelectShip(m);
+                if (prev && prev !== m && DATA_URL[m]) {
+                    var hidden = document.getElementById('custStore');
+                    if (hidden) hidden.value = '';
+                    var picked = document.getElementById('storePicked');
+                    if (picked) { picked.style.display = 'none'; picked.innerHTML = ''; }
+                    var btn = document.getElementById('storePickBtn');
+                    if (btn) btn.textContent = '🏪 選擇取貨門市';
+                }
+            };
+        }
     })();
     </script>
 </body>
