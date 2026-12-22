@@ -214,7 +214,7 @@
         .budget-modal-cancel { padding: 10px; background: transparent; border: none; color: #999; cursor: pointer; width: 100%; font-size: 14px; transition: 0.3s; }
         .budget-modal-cancel:hover { color: var(--text-dark); }
 
-        .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); display: flex; justify-content: center; align-items: center; z-index: 2500; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; perspective: 1500px; }
+        .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); display: flex; justify-content: center; align-items: center; z-index: 2147483600; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; perspective: 1500px; }
         .lightbox.active { opacity: 1; visibility: visible; }
         .lightbox-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--text-dark); font-size: 24px; cursor: pointer; z-index: 1001; transition: 0.3s; }
         .lightbox-close:hover { transform: rotate(90deg) scale(1.1); background: rgba(0, 0, 0, 0.1); }
@@ -234,9 +234,7 @@
         .float-btn.cart-hot { background: linear-gradient(135deg, #0052d9, #2f7bff); color: #fff; width: 60px; height: 60px; font-size: 27px; animation: cartPulse 2.4s ease-out infinite; }
         .float-btn.cart-hot:hover { transform: scale(1.08); }
         @keyframes cartPulse { 0% { box-shadow: 0 4px 18px rgba(0,82,217,.45); } 50% { box-shadow: 0 4px 18px rgba(0,82,217,.45), 0 0 0 12px rgba(0,82,217,.12); } 100% { box-shadow: 0 4px 18px rgba(0,82,217,.45); } }
-        /* 前台不公開商品價格：僅隱藏顯示，後台與訂單資料仍保留金額供管理核對 */
-        .price-row, .price-line, .cart-price-line, .cart-item-price, .lk-amt,
-        .ship-fee, #shipFeeLine, #modalPriceRow { display: none !important; }
+        /* 價格公開顯示：商品卡/詳情/購物車/結帳都顯示金額 */
         .badge-alert { animation: badgeBlink 1s infinite; }
         @keyframes badgeBlink { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
         .logi-modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 2147483000; display: none; justify-content: center; align-items: center; }
@@ -446,7 +444,7 @@
         .legal-modal h3 { color: var(--text-dark); font-size: 15px; margin-top: 20px; margin-bottom: 10px; border-left: 3px solid var(--gold); padding-left: 10px; }
         .legal-modal p { color: var(--text-gray); font-size: 13px; line-height: 1.8; margin-bottom: 10px; }
 
-        .image-lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 99999; opacity: 0; visibility: hidden; transition: 0.3s; }
+        .image-lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2147483600; opacity: 0; visibility: hidden; transition: 0.3s; }
         .image-lightbox.active { opacity: 1; visibility: visible; }
         .image-lightbox img { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); object-fit: contain; }
         .image-lightbox .close-icon { position: absolute; top: 20px; right: 30px; color: var(--text-dark); font-size: 40px; cursor: pointer; font-weight: bold; transition: 0.3s; }
@@ -6923,6 +6921,8 @@
                 var pd = document.getElementById('productDetailPage');
                 var open = false;
                 try { open = !!(pd && (pd.classList.contains('active') || pd.classList.contains('open') || pd.style.display === 'block' || pd.style.display === 'flex')); } catch (e) {}
+                var lb = document.getElementById('lightbox');
+                if (lb && lb.classList.contains('active')) open = false;
                 bar.style.display = open ? 'flex' : 'none';
             }, 400);
         }
